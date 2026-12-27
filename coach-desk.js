@@ -17,7 +17,7 @@ const head = (t, s, r) => `<header class="dh"><span class="gr"><h1>${t}</h1>${s 
 
 D.home = () => {
   const l = sessOn(0), dn = l.filter((x) => x.st === 'done').length, all = S().m, onl = all.filter((m) => m.on).length, dp = all.filter((m) => m.diet.on && !m.on);
-  const need = []; const ord = ['new', 'rev', 'cyc', 'msg', 'away', 'end', 'left']; all.forEach((m) => needs(m).forEach((n) => need.push({ m, n }))); need.sort((a, b) => ord.indexOf(a.n.k) - ord.indexOf(b.n.k));
+  const need = []; const ord = ['new', 'rev', 'cyc', 'msg', 'food', 'away', 'end', 'left']; all.forEach((m) => needs(m).forEach((n) => need.push({ m, n }))); need.sort((a, b) => ord.indexOf(a.n.k) - ord.indexOf(b.n.k));
   const items = l.map((x) => ({ h: x.h, t: sesRow(x) })).concat(teach(0).map((k) => ({ h: k.h, t: clsRow(k, 0) }))).sort((a, b) => a.h - b.h);
   return head(NOW0.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), '', btn('', ic('clock', 18) + (hoursOn(0) ? 'Hours ' + hrsT(hoursOn(0)) : 'Off today'), 'hdO', 0) + btn('', ic('user-plus', 18) + 'Add Member', 'sheet', 'addM') + btn('pri', ic('calendar-plus', 18) + 'Book Session', 'bookM', '')) +
   `<div class="tiles"><button class="gold"${act('tab', 'cal')}><span class="cap">Sessions today</span><span><b>${dn}</b> of ${l.length} done</span>${bar(l.length ? dn / l.length * 100 : 0, 'var(--brand)')}</button>

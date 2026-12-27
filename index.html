@@ -70,7 +70,7 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
-<script>(function(){var V='20261227201745';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261227201936';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
 </head>
 <body>
 <div id="app"></div>
@@ -900,6 +900,14 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 <button onClick="{{c.tap}}" aria-label="{{c.l}}, {{c.n}} {{c.t}}" style="min-height: 40px; padding: 0 14px; border-radius: 12px; font-size: 14px; font-weight: 700; flex: none; white-space: nowrap; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}">{{c.l}}</button>
 </div>
 </sc-for></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isNotif}}">
+<div style="padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between"><button onClick="{{goProfile}}" style="min-height: 40px; display: flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: var(--mu); font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Profile</button><sc-if value="{{hasNew}}"><button onClick="{{ntAll}}" style="min-height: 40px; border: 0; background: none; padding: 0; color: var(--brand); font-size: 14px; font-weight: 600">Mark All Read</button></sc-if></div>
+<h1 class="h" style="margin: 0; font-size: 28px; font-weight: 700">Notifications</h1>
+<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 0 14px"><sc-for list="{{ntRows}}" as="n" hint-placeholder-count="3"><button onClick="{{n.tap}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 10px 0; border: 0; border-top: 1px solid {{n.sep}}; background: none; color: var(--ink); text-align: left"><span style="width: 40px; height: 40px; border-radius: 12px; background: {{n.bg}}; color: {{n.c}}; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.ic}}"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 700">{{n.l}}</span><span style="font-size: 13px; color: var(--mu)">{{n.s}}</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none"><span style="font-size: 12px; color: var(--mu)">{{n.w}}</span><span style="width: 8px; height: 8px; border-radius: 50%; background: {{n.dot}}"></span></span></button></sc-for></div>
 </div>
 </sc-if>
 
@@ -1996,7 +2004,7 @@ class Component extends DCLogic {
   constructor(...args) {
     super(...args);
     this.state = {
-      screen: 'today', ptDiet: location.hash !== '#workout-only', ownDiet: null, bp: null, db: null, lib: null, libQ: '', fSheet: null, fQ: '', fl: { Breakfast: [{ k: 'egg', a: 2 }, { k: 'baladi', a: 90 }], Lunch: [], Dinner: [], Snacks: [] }, csub: {}, subFor: null, pack: 6, pay: 'Card', chat: [], chatQ: '', chatRead: false, chatFrom: 'more', entry: false, frz: 0, frzUsed: 0, guests: 2, inbody: false, askCoach: false, clsDay: 0, bk: {}, ptLeft: 8, ptT: {}, ptOpen: null,
+      screen: 'today', ptDiet: location.hash !== '#workout-only', ownDiet: null, bp: null, db: null, lib: null, libQ: '', fSheet: null, fQ: '', fl: { Breakfast: [{ k: 'egg', a: 2 }, { k: 'baladi', a: 90 }], Lunch: [], Dinner: [], Snacks: [] }, csub: {}, subFor: null, pack: 6, pay: 'Card', chat: [], chatQ: '', chatRead: false, chatFrom: 'more', nRead: {}, entry: false, frz: 0, frzUsed: 0, guests: 2, inbody: false, askCoach: false, clsDay: 0, bk: {}, ptLeft: 8, ptT: {}, ptOpen: null,
       menu: DAYS.map((_, d) => ({ m1: ROT.m1[d], m2: ROT.m2[d], pre: ROT.pre[d], m4: ROT.m4[d] })),
       ingSw: {}, logs: initLogs(), open: TODAY + '-m2', prepOpen: null, sheet: null, mealSheet: null, logEdit: null,
       mView: 'day', mDay: TODAY, bought: {},
@@ -2031,6 +2039,18 @@ class Component extends DCLogic {
     meals[id] = Object.assign({}, meals[id], patch);
     this.setState({ meals });
   }
+  notes() { // [id, title, line, when, colour, icon, screen, extra state]
+    const c = this.clsOf(1).find((x) => !x.full && !PAID[x.n]) || this.clsOf(1)[0]; const hrs = HOURS[1]; const cal = 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18';
+    return (COACH ? [
+      ['msg', 'Message from ' + TRAINER, 'See you ' + this.ptLbl(0) + ' at ' + this.ptTime(0) + '.', 'Today', '#22D3EE', 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z', 'chat', { chatRead: true, chatFrom: 'notif' }],
+      ['pt', 'Next trainer session', this.ptLbl(0) + ', ' + this.ptTime(0) + ' with ' + TRAINER, 'Today', '#F2B740', cal, 'pt', {}]
+    ] : [
+      ['cls', c.n + ' tomorrow', c.t + ' · places are open', 'Today', '#A78BFA', cal, 'classes', { clsDay: 1 }],
+      ['guest', 'Guest passes', this.state.guests + ' left to share with a friend', 'Yesterday', '#2EC27E', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M19 8v6M16 11h6', 'account', { acTab: 'plan' }]
+    ]).concat([['hrs', 'Friday opening hours', hhmm(hrs[1] % 24, 0) + ' – ' + hhmm(hrs[2] % 24, 0), 'Yesterday', '#60A5FA', 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 'info', {}]]);
+  }
+  noteRead(id) { return !!this.state.nRead[id] || (id === 'msg' && this.state.chatRead); }
+  newNotes() { return this.notes().filter((n) => !this.noteRead(n[0])).length; }
   gymVals(go, scr) { // renewal, class subscription, gym info, trainer chat
     const S = this.state; const pk = PACKS.find((p) => p[0] === S.pack); const base = PACKS[0][1]; const now = new Date(); const hr = now.getHours() + now.getMinutes() / 60;
     const pick = (on) => ({ on: on ? 'true' : 'false', bd: on ? 'var(--brand)' : 'var(--ln)', bg: on ? 'rgba(242,183,64,.12)' : 'var(--sf)', dot: on ? 'var(--brand)' : 'transparent', ring: on ? 'var(--brand)' : 'var(--mu)' });
@@ -2041,6 +2061,8 @@ class Component extends DCLogic {
     const send = (t) => { t = t.trim(); if (!t) return; const first = !this.state.chat.length; this.setState({ chat: this.state.chat.concat([{ me: 1, t }]), chatQ: '' }); down(); if (first) setTimeout(() => { if (!this.state.chat.length) return; this.setState({ chat: this.state.chat.concat([{ me: 0, t: 'Got it, thanks. I\u2019ll check and get back to you today.' }]) }); down(); }, 1400); };
     const seed = [{ me: 0, t: 'Great work this week. Your lifts are moving up.' }, { me: 1, t: 'Thank you! The last set was tough.' }, { me: 0, t: 'That\u2019s how it should feel. Keep the same weight today.' }, { me: 0, t: 'See you ' + this.ptLbl(0) + ' at ' + this.ptTime(0) + '.' }];
     return {
+      isNotif: scr === 'notif', hasNew: this.newNotes() > 0, ntAll: () => { const q = {}; this.notes().forEach((n) => { q[n[0]] = 1; }); this.setState({ nRead: q }); },
+      ntRows: this.notes().map((n, i) => ({ l: n[1], s: n[2], w: n[3], c: n[4], bg: n[4] + '22', ic: n[5], sep: i ? 'var(--ln)' : 'transparent', dot: this.noteRead(n[0]) ? 'transparent' : 'var(--wo)', tap: () => this.setState(Object.assign({ screen: n[6], nRead: Object.assign({}, this.state.nRead, { [n[0]]: 1 }) }, n[7])) })),
       isRenew: scr === 'renew', isInfo: scr === 'info', isChat: scr === 'chat', goAcct: go('account', { acTab: 'plan' }), goProfile: go('more'),
       packs: PACKS.map((p) => { const off = Math.round((1 - p[1] / p[0] / base) * 100); return Object.assign({ l: p[0] === 1 ? '1 month' : p[0] + ' months', p: egp(p[1]), s: p[0] === 1 ? 'Pay month by month' : egp(Math.round(p[1] / p[0])) + ' a month', off: off > 0 ? 'Save ' + off + '%' : '', hasOff: off > 0, tap: () => this.setState({ pack: p[0] }) }, pick(p[0] === S.pack)); }),
       pays: PAYS.map((l) => Object.assign({ l, tap: () => this.setState({ pay: l }) }, pick(l === S.pay))),
@@ -2710,7 +2732,7 @@ class Component extends DCLogic {
       hasNext: DP && !!next, allEaten: DP && !next, next: next || { time: '', slot: '', dish: '', kcal: 0, summary: '', mainItems: '' },
       mealNowLabel: next ? next.slot : '',
       progressAria: 'Today: ' + doneCount + ' of ' + order.length + ' done. Open progress',
-      isMore: S.screen === 'more', goMore: go('more'), tabMore: S.screen === 'more' || S.screen === 'pt' || S.screen === 'weight' || S.screen === 'renew' || S.screen === 'info' || S.screen === 'account' ? 'page' : 'false', cMore: S.screen === 'more' || S.screen === 'pt' || S.screen === 'weight' || S.screen === 'renew' || S.screen === 'info' || S.screen === 'account' ? 'var(--ink)' : 'var(--mu)',
+      isMore: S.screen === 'more', goMore: go('more'), tabMore: S.screen === 'more' || S.screen === 'pt' || S.screen === 'weight' || S.screen === 'renew' || S.screen === 'info' || S.screen === 'notif' || S.screen === 'account' ? 'page' : 'false', cMore: S.screen === 'more' || S.screen === 'pt' || S.screen === 'weight' || S.screen === 'renew' || S.screen === 'info' || S.screen === 'notif' || S.screen === 'account' ? 'var(--ink)' : 'var(--mu)',
       moreProfile: () => this.setState({ screen: 'account', acTab: 'plan' }),
       moreTiles: [
 ['Gym services', '#A78BFA', 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6', '', 'Classes, private training, InBody', go('services')],
@@ -2740,6 +2762,7 @@ class Component extends DCLogic {
           [COACH ? 'My workout plan' : 'My program', '#A78BFA', 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', '', (ev) => { const sc = ev && ev.currentTarget && ev.currentTarget.closest ? ev.currentTarget.closest('[style*="overflow-y: auto"]') : null; if (sc) sc.scrollTop = 0; this.setState({ screen: 'plan', planDay: null, planOpen: null }); }]
         ]]]),
         ['App', [
+          ['Notifications', '#F87171', 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0', this.newNotes() ? this.newNotes() + ' new' : '', go('notif')],
           ['Private training', '#A89F8C', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M19 15a7 7 0 0 1 3 6', COACH ? 'On' : 'Off', flip, undefined, false],
           ['Appearance', '#A89F8C', 'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z', 'Dark'],
           ['About and contact', '#A89F8C', 'M12 8h.01M11 12h1v5h1M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z', '', go('info')],

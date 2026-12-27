@@ -71,10 +71,10 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
-<script>(function(){var V='20261227215451';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261227220759';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
 <!-- Start screen: Coach or Trainee. #member, #private and #workout-only open the member side directly, #coach the coach side. -->
-<link rel="stylesheet" href="./coach.css?v=20261227215451">
-<link rel="stylesheet" href="./coach-desk.css?v=20261227215451" media="(min-width:1024px)">
+<link rel="stylesheet" href="./coach.css?v=20261227220759">
+<link rel="stylesheet" href="./coach-desk.css?v=20261227220759" media="(min-width:1024px)">
 <style>
 #gate{position:fixed;inset:0;z-index:20;background:#0A0805;color:#fff;font-family:'DM Sans',-apple-system,sans-serif;display:none;overflow:hidden}
 html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visibility:hidden}
@@ -115,7 +115,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu2)">Week progress</span>
 <span style="display: flex; align-items: baseline; gap: 4px; white-space: nowrap"><span class="h" style="font-size: 20px; font-weight: 700; line-height: 1">Week {{planWeek}}</span><span style="font-size: 12px; color: var(--mu2); font-weight: 600">of {{planLen}}</span></span>
 <span style="display: block; width: 100%; height: 5px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden"><span style="display: block; height: 100%; width: {{planPct}}%; border-radius: 3px; background: var(--brand)"></span></span>
-</button><button onClick="{{hc.tap}}" style="position: relative; flex: 1.3; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 11px 12px; border-radius: 16px; border: 1px solid {{hc.bd}}; background: {{hc.bg}}; color: var(--ink); text-align: left"><span style="display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: {{hc.lc}}; white-space: nowrap"><sc-if value="{{hc.noFace}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{hc.ic}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{hc.icon}}"></path></svg></sc-if>{{hc.l}}</span><sc-if value="{{hc.face}}"><span aria-hidden="true" style="position: absolute; right: 9px; top: 9px; width: 42px; height: 42px; border-radius: 50%; background: {{trBg}}; border: 1px solid rgba(242,183,64,.4); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none; box-sizing: border-box">{{trIni}}</span></sc-if><span style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><span class="h" style="font-size: 18px; font-weight: 700; line-height: 1.1; color: {{hc.c}}">{{hc.v}}</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">{{hc.s}}</span></span><span style="display: flex; gap: 5px; white-space: nowrap"><sc-for list="{{hc.chips}}" as="k" hint-placeholder-count="2"><span style="padding: 3px 8px; border-radius: 999px; background: {{k.bg}}; font-size: 10.5px; color: {{k.fg}}; font-weight: 700">{{k.t}}</span></sc-for></span></button>
+</button><button onClick="{{hc.tap}}" style="position: relative; flex: 1.3; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 11px 12px; border-radius: 16px; border: 1px solid {{hc.bd}}; background: {{hc.bg}}; color: var(--ink); text-align: left"><span style="display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: {{hc.lc}}; white-space: nowrap"><sc-if value="{{hc.noFace}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{hc.ic}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{hc.icon}}"></path></svg></sc-if>{{hc.l}}</span><sc-if value="{{hc.face}}"><span aria-hidden="true" style="position: absolute; right: 9px; bottom: 9px; width: 42px; height: 42px; border-radius: 50%; background: {{trBg}}; border: 1px solid rgba(242,183,64,.4); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none; box-sizing: border-box">{{trIni}}</span></sc-if><span style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><span class="h" style="font-size: 18px; font-weight: 700; line-height: 1.1; color: {{hc.c}}">{{hc.v}}</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">{{hc.s}}</span></span><span style="display: flex; gap: 5px; white-space: nowrap"><sc-for list="{{hc.chips}}" as="k" hint-placeholder-count="2"><span style="padding: 3px 8px; border-radius: 999px; background: {{k.bg}}; font-size: 10.5px; color: {{k.fg}}; font-weight: 700">{{k.t}}</span></sc-for></span></button>
 </div>
 
 <sc-if value="{{cheerShow}}"><button onClick="{{pv.cheer.tap}}" aria-label="{{pv.cheer.h}}. {{pv.cheer.s}}" style="position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 18px; border: 1px solid {{pv.cheer.bd}}; background: {{pv.cheer.bg}}; color: var(--ink); text-align: left; width: 100%">
@@ -2005,7 +2005,7 @@ const PAYS = ['Card', 'InstaPay', 'Reception'];
 const HOURS = [['Saturday to Thursday', 7, 24, [0, 1, 2, 3, 4, 6]], ['Friday', 13, 22, [5]]];
 const GYM_TEL = '0100 000 0000';
 const OFFER = { packs: [6, 12], months: 1, days: 14 }; // placeholder renewal offer: free months on these packages; Home shows it in the last days of a membership
-const TRAINER = 'Ahmed Morghany', MEMBER = 'Ahmed Sobhy', TR1 = TRAINER.split(' ')[0];
+const TRAINER = 'Ahmed Morghany', MEMBER = 'Ahmed Sobhy', TR1 = 'Coach ' + TRAINER.split(' ')[0]; // how members call the trainer
 const TRAINER_PIC = './img/trainer.jpg'; // the trainer's photo, square. Empty: their initials show everywhere instead
 const TR_INI = TRAINER_PIC ? '' : TRAINER.split(' ').map((w) => w[0]).join(''), TR_BG = TRAINER_PIC ? 'url(' + TRAINER_PIC + ') center / cover' : 'linear-gradient(135deg, #4A3510 0%, #14110B 100%)';
 function fEnd(d) { return fDM(d) + (dDiff(NOW0, d) > 300 ? ' ' + d.getFullYear() : ''); } // year only when far away
@@ -2023,6 +2023,8 @@ const MICRO_KCAL = 597;
 const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WD3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const WDFULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+// The demo clock: the real time, but it stops at 6:24 PM, in the middle of the trainer's 5 to 10 PM, so an evening visit always has sessions behind and ahead
+const clockNow = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes() > 1104 ? new Date(n.getFullYear(), n.getMonth(), n.getDate(), 18, 24) : n; };
 const NOW0 = (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
 function dAdd(d, k) { const x = new Date(d); x.setDate(x.getDate() + k); return x; }
 function dDiff(a, b) { return Math.round((b - a) / 864e5); }
@@ -2191,7 +2193,7 @@ class Component extends DCLogic {
   ptNext(P) { P = P || this.pt(); return P.next.length ? this.ptWhen(P.next[0]) + ', ' + P.hr(P.next[0].h) : 'none booked'; }
   homeFace(go) { // the card beside Week progress: one face for each kind of day
     const S = this.state, CAL = 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18', CLK = 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z';
-    const F = (o) => Object.assign({ l: '', v: '', s: '', chips: [], icon: CAL, ic: 'var(--brand)', c: 'var(--brand)', lc: 'var(--mu)', bg: 'var(--sf)', bd: 'var(--ln)', face: COACH, noFace: !COACH }, o, { chips: (o.chips || []).filter(Boolean) });
+    const F = (o) => Object.assign({ l: '', v: '', s: '', chips: [], icon: CAL, ic: 'var(--brand)', c: 'var(--brand)', lc: 'var(--mu)', bg: 'var(--sf)', bd: 'var(--ln)', face: COACH, noFace: !COACH }, o, { chips: (o.chips || []).filter(Boolean).slice(0, COACH ? 1 : 3) });
     const chip = (t, k) => Object.assign({ t }, { g: { bg: 'rgba(242,183,64,.14)', fg: 'var(--brand)' }, b: { bg: 'var(--brand)', fg: 'var(--dk)' }, n: { bg: 'var(--sf2)', fg: 'var(--mu2)' }, v: { bg: 'rgba(167,139,250,.14)', fg: '#B9A3FB' }, r: { bg: 'rgba(255,138,128,.16)', fg: '#FFB4AC' } }[k]);
     if (!COACH) {
       const V = { ic: '#A78BFA', c: '#A78BFA' }, b = this.booked()[0], cls = (k) => go('classes', { clsDay: k });
@@ -2205,7 +2207,7 @@ class Component extends DCLogic {
     const nx = P.next.find((x) => x.o > 0 || !S.finished), rev = CI.days <= 2 ? chip('Review ' + (CI.days ? 'in ' + CI.days + (CI.days === 1 ? ' day' : ' days') : 'today'), 'n') : null, train = S.plan === 'normal' && !S.finished;
     if (nx && nx.o === 0) return F({ l: 'Your session today', v: P.hr(nx.h), bd: 'rgba(242,183,64,.45)', chips: [chip('With ' + TR1, 'g')], tap: go('pt') });
     if (train && T.h && T.h[1] > P.now) return F({ l: T.chg ? TR1 + '’s new hours' : TR1 + ' is in today', icon: CLK, v: P.hrsT(T.h), chips: [!P.left ? chip('No sessions left', 'n') : T.free.length ? chip('Book a Time', 'b') : chip('Fully booked', 'n'), rev], tap: !P.left ? go('chat', { chatRead: true, chatFrom: 'today' }) : T.free.length ? open(0) : go('pt') });
-    if (train) { let k = 1; while (k < 7 && !P.day(k).h) k++; const B = P.day(k); return F({ l: TR1 + ', your trainer', icon: CLK, c: 'var(--ink)', v: T.h ? 'Done for today' : 'Off today', chips: B.h ? [chip('Back ' + (k === 1 ? 'tomorrow' : WD3[(WDAY + k) % 7]) + ', ' + P.hrsT(B.h), 'g')] : [], tap: go('pt') }); }
+    if (train) { let k = 1; while (k < 7 && !P.day(k).h) k++; const B = P.day(k); return F({ l: TR1, icon: CLK, c: 'var(--ink)', v: T.h ? 'Done for today' : 'Off today', chips: B.h ? [chip('Back ' + (k === 1 ? 'tomorrow' : WD3[(WDAY + k) % 7]) + ', ' + P.hr(B.h[0]), 'g')] : [], tap: go('pt') }); }
     return F({ l: 'Next with ' + TR1, v: nx ? this.ptWhen(nx) : 'Not booked', s: nx ? P.hr(nx.h) : '', chips: [chip(P.left + ' sessions left', 'g'), rev], tap: go('pt') });
   }
   dayVals(asView) { // hold the logo on Home: opens Home as it looks on each kind of day
@@ -2220,7 +2222,7 @@ class Component extends DCLogic {
   bookVals() { // sheet: the trainer's days and free times
     const B = this.state.bkS; if (!B) return { bkOpen: false, bkClose: () => {} };
     const P = this.pt(), D = P.day(B.o, B.mv && B.mv.id), up = (o) => () => this.setState({ bkS: Object.assign({}, B, o) }), w = (o) => (o === 0 ? 'Today' : WD3[(WDAY + o) % 7]), ok = B.h != null && D.free.indexOf(B.h) > -1;
-    return { bkOpen: true, bkClose: () => this.setState({ bkS: null }), bkT: B.mv ? 'New time with ' + TR1 : 'Train with ' + TR1,
+    return { bkOpen: true, bkClose: () => this.setState({ bkS: null }), bkT: B.mv ? 'Pick a New Time' : TR1 + '’s times',
       bkDays: [0, 1, 2, 3, 4, 5, 6].map((o) => { const d = P.day(o), on = o === B.o; return { d: w(o), n: dAdd(NOW0, o).getDate(), aria: w(o) + (d.h ? ', trainer in ' + P.hrsT(d.h) : ', trainer off'), on: on ? 'true' : 'false', bd: on ? 'var(--brand)' : 'var(--ln)', bg: on ? 'var(--brand)' : 'var(--bg)', fg: on ? 'var(--dk)' : 'var(--ink)', op: d.h || on ? 1 : 0.4, tap: up({ o, h: null }) }; }),
       bkH: D.h ? 'In ' + P.hrsT(D.h) : TR1 + ' is off', bkN: !D.h ? '' : !D.free.length ? 'Fully booked' : D.chg ? 'New hours' : '', bkHas: (D.slots || []).length > 0,
       bkSlots: D.slots.map(({ h, full }) => { const on = h === B.h && !full; return { l: P.hr(h), full, on: on ? 'true' : 'false', bd: on ? 'var(--brand)' : 'var(--ln)', bg: on ? 'rgba(242,183,64,.16)' : full ? 'transparent' : 'var(--bg)', fg: on ? 'var(--brand)' : full ? 'var(--mu)' : 'var(--ink)', op: full ? 0.6 : 1, tap: full ? () => {} : up({ h }) }; }),
@@ -2230,7 +2232,7 @@ class Component extends DCLogic {
   noteRead(id) { return !!this.state.nRead[id] || (id === 'msg' && this.state.chatRead); }
   newNotes() { return this.notes().filter((n) => !this.noteRead(n[0])).length; }
   gymVals(go, scr) { // renewal, class subscription, gym info, trainer chat
-    const S = this.state; const pk = PACKS.find((p) => p[0] === S.pack); const base = PACKS[0][1]; const now = new Date(); const hr = now.getHours() + now.getMinutes() / 60;
+    const S = this.state; const pk = PACKS.find((p) => p[0] === S.pack); const base = PACKS[0][1]; const now = clockNow(); const hr = now.getHours() + now.getMinutes() / 60;
     const pick = (on) => ({ on: on ? 'true' : 'false', bd: on ? 'var(--brand)' : 'var(--ln)', bg: on ? 'rgba(242,183,64,.12)' : 'var(--sf)', dot: on ? 'var(--brand)' : 'transparent', ring: on ? 'var(--brand)' : 'var(--mu)' });
     const from = mLeft() > 0 ? M_END : NOW0; const until = addMonths(from, S.pack + (OFFER.packs.indexOf(S.pack) > -1 ? OFFER.months : 0)); const f = S.subFor;
     const h = HOURS.find((x) => x[3].indexOf(now.getDay()) > -1); const isOpen = hr >= h[1] && hr < h[2]; const at = (n) => hhmm(n % 24, 0);
@@ -2307,7 +2309,7 @@ class Component extends DCLogic {
   foodVals(go, scr, T) {
     const S = this.state; const cur = S.fSheet || 'Breakfast';
     const put = (m, k, a) => { const fl = Object.assign({}, this.state.fl); const has = fl[m].some((x) => x.k === k); fl[m] = (has ? fl[m].map((x) => x.k === k ? { k, a } : x) : fl[m].concat([{ k, a }])).filter((x) => x.a > 0); this.setState({ fl }); };
-    const h = new Date().getHours(); const now = h < 11 ? 'Breakfast' : h < 17 ? 'Lunch' : h < 23 ? 'Dinner' : 'Snacks';
+    const h = clockNow().getHours(); const now = h < 11 ? 'Breakfast' : h < 17 ? 'Lunch' : h < 23 ? 'Dinner' : 'Snacks';
     const amt = (k, a) => a + (FOODS[k][4].length > 2 ? ' ' + FOODS[k][4] + (a > 1 ? 's' : '') : ' ' + FOODS[k][4]);
     const q = S.fQ.trim().toLowerCase(); const res = Object.keys(FOODS).filter((k) => !q || FOODS[k][0].toLowerCase().includes(q) || FOODS[k][1].includes(q));
     const D = S.db || { weeks: S.ownDiet ? S.ownDiet.weeks : 4, sel: S.ownDiet ? S.ownDiet.sel : { m1: ['m1a', 'm1b', 'm1c'], m2: ['m2a', 'm2b', 'm2c'], pre: ['prea', 'preb', 'prec'], m4: ['m4a', 'm4b', 'm4c'] } };
@@ -2329,7 +2331,7 @@ class Component extends DCLogic {
     };
   }
   clsOf(k) { // classes on the day k days from today
-    const d = dAdd(NOW0, k); const now = new Date(); const S = this.state;
+    const d = dAdd(NOW0, k); const now = clockNow(); const S = this.state;
     return CLS[d.getDay()].map((c, i, A) => {
       const id = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + '-' + i; const on = !!S.bk[id]; const past = k === 0 && now.getHours() * 60 + now.getMinutes() >= c[0] * 60 + c[1];
       const pay = !!PAID[c[2]] && !this.state.csub[c[2]]; const left = c[4] - c[5] - (on ? 1 : 0); const full = c[4] - c[5] <= 0;
@@ -2934,7 +2936,7 @@ class Component extends DCLogic {
       ncV: bkd.length ? (bkd[0].k ? WD3[bkd[0].d.getDay()] : 'Today') : 'Not booked', ncS: bkd.length ? bkd[0].t : '', ncChip: bkd.length ? bkd[0].n : 'See timetable',
       isPt: scr === 'pt', goPt: go('pt'), ptLeft: PTV.left, ptAll: PTV.total, hc: this.homeFace(go), ...this.bookVals(), ...this.dayVals(asView), chatCoach: go('chat', { chatRead: true, chatFrom: scr === 'pt' ? 'pt' : 'more' }),
       ptDots: Array.from({ length: PTV.total }, (_, i) => ({ c: i < PTV.total - PTV.left ? 'rgba(255,255,255,.16)' : 'var(--brand)' })),
-      ptRows: PTV.wait.concat(PTV.next).slice(0, 4).map((x, i) => { const d = dAdd(NOW0, x.o), w = x.st === 'wait'; return { d: x.o ? WD3[d.getDay()] : 'Today', n: d.getDate(), t: PTV.hr(x.h), s: w ? TR1 + '’s hours changed' : 'With ' + TRAINER, sc: w ? '#FF8A80' : 'var(--mu)', sep: i ? 'var(--ln)' : 'transparent', b: w ? 'New Time' : 'Change', bbg: w ? 'var(--brand)' : 'var(--sf2)', bfg: w ? 'var(--dk)' : 'var(--ink)', tap: () => this.setState({ bkS: { o: x.o, h: null, mv: x } }) }; }),
+      ptRows: PTV.wait.concat(PTV.next).slice(0, 4).map((x, i) => { const d = dAdd(NOW0, x.o), w = x.st === 'wait'; return { d: x.o ? WD3[d.getDay()] : 'Today', n: d.getDate(), t: PTV.hr(x.h), s: w ? TR1 + '’s hours changed' : 'With ' + TR1, sc: w ? '#FF8A80' : 'var(--mu)', sep: i ? 'var(--ln)' : 'transparent', b: w ? 'New Time' : 'Change', bbg: w ? 'var(--brand)' : 'var(--sf2)', bfg: w ? 'var(--dk)' : 'var(--ink)', tap: () => this.setState({ bkS: { o: x.o, h: null, mv: x } }) }; }),
       ptBookL: PTV.left ? 'Book a Session' : 'Ask for More Sessions', ptBook: PTV.left ? () => { let o = 0; while (o < 6 && !PTV.day(o).free.length) o++; this.setState({ bkS: { o, h: null, mv: null } }); } : go('chat', { chatRead: true, chatFrom: 'pt' }),
       vN, vLast: PASTS.length ? fWDM(PASTS[0].d) : 'none yet', vDays: Array.from({ length: 28 }, (_, i) => ({ c: vSet.indexOf(27 - i) > -1 ? 'var(--brand)' : 'rgba(255,255,255,.12)' })),
       prHdr: 'Week ' + PLAN_WEEK + ' of ' + PW + ' · ' + DAYS[0][0] + ' ' + DAYS[0][1] + ' – ' + DAYS[6][0] + ' ' + DAYS[6][1],
@@ -3140,7 +3142,7 @@ class Component extends DCLogic {
         const eatDay = (dt) => { if (dt < PLAN_START || dt > NOW0) return null; const i = inWk(dt);
           if (i > -1) { const r = { n: 0, k: 0, m: [0, 0, 0] }; SLOTS.forEach((sl) => { const l = S.logs[i + '-' + sl[0]]; if (l) { r.n++; r.k += l.kcal || 0; (l.mac || [0, 0, 0]).forEach((v, j) => { r.m[j] += v; }); } }); return r; }
           return simDay(dt); };
-        const nowH = new Date().getHours() + new Date().getMinutes() / 60;
+        const nowH = clockNow().getHours() + clockNow().getMinutes() / 60;
         const dueOn = (dt) => same(dt, NOW0) ? SLOTS.filter((sl) => +sl[2].slice(0, 2) <= nowH).length : 4;
         const fd = dates.filter((d) => d >= PLAN_START && d <= NOW0).map((d) => ({ d, e: eatDay(d), due: dueOn(d) }));
         const fN = fd.reduce((a, x) => a + x.e.n, 0), fDue = fd.reduce((a, x) => a + Math.max(x.due, x.e.n), 0), fPlanMeals = dates.filter((d) => d >= PLAN_START).length * 4;
@@ -3240,14 +3242,14 @@ class Component extends DCLogic {
         const ans = { sum: !DP ? (wkWorkouts >= plannedWorkouts ? 'Every workout done' : (plannedWorkouts - wkWorkouts) + (plannedWorkouts - wkWorkouts === 1 ? ' workout ready for you' : ' workouts ready for you')) : sumWk.ml[0] + (sumWk.ml[0] === 1 ? ' meal' : ' meals') + ' logged so far' };
         const toast = (m) => () => this.say(m);
         // ---------- Home encouragement (changes with what the user did) ----------
-        const eve = new Date().getHours() >= 17 || new Date().getHours() < 5;
+        const eve = clockNow().getHours() >= 17 || clockNow().getHours() < 5;
         const face = COACH && S.plan === 'normal' ? (() => { const P = this.pt(), x = P.next[0]; return P.wait.length ? null : { o: x && x.o === 0 ? P.hr(x.h) : '', off: !P.day(0).h }; })() : null; // who is around today
         const cheer = (() => { const pT = sched[TODAY]; const planT = pT !== 'Rest' && pT !== 'Skipped';
           const lgT = !DP ? 0 : SLOTS.filter((sl) => S.logs[TODAY + '-' + sl[0]]).length; const dueT = DP ? dueOn(NOW0) : 0;
           const nextMiss = SLOTS.slice(0, dueT).find((sl) => !S.logs[TODAY + '-' + sl[0]]);
           const best = lifts.filter((l) => /^\+/.test(l.delta)).sort((a, b) => parseFloat(b.delta) - parseFloat(a.delta))[0];
           const note = COACH ? window.__coachNote : null; let tip = false, av = false, h, s, e, m;
-          if (note) { m = 'note'; e = '\u{1F4AC}'; h = TRAINER; s = note; av = true; }
+          if (note) { m = 'note'; e = '\u{1F4AC}'; h = TR1; s = note; av = true; }
           else if (DP && S.finished && lgT >= dueT) { m = 'great'; e = '\u{1F929}'; h = 'Great day!'; s = 'Workout done, every meal logged.'; }
           else if (S.finished) { m = 'strong'; e = '\u{1F4AA}'; h = 'Beast mode: done'; s = sessT + ' done. That\u2019s ' + wkWorkouts + ' this week.'; }
           else if (S.started) { m = 'fire'; e = '\u{1F525}'; h = 'You\u2019re on fire'; s = sessT + ' in progress. Enjoy it.'; }
@@ -3268,7 +3270,7 @@ class Component extends DCLogic {
             fire: ['#FF4D00', '#FFC94A', 'In progress', 'cg-flicker', true],
             track: ['#2EC27E', '#4AD991', 'This week', 'cg-clap', true],
             almost: ['#22D3EE', '#2EC27E', 'Today', 'cg-nod', false],
-            sun: ['#F2B740', '#FDE047', eve ? 'Good evening' : new Date().getHours() < 12 ? 'Good morning' : 'Good afternoon', eve ? 'cg-float' : 'cg-spin', true],
+            sun: ['#F2B740', '#FDE047', eve ? 'Good evening' : clockNow().getHours() < 12 ? 'Good morning' : 'Good afternoon', eve ? 'cg-float' : 'cg-spin', true],
             rest: ['#6366F1', '#A78BFA', 'Rest day', 'cg-float', false],
             meh: ['#7A7362', '#A89F8C', 'Today', 'cg-tilt', false] }[m];
           const wins = []; if (planWeeksOk) wins.push(planWeeksOk + (planWeeksOk === 1 ? ' perfect week' : ' perfect weeks'));
@@ -3311,7 +3313,7 @@ class Component extends DCLogic {
       })(),
       pg: (() => {
         const tg = (k) => () => this.setState({ [k]: !S[k] });
-        const nowD = new Date(); const nowH = nowD.getHours() + nowD.getMinutes() / 60;
+        const nowD = clockNow(); const nowH = nowD.getHours() + nowD.getMinutes() / 60;
         const due = (d) => d < TODAY ? 4 : d > TODAY ? 0 : SLOTS.filter((sl) => +sl[2].slice(0, 2) <= nowH).length;
         const lg = (d) => SLOTS.filter((sl) => S.logs[d + '-' + sl[0]]).length;
         let mlDone = 0, mlDue = 0; for (let d = 0; d <= TODAY; d++) { mlDone += lg(d); mlDue += Math.max(due(d), lg(d)); }
@@ -3439,8 +3441,8 @@ window.__role = (r) => {
   if (to) { COACH = to === 'pt'; PW = COACH ? 15 : 6; PLAN_WEEK = 4; PLAN_END = dAdd(WEEK0, PW * 7 - 22); MYPLAN = template('ppl'); setSessions(MYPLAN); window.__coachPlan(COACH); startMember(); }
 };
 </script>
-<script src="./coach-desk.js?v=20261227215451"></script>
-<script src="./coach.js?v=20261227215451"></script>
+<script src="./coach-desk.js?v=20261227220759"></script>
+<script src="./coach.js?v=20261227220759"></script>
 <script>if (document.documentElement.dataset.role === 'coach') window.__role('coach'); else if (COACH) startMember(); // the trainer's schedule is ready now
 (function () { var t = 0; function off() { clearTimeout(t); } // hold the logo on Home for a moment
   document.addEventListener('pointerdown', function (e) { off(); if (e.target.closest && e.target.closest('[data-hold=days]')) t = setTimeout(function () { window.__openDays && window.__openDays(); }, 550); });

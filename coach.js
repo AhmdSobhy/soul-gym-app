@@ -136,13 +136,13 @@ const M0 = [
   seedM('m5', 'Mostafa Reda', 'Lose fat', 38, 175, [102, 99.5, 88], 'w3', [[1], [3], [6]], 3, 12, 0.8, 2100, null, [10, 12], [1, 4], 18, 8, 35, 6, 'High blood pressure. No breath holding, longer rest.', { nx: 0, notes: [['Travels for work. Send him a short plan when he is away.', -14]] }),
   seedM('m6', 'Mariam Fathy', 'Tone up', 26, 168, [61, 60.2, 59], 'w5', [[1], [3], [5]], 6, 8, 0.5, 1700, null, [7, 12], [1, 3], 17, 2, 86, 0, '', { nx: 2, ans: { slept: 7.4, energy: 'Good', hunger: 'Okay', note: 'الأكل كويس بس الفطار بقى مكرر شوية' }, revs: [[-15, 60.6, 'Added one glute day.']] }),
   seedM('m7', 'Khaled Nabil', 'Build muscle', 24, 180, [76, 78.3, 82], 'w1', [[1], [3], [5]], 5, 8, 1.1, 0, null, [9, 12], [1, 5], 20, 2, 0, 9, 'Right shoulder. No pressing behind the head.', { nx: 0, revs: [[-6, 78, 'Weight is moving up well.']] }),
-  seedM('m8', 'Hana Sherif', 'Lose fat', 33, 163, [71, 71, 63], '', [], 1, 4, 1, 0, null, [12, 12], [0, 2], 21, null, 0, 14, '', { fresh: true, joined: 1, msgs: [{ me: 0, t: 'مساء الخير كابتن، أول حصة النهارده الساعة ٩ صح؟' }], unread: 1 }),
-  seedM('m9', 'Ziad Hossam', 'Build muscle', 22, 184, [72, 75.1, 80], 'w1', [[0], [2], [4]], 8, 12, 1, 2900, null, [4, 12], [2, 4], 17, 0, 79, 7, '', { nx: 1, msgs: [{ me: 0, t: 'Can I train tomorrow instead of Tuesday?' }], unread: 1, revs: [[-8, 74.6, 'More rice at lunch.']] }),
-  seedM('m10', 'Farida Magdy', 'Get fitter', 41, 166, [66, 65.2, 64], 'w2', [[0], [3], [5]], 4, 6, 0.6, 1800, null, [8, 12], [3, 5], 16, 0, 77, -1, '', { nx: 1, ans: { slept: 6.3, energy: 'Okay', hunger: 'Hungry', note: 'Hungry at night, mostly on training days.' } }),
-  seedM('m11', 'Sherif Lotfy', 'Stay healthy', 52, 174, [84, 82.7, 80], 'w2', [[1], [4]], 7, 12, 0.7, 0, null, [11, 24], [1, 4], 16, 3, 0, 10, 'Lower back. No heavy rows from the floor.', { nx: 2 }),
+  seedM('m8', 'Hana Sherif', 'Lose fat', 33, 163, [71, 71, 63], '', [], 1, 4, 1, 0, null, [12, 12], [0, 2], 21, null, 0, 14, '', { fresh: true, joined: 1, msgs: [{ me: 0, t: 'كابتن، أول حصة النهارده الساعة ٩ صح؟' }], unread: 1 }),
+  seedM('m9', 'Ziad Hossam', 'Build muscle', 22, 184, [72, 75.1, 80], 'w1', [[0], [2], [4]], 8, 12, 1, 2900, null, [4, 12], [2, 4], 17, 0, 79, 7, '', { nx: 1, msgs: [{ me: 0, t: 'Can I train tomorrow instead of ' + WDFULL[(WDAY + 2) % 7] + '?' }], unread: 1, revs: [[-8, 74.6, 'More rice at lunch.']] }),
+  seedM('m10', 'Farida Magdy', 'Get fitter', 41, 166, [66, 65.2, 64], 'w2', [[0], [3], [5]], 4, 6, 0.6, 1800, null, [8, 12], [3, 5], 17, 0, 77, -1, '', { nx: 1, ans: { slept: 6.3, energy: 'Okay', hunger: 'Hungry', note: 'Hungry at night, mostly on training days.' } }),
+  seedM('m11', 'Sherif Lotfy', 'Stay healthy', 52, 174, [84, 82.7, 80], 'w2', [[1], [4]], 7, 12, 0.7, 0, null, [11, 24], [1, 4], 19, 3, 0, 10, 'Lower back. No heavy rows from the floor.', { nx: 2 }),
   seedM('m12', 'Laila Emad', 'Tone up', 28, 170, [63, 62.1, 61], 'w5', [[0], [2], [5]], 5, 8, 0.5, 1750, ['nuts', 'pb'], [7, 12], [0, 2], 20, 0, 90, 3, '', { nx: 1, revs: [[-12, 62.5, 'Great consistency.']] }),
   seedM('m13', 'Marwan Ashraf', 'Get stronger', 36, 179, [81, 81.8, 83], 'w4', [[0, 4], [2]], 3, 8, 1.3, 2700, null, [15, 24], [0, 4], 20, 0, 83, 12, '', { nx: 1 }),
-  seedM('m14', 'Dina Yasser', 'Lose fat', 30, 158, [70, 66.9, 60], 'w3', [[0], [2], [6]], 5, 12, 0.5, 0, null, [5, 12], [0, 2], 16, 0, 0, 9, '', { nx: 1, msgs: [{ me: 0, t: 'تمرين النهارده كان جامد 🔥' }, { me: 1, t: 'عاش يا دينا. ارتاحي بكرة.' }] }),
+  seedM('m14', 'Dina Yasser', 'Lose fat', 30, 158, [70, 66.9, 60], 'w3', [[0], [2], [6]], 5, 12, 0.5, 0, null, [5, 12], [0, 2], 17, 0, 0, 9, '', { nx: 1, msgs: [{ me: 0, t: 'التمرين اللي فات كان جامد 🔥' }, { me: 1, t: 'عاش يا دينا. المرة الجاية نزوّد شوية.' }] }),
   // Online Plan members: a plan for 45 days, then a meeting and the next one. on: { k workout / diet / both, d days left, n plan number, all plans paid }
   seedM('m21', 'Tamer Fouad', 'Build muscle', 29, 176, [77, 78.4, 81], 'w1', [[1], [3], [5]], 7, 7, 1, 2700, null, [0, 0], [], 18, 2, 71, 99, '', { on: { k: 'both', d: 2, n: 1, all: 2 }, nx: 1 }),
   seedM('m22', 'Rana Khalil', 'Tone up', 27, 164, [63, 62.2, 60], 'w5', [[0], [2], [4]], 4, 7, 0.5, 0, null, [0, 0], [], 18, 1, 0, 99, '', { on: { k: 'wk', d: 20, n: 2, all: 2 }, nx: 1 }),
@@ -150,7 +150,10 @@ const M0 = [
   seedM('m24', 'Yara Nabil', 'Get fitter', 25, 169, [60, 59.7, 58], 'w3', [[1], [3], [5]], 2, 7, 0.5, 1700, null, [0, 0], [], 18, 2, 82, 99, '', { on: { k: 'both', d: 33, n: 1, all: 2 }, nx: 2 })
 ];
 M0.forEach((m) => { if (m.on) { if (m.on.k === 'diet') m.wk = { weeks: 7, week: 1, days: [] }; m.wk.weeks = m.diet.weeks = 7; } m.sent = m.fresh ? '' : JSON.stringify({ wk: m.wk, diet: m.diet }); });
-const S0 = () => ({ tab: 'home', st: [], m: J(M0), tw: J(TW), td: J(TD), ov: {}, extra: [], day: 0, q: '', flt: 'All', pt: 'wk', sheet: null, ses: null, dh: {}, avail: [0, 1, 2, 3, 4, 5, 6].map((d) => { const o = (d - WDAY + 7) % 7, h = M0.filter((m) => m.off.indexOf(o) > -1).map((m) => m.h); return o === 6 ? null : h.length ? [Math.min(...h) - 1, Math.max(...h) + 2] : [14, 22]; }), lim: 3, svc: { onl: 1, pt: 1, diet: 1, wo: 1, inb: 0 }, noti: { msg: 1, rev: 1, miss: 1 }, done: 0 });
+const HRS0 = [17, 22]; // the trainer's usual hours, 5 to 10 PM
+// who already trained today depends on the time the demo is opened
+M0.forEach((m) => { if (m.last == null || m.on) return; const td = m.off.indexOf(0) > -1, h = clockNow().getHours(); if (td) m.last = m.h < h + clockNow().getMinutes() / 60 ? 0 : m.last || 2; else if (!m.last && h < 14) m.last = 1; });
+const S0 = () => ({ tab: 'home', st: [], m: J(M0), tw: J(TW), td: J(TD), ov: {}, extra: [], day: 0, q: '', flt: 'All', pt: 'wk', sheet: null, ses: null, dh: {}, avail: [0, 1, 2, 3, 4, 5, 6].map((d) => ((d - WDAY + 7) % 7 === 6 ? null : HRS0.slice())), lim: 3, svc: { onl: 1, pt: 1, diet: 1, wo: 1, inb: 0 }, noti: { msg: 1, rev: 1, miss: 1 }, done: 0 });
 
 // ===== Helpers =====
 let S = S0();
@@ -213,10 +216,10 @@ function sessOn(o) { // sessions on the day o days from today
   const a = hoursOn(o); // a booked session the hours no longer cover waits for a new time
   return l.map((x) => { const st = stOf(x.id, o, x.h); return Object.assign(x, { st: st === 'next' && !inHrs(a, x.h) ? 'wait' : st }); }).filter((x) => x.st !== 'gone').sort((a, b) => a.h - b.h);
 }
-const NOWH = 17.4; // the sample day is always at about 5:20 PM, so there are sessions behind and ahead
+const NOWH = clockNow().getHours() + clockNow().getMinutes() / 60; // the demo clock, shared with the member side
 const stOf = (id, o, h) => S.ov[id] || (o < 0 || (o === 0 && h < NOWH) ? 'done' : 'next');
 const nextOf = (m) => { for (let o = 0; o < 21; o++) { const x = sessOn(o).find((q) => q.m === m.id && q.st === 'next'); if (x) return x; } return null; };
-const teach = (o) => { const busy = sessOn(o).map((x) => x.h); return CLS[((WDAY + o) % 7 + 7) % 7].filter((c) => c[2] === 'HIIT' || c[2] === 'Core').map((c) => ({ n: c[2], h: c[0] + c[1] / 60, min: c[3], all: c[4], in: c[5] })).filter((c) => !busy.some((h) => h < c.h + c.min / 60 && c.h < h + 1)); };
+const teach = (o) => { const a = hoursOn(o); if (!a) return []; const busy = sessOn(o).map((x) => x.h); return CLS[((WDAY + o) % 7 + 7) % 7].filter((c) => (c[2] === 'HIIT' || c[2] === 'Core') && inHrs(a, c[0] + c[1] / 60)).map((c) => ({ n: c[2], h: c[0] + c[1] / 60, min: c[3], all: c[4], in: c[5] })).filter((c) => !busy.some((h) => h < c.h + c.min / 60 && c.h < h + 1)); };
 // Half-hour start times on a day. Up to S.lim members train at the same time; a time that reaches it is full.
 // m: whose booking this is (their own session closes that hour for them), skip: the session being moved
 const slotsOn = (o, m, skip) => { const a = hoursOn(o); if (!a) return []; const l = sessOn(o).filter((x) => x.id !== skip && x.st !== 'wait' && x.st !== 'noshow'), t = teach(o), r = []; const at = (h) => l.filter((x) => x.h <= h && h < x.h + 1).length;
@@ -575,8 +578,8 @@ const A = {
   ses: (x) => A.sheet('ses', x), cls: (c, o) => A.sheet('cls', c, o), bookM: (id) => { S.bk = { m: id, o: S.tab === 'cal' && !S.st.length ? S.day : 1, h: null }; if (!freeOn(S.bk.o).length) S.bk.o = 1; S.sheet = { n: 'book', a: [] }; }, bookH: (o, h) => { S.bk = { m: '', o, h }; S.sheet = { n: 'book', a: [] }; }, move: (x) => { S.bk = { m: x.m, o: x.o, h: null, mv: x }; S.sheet = { n: 'book', a: [] }; },
   bkM: (id) => { S.bk.m = id; }, bkO: (o) => { S.bk.o = o; if (freeOn(o, S.bk.m, S.bk.mv && S.bk.mv.id).indexOf(S.bk.h) < 0) S.bk.h = null; }, bkH: (h) => { S.bk.h = h; }, bkS: () => { const b = S.bk; if (b.mv) S.ov[b.mv.id] = 'gone'; S.extra.push({ id: 'x' + UID++, m: b.m, iso: iso(b.o), h: b.h }); if (S.tab === 'cal' && !S.st.length) S.day = b.o; closeTo(); say(first(M(b.m)) + (b.mv ? ' moved to ' : ' booked ') + day(b.o) + ', ' + hr(b.h) + '.'); },
   mark: (x, st) => { useOne(x, st); closeTo(); say({ done: 'Marked as done.', noshow: 'Marked as no-show.', gone: 'Session cancelled.', next: 'Back to booked.' }[st]); },
-  tog: (o, k) => { S[o][k] = S[o][k] ? 0 : 1; }, avail: (d) => { S.avail[d] = S.avail[d] ? null : [14, 22]; },
-  hdO: (o) => { const a = hoursOn(o), u = a || S.avail[(WDAY + o) % 7] || [14, 22]; S.hd = { o, on: !!a, a: u[0], b: u[1], lim: S.lim }; A.sheet('hday'); }, hdT: () => { S.hd.on = !S.hd.on; },
+  tog: (o, k) => { S[o][k] = S[o][k] ? 0 : 1; }, avail: (d) => { S.avail[d] = S.avail[d] ? null : HRS0.slice(); },
+  hdO: (o) => { const a = hoursOn(o), u = a || S.avail[(WDAY + o) % 7] || HRS0.slice(); S.hd = { o, on: !!a, a: u[0], b: u[1], lim: S.lim }; A.sheet('hday'); }, hdT: () => { S.hd.on = !S.hd.on; },
   todayS: (i) => { const m = doc(), l = JSON.parse(m.sent).wk.days; m.tdw = i === m.nx % l.length ? null : { d: iso(0), i, day: J(l[i]) }; link(m); closeTo(); say(first(m) + ' has ' + l[i].n + ' today.' + (m.tdw ? ' The plan stays the same.' : '')); },
   todayE: () => { const m = doc(), t = tdw(m), i = t ? t.i : m.nx % m.wk.days.length; if (t && t.ed && !changed(m)) m.wk.days[i] = J(t.day); cur().d = i; closeTo(); say('Change it, then tap Just Today.'); },
   justT: () => { const m = doc(), i = justT(m); if (i < 0) return; m.tdw = { d: iso(0), i, ed: 1, day: J(m.wk.days[i]) }; m.wk = JSON.parse(m.sent).wk; freshRef(); link(m); closeTo(); say(first(m) + ' has it for today. The plan stays the same.'); },
@@ -653,7 +656,7 @@ window.__coach = { show: () => { // a member who subscribed to the Online Plan o
   day: (o, skip) => ({ h: hoursOn(o), chg: iso(o) in S.dh, slots: slotsOn(o, 'm1', skip), free: freeOn(o, 'm1', skip) }),
   mine: () => { const m = M('m1'), l = []; for (let o = 0; o < 21; o++) l.push(...sessOn(o).filter((x) => x.m === 'm1' && (x.st === 'next' || x.st === 'wait'))); return { left: m.left, total: m.total, next: l.filter((x) => x.st === 'next'), wait: l.filter((x) => x.st === 'wait') }; },
   book: (o, h, old) => { if (old) S.ov[old] = 'gone'; S.extra.push({ id: 'x' + UID++, m: 'm1', iso: iso(o), h }); },
-  set: (k) => { const t = iso(0); S.extra = S.extra.filter((x) => !(x.m === 'm1' && x.iso === t)); delete S.dh[t]; if (k === 'booked' || k === 'moved') S.extra.push({ id: 'x' + UID++, m: 'm1', iso: t, h: 19 }); if (k === 'off') S.dh[t] = null; if (k === 'moved') S.dh[t] = [13, 18]; }, // one kind of day, for showing Home
+  set: (k) => { const t = iso(0); S.extra = S.extra.filter((x) => !(x.m === 'm1' && x.iso === t)); delete S.dh[t]; if (k === 'booked' || k === 'moved') S.extra.push({ id: 'x' + UID++, m: 'm1', iso: t, h: 19 }); if (k === 'off') S.dh[t] = null; if (k === 'moved') S.dh[t] = [17, 19]; }, // one kind of day, for showing Home
  omar: () => { const m = JSON.parse(M('m1').sent); return m.diet.on; } };
 const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ role: root.hidden ? '' : 'coach', S, UID }));
 if (hot && hot.ready) hot.ready((d) => { if (d && d.S) { S = d.S; UID = d.UID; if (d.role) window.__role('coach'); } });

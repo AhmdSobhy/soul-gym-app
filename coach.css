@@ -227,7 +227,7 @@ html.sa #coach,html.sa #gate{bottom:auto;height:var(--fullh,100vh)}
 #coach .chbar{display:flex;align-items:center;gap:8px;background:#2A2110;border:1px solid rgba(242,183,64,.45);box-shadow:0 12px 32px rgba(0,0,0,.6)}
 #coach .chbar>button:first-child{flex:1;min-height:52px;padding:0 0 0 18px;display:flex;flex-direction:column;justify-content:center}
 #coach .chbar small{color:var(--brand)}
-#coach .chbar .pri{width:auto;flex:1.4;border-radius:26px;min-height:52px}
+#coach .chbar .jt{width:auto;flex:1.1;border-radius:26px;min-height:52px;padding:0 6px}#coach .chbar .pri{width:auto;flex:1.4;border-radius:26px;min-height:52px}
 #coach .scrim{position:absolute;inset:0;background:rgba(0,0,0,.62);z-index:6}
 #coach .sheet{position:absolute;left:0;right:0;bottom:0;z-index:7;max-height:90%;overflow-y:auto;overscroll-behavior:contain;background:#17130C;border-radius:26px 26px 0 0;border-top:1px solid var(--ln);padding:16px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;animation:coUp .2s ease-out}
 #coach .sheet>*{flex:none}

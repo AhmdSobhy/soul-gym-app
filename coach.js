@@ -1,4 +1,5 @@
 // Coach side of the Soul Gym app. Loaded by index.html after the member app, and built on its data.
+// The laptop layout (1024 px and wider) is in coach-desk.js and uses the same data and actions.
 // Screens: V (pages), MT (member tabs), X (sheets). Actions: A. State: S. Sample members: M0.
 (function () {
 'use strict';
@@ -244,6 +245,7 @@ function diff(m) { // plain list of what is different from the plan the member h
   Object.keys(q).forEach((u) => { const x = p[u], y = q[u]; if (!x) return; const n = exName(y);
     if (x.x !== y.x) out.push(exName(x) + ' → ' + n); if (x.s !== y.s) out.push(n + ': ' + x.s + ' → ' + plural(y.s, 'set')); if (x.r !== y.r) out.push(n + ': ' + y.r + ' reps');
     if (x.kg !== y.kg && x.x === y.x) out.push(n + ': ' + x.kg + ' → ' + y.kg + ' kg'); if (x.rest !== y.rest) out.push(n + ': rest ' + mmss(y.rest)); if (x.note !== y.note) out.push(n + ': ' + (y.note ? 'note added' : 'note removed')); });
+  const at = (w, u) => w.days.findIndex((d) => d.ex.some((e) => e.u === +u)); if (A.days.length === B.days.length) Object.keys(q).forEach((u) => { if (p[u] && at(A, u) !== at(B, u)) out.push(exName(q[u]) + ' moved to ' + B.days[at(B, u)].n); }); // laptop: dragged to another day
   B.days.forEach((d, i) => { const o = A.days[i]; if (!o) { out.push('Added workout ' + d.n); return; } if (o.n !== d.n) out.push(o.n + ' is now ' + d.n); if (String(o.wd) !== String(d.wd)) out.push(d.n + ' on ' + W(d.wd)); if (o.ex.length === d.ex.length && o.ex.every((e) => d.ex.some((z) => z.u === e.u)) && o.ex.some((e, k) => e.u !== d.ex[k].u)) out.push(d.n + ': new order'); });
   if (A.days.length > B.days.length) out.push(plural(A.days.length - B.days.length, 'workout') + ' removed');
   const X = a.diet, Y = m.diet;
@@ -261,17 +263,17 @@ function keep(label) { const c = cur(); const d = doc(); const b = JSON.stringif
 // ===== Screens =====
 const mCard = (m) => { const n = needs(m); return row({ a: act('open', m.id, 'ov'), pre: av(m), t: esc(m.n), s: n.length ? n[0].t : sub(m), sc: n.length ? n[0].c : '', r: m.on ? onTag : n.length > 1 ? `<i class="cnt">+${n.length - 1}</i>` : '' }); };
 const V = {};
+const nextCard = () => { const nx = sessOn(0).find((x) => x.st === 'next' && !M(x.m).on), m = nx && M(nx.m), tr = sessOn(1); return m ? `<section class="card a-wo"><button class="hdrow"${act('open', m.id, 'ov')}>${av(m, 48)}<span class="gr"><span class="cap ac">Next session · ${hr(nx.h)}</span><b class="big">${esc(m.n)}</b><small>${plans(m) ? m.wk.days[m.nx % m.wk.days.length].n : 'First session'} · ${plural(m.left, 'session')} left</small></span>${ic('chevron-right', 18, 'var(--mu)')}</button>
+  ${m.alert ? warn(m.alert) : ''}${plans(m) ? `<div class="pics">${m.wk.days[m.nx % m.wk.days.length].ex.slice(0, 5).map((e) => pic(CX[e.x], 52)).join('')}</div>${btn('pri', 'Start Session', 'start', nx.id, m.id)}` : btn('pri', 'Create a Plan', 'open', m.id, 'wk')}</section>` : `<section class="card"><b class="big">Done for today</b><small>${tr.length ? 'Tomorrow starts at ' + hr(tr[0].h) + ' with ' + esc(M(tr[0].m).n) : 'No sessions tomorrow'}</small></section>`; };
 V.home = () => {
-  const l = sessOn(0), dn = l.filter((x) => x.st === 'done').length; const nx = l.find((x) => x.st === 'next' && !M(x.m).on); const m = nx && M(nx.m);
+  const l = sessOn(0), dn = l.filter((x) => x.st === 'done').length; const nx = l.find((x) => x.st === 'next' && !M(x.m).on);
   const need = []; S.m.forEach((q) => needs(q).forEach((n) => need.push({ m: q, n }))); const un = S.m.reduce((a, q) => a + q.unread, 0);
   const ord = ['new', 'rev', 'cyc', 'msg', 'away', 'end', 'left']; need.sort((a, b) => ord.indexOf(a.n.k) - ord.indexOf(b.n.k)); const seen = {}; const lead = need.filter((x) => (seen[x.n.k + !!x.m.on] ? 0 : (seen[x.n.k + !!x.m.on] = 1)));
   const rest = l.filter((x) => x !== nx && x.st === 'next'); const tm = teach(0).filter((c) => c.h > NOWH); const trained = S.m.filter((q) => q.last === 0).length; const dp = S.m.filter((q) => q.diet.on && !q.on), onl = S.m.filter((q) => q.on).length;
-  const tr = sessOn(1);
   return `<header class="hd">${LOGO}<span class="gr"></span><button class="rnd" aria-label="Messages, ${un} new"${act('inbox')}>${ic('message-circle', 20)}${un ? `<i>${un}</i>` : ''}</button></header>
   <div class="two"><button class="gold"${act('tab', 'cal')}><span class="cap">Today</span><span><b>${dn}</b> of ${plural(l.length, 'session')}</span><span class="bar"><i style="width:${l.length ? dn / l.length * 100 : 0}%"></i></span></button>
   <button class="card tight"${act('tab', 'mem')}><span class="cap">${ic('users', 13, 'var(--brand)')}Members</span><span><b class="g">${S.m.length - onl}</b> private · <b class="cy">${onl}</b> online</span><span class="tags"><i class="tg r">${trained} trained today</i></span></button></div>
-  ${m ? `<section class="card a-wo"><button class="hdrow"${act('open', m.id, 'ov')}>${av(m, 48)}<span class="gr"><span class="cap ac">Next session · ${hr(nx.h)}</span><b class="big">${esc(m.n)}</b><small>${plans(m) ? m.wk.days[m.nx % m.wk.days.length].n : 'First session'} · ${plural(m.left, 'session')} left</small></span>${ic('chevron-right', 18, 'var(--mu)')}</button>
-  ${m.alert ? warn(m.alert) : ''}${plans(m) ? `<div class="pics">${m.wk.days[m.nx % m.wk.days.length].ex.slice(0, 5).map((e) => pic(CX[e.x], 52)).join('')}</div>${btn('pri', 'Start Session', 'start', nx.id, m.id)}` : btn('pri', 'Create a Plan', 'open', m.id, 'wk')}</section>` : `<section class="card"><b class="big">Done for today</b><small>${tr.length ? 'Tomorrow starts at ' + hr(tr[0].h) + ' with ' + esc(M(tr[0].m).n) : 'No sessions tomorrow'}</small></section>`}
+  ${nextCard()}
   ${lead.length ? eye('Needs you', `<button class="lnk"${act('needs')}>See All ${need.length}</button>`) + `<div class="list">${lead.map((x) => row({ a: x.n.a, pre: av(x.m, 42), t: esc(x.m.n), s: x.n.t, sc: x.n.c })).join('')}</div>` : ''}
   ${rest.length || tm.length ? eye('Later today') + `<div class="list">${rest.map((x) => ({ h: x.h, t: sesRow(x) })).concat(tm.map((c) => ({ h: c.h, t: clsRow(c, 0) }))).sort((a, b) => a.h - b.h).map((x) => x.t).join('')}</div>` : ''}
   <button class="card diet line"${act('needsF', 'Diet plan')}>${icb('utensils', '#2EC27E')}<span class="gr"><b>Meals logged</b><small>${plural(dp.length, 'member')} on a diet plan</small></span><b class="n">${Math.round(dp.reduce((a, q) => a + q.meals, 0) / (dp.length || 1))}%</b></button>`;
@@ -280,8 +282,9 @@ const sesRow = (x) => { const m = M(x.m), what = m.on ? 'Online Plan meeting' : 
 const clsRow = (c, o) => row({ a: act('cls', c, o), pre: `<span class="tm">${hr(c.h).replace(' ', '<br>')}</span>${icb('users-round', '#A78BFA')}`, t: c.n + ' class', s: c.in + ' of ' + c.all + ' booked · ' + c.min + ' min' });
 
 const FLT = ['All', 'Needs you', 'Private', 'Online', 'Plan ending', 'Diet plan', 'Workout only'];
+const F = { 'All': () => 1, 'Needs you': (m) => needs(m).length, 'Private': (m) => !m.on, 'Online': (m) => !!m.on, 'Plan ending': (m) => needs(m).some((n) => n.k === 'end' || n.k === 'left' || n.k === 'cyc'), 'Diet plan': (m) => m.diet.on, 'Workout only': (m) => !m.diet.on && !(m.on && m.on.k === 'diet') };
 V.mem = () => {
-  const q = S.q.trim().toLowerCase(); const F = { 'All': () => 1, 'Needs you': (m) => needs(m).length, 'Private': (m) => !m.on, 'Online': (m) => !!m.on, 'Plan ending': (m) => needs(m).some((n) => n.k === 'end' || n.k === 'left' || n.k === 'cyc'), 'Diet plan': (m) => m.diet.on, 'Workout only': (m) => !m.diet.on && !(m.on && m.on.k === 'diet') };
+  const q = S.q.trim().toLowerCase();
   const l = S.m.filter((m) => F[S.flt](m) && (!q || (m.n + ' ' + m.goal + ' ' + m.tel).toLowerCase().indexOf(q) > -1)); l.sort((a, b) => (needs(b).length ? 1 : 0) - (needs(a).length ? 1 : 0) || a.n.localeCompare(b.n));
   return `<header class="hd"><h1>Members</h1><span class="gr"></span><button class="rnd gd" aria-label="Add member"${act('sheet', 'addM')}>${ic('user-plus', 20)}</button></header>${find('q-mem', 'Search name, goal or phone', S.q, 'q')}
   <div class="chips scr">${FLT.map((f) => `<button class="chip${S.flt === f ? ' on' : ''}" aria-pressed="${S.flt === f}"${act('flt', f)}>${f} <small>${S.m.filter(F[f]).length}</small></button>`).join('')}</div>
@@ -351,8 +354,9 @@ MT.di = (m, t) => {
 
 // Progress
 function line(id, v, lb, c, u) {
-  const lo = Math.min(...v), hi = Math.max(...v), pd = (hi - lo) * 0.18 || 1, a = lo - pd, b = hi + pd; const X = (i) => 34 + i * (276 / Math.max(1, v.length - 1)), Y = (n) => 112 - (n - a) / (b - a) * 96; const p = v.map((n, i) => X(i).toFixed(1) + ',' + Y(n).toFixed(1)); const T = S.tip && S.tip[0] === id ? S.tip[1] : v.length - 1; const f = (n) => (Math.round(n * 10) / 10) + '';
-  return `<svg class="ch" viewBox="0 0 320 136" role="img" aria-label="${f(v[0])} to ${f(v[v.length - 1])} ${u}">${[hi, (hi + lo) / 2, lo].map((n) => `<path d="M34 ${Y(n)}H310" stroke="rgba(255,226,160,.1)"/><text x="28" y="${Y(n) + 4}" text-anchor="end">${f(n)}</text>`).join('')}<path d="M${p.join('L')}L${X(v.length - 1)},114L34,114Z" fill="${c}" opacity=".1"/><path d="M${p.join('L')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M${X(T)} 12V114" stroke="rgba(255,255,255,.18)"/><circle cx="${X(T)}" cy="${Y(v[T])}" r="5" fill="${c}" stroke="#14110B" stroke-width="2"/><text x="34" y="131">${lb[0]}</text><text x="310" y="131" text-anchor="end">${lb[lb.length - 1]}</text>${v.map((n, i) => `<rect x="${X(i) - 138 / Math.max(1, v.length - 1)}" y="0" width="${276 / Math.max(1, v.length - 1)}" height="120" fill="transparent"${act('tip', id, i)} data-hov="1"/>`).join('')}</svg><p class="tipl"><b>${f(v[T])} ${u}</b> ${lb[T]}</p>`;
+  const wd = DK && DK.wide(), R = wd ? (id === 'w' && window.innerWidth < 1240 ? 490 : 690) : 310, Q = R - 34, H = wd ? 176 : 112; // right edge, plot width, plot bottom
+  const lo = Math.min(...v), hi = Math.max(...v), pd = (hi - lo) * 0.18 || 1, a = lo - pd, b = hi + pd; const X = (i) => 34 + i * (Q / Math.max(1, v.length - 1)), Y = (n) => H - (n - a) / (b - a) * (H - 16); const p = v.map((n, i) => X(i).toFixed(1) + ',' + Y(n).toFixed(1)); const T = S.tip && S.tip[0] === id ? S.tip[1] : v.length - 1; const f = (n) => (Math.round(n * 10) / 10) + '';
+  return `<svg class="ch" viewBox="0 0 ${R + 10} ${H + 24}" role="img" aria-label="${f(v[0])} to ${f(v[v.length - 1])} ${u}">${[hi, (hi + lo) / 2, lo].map((n) => `<path d="M34 ${Y(n)}H${R}" stroke="rgba(255,226,160,.1)"/><text x="28" y="${Y(n) + 4}" text-anchor="end">${f(n)}</text>`).join('')}<path d="M${p.join('L')}L${X(v.length - 1)},${H + 2}L34,${H + 2}Z" fill="${c}" opacity=".1"/><path d="M${p.join('L')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M${X(T)} 12V${H + 2}" stroke="rgba(255,255,255,.18)"/><circle cx="${X(T)}" cy="${Y(v[T])}" r="5" fill="${c}" stroke="#14110B" stroke-width="2"/><text x="34" y="${H + 19}">${lb[0]}</text><text x="${R}" y="${H + 19}" text-anchor="end">${lb[lb.length - 1]}</text>${v.map((n, i) => `<rect x="${X(i) - Q / 2 / Math.max(1, v.length - 1)}" y="0" width="${Q / Math.max(1, v.length - 1)}" height="${H + 8}" fill="transparent"${act('tip', id, i)} data-hov="1"/>`).join('')}</svg><p class="tipl"><b>${f(v[T])} ${u}</b> ${lb[T]}</p>`;
 }
 const series = (m) => { const n = Math.max(2, Math.min(9, m.wk.week + 1)); const v = Array.from({ length: n }, (_, i) => { const f = i / (n - 1); return i === n - 1 ? m.w : +(m.w0 + (m.w - m.w0) * f + Math.sin(i * 2.1 + +m.id.slice(1)) * 0.25 * (i ? 1 : 0)).toFixed(1); }); return { v, l: v.map((_, i) => (i === n - 1 ? 'Now' : fDM(dAdd(NOW0, -(n - 1 - i) * 7)))) }; };
 MT.pr = (m) => {
@@ -378,10 +382,10 @@ V.cal = () => {
 };
 
 // Plan library
+const tplCards = (k) => { const W = k === 'wk', L = W ? S.tw : S.td; return L.map((t) => (W ? `<button class="tpl"${act('tpl', 'wk', t.id)} style="background-image:linear-gradient(90deg,#14110B 50%,rgba(20,17,11,0) 82%),url(./img/day-${t.art || 'Push'}.jpg)"><b>${esc(t.n)}</b><small>${t.s}</small><em>${plural(t.wk.days.length, 'workout')} · ${t.wk.weeks} weeks</em></button>` : `<button class="tpl dt"${act('tpl', 'diet', t.id)}><span class="gr"><b>${esc(t.n)}</b><small>${t.s}</small><em>${num(t.diet.target)} kcal · ${plural(t.diet.menus.length, 'menu')}</em></span><span class="stk">${['beef', 'gyog', 'salad'].map((k) => foodPic(k, 46)).join('')}</span></button>`)).join(''); };
 V.lib = () => {
-  const W = S.pt === 'wk', L = W ? S.tw : S.td;
   return `<header class="hd"><h1>Plans</h1><span class="gr"></span><button class="rnd gd" aria-label="New plan"${act('newT')}>${ic('plus', 22)}</button></header><div class="seg two2">${[['wk', 'Workout'], ['diet', 'Diet']].map((x) => `<button aria-pressed="${S.pt === x[0]}" aria-selected="${S.pt === x[0]}"${act('pt', x[0])}>${x[1]}</button>`).join('')}</div>
-  <div class="tpls">${L.map((t) => (W ? `<button class="tpl"${act('tpl', 'wk', t.id)} style="background-image:linear-gradient(90deg,#14110B 50%,rgba(20,17,11,0) 82%),url(./img/day-${t.art || 'Push'}.jpg)"><b>${esc(t.n)}</b><small>${t.s}</small><em>${plural(t.wk.days.length, 'workout')} · ${t.wk.weeks} weeks</em></button>` : `<button class="tpl dt"${act('tpl', 'diet', t.id)}><span class="gr"><b>${esc(t.n)}</b><small>${t.s}</small><em>${num(t.diet.target)} kcal · ${plural(t.diet.menus.length, 'menu')}</em></span><span class="stk">${['beef', 'gyog', 'salad'].map((k) => foodPic(k, 46)).join('')}</span></button>`)).join('')}</div>`;
+  <div class="tpls">${tplCards(S.pt)}</div>`;
 };
 V.tpl = (t) => { const d = doc(); return `${back('Plans')}<div class="who"><span class="gr"><h1>${esc(d.n)}</h1><small>${d.s}</small></span><button class="rnd" aria-label="Rename plan"${act('sheet', 'tname')}>${ic('pencil', 18)}</button></div>${btn('pri ' + (t.k === 'wk' ? 'a-wo' : 'a-diet'), 'Give to Members', 'sheet', 'give')}${MT[t.k === 'wk' ? 'wk' : 'di'](d, t)}`; };
 
@@ -565,15 +569,17 @@ function morph(a, b) {
   if (a.localName === 'textarea') { if (document.activeElement !== a) a.value = b.textContent; return; }
   B1.forEach((y, i) => { const x = A1[i]; if (!x) a.appendChild(y); else if (x.nodeName !== y.nodeName || (x.id || '') !== (y.id || '') || (x.dataset && x.dataset.k !== y.dataset.k)) a.replaceChild(y, x); else if (x.nodeType === 3) { if (x.data !== y.data) x.data = y.data; } else if (x.nodeType === 1) morph(x, y); });
   for (let i = B1.length; i < A1.length; i++) a.removeChild(A1[i]);
+  if (a.localName === 'select') a.value = b.value;
 }
 const NAV = [['home', 'Home', 'house'], ['mem', 'Members', 'users'], ['cal', 'Schedule', 'calendar-days'], ['lib', 'Plans', 'clipboard-list'], ['prof', 'Profile', 'user']];
-let lastK = '', pos = {}, lastM = 0;
+let DK = null, lastK = '', pos = {}, lastM = 0;
 function render() {
   if (root.hidden) return;
-  const t = top(), v = S.ses ? 'ses' : t ? t.v : S.tab; const k = S.ses ? 'ses' + S.ses.end + (S.ses.end ? '' : S.ses.i) : t ? S.st.length + t.v + t.id + (t.t || '') : S.tab;
+  const wide = DK && DK.wide(), t = top(), v = S.ses ? 'ses' : t ? t.v : S.tab; const k = S.ses ? 'ses' + S.ses.end + (S.ses.end ? '' : S.ses.i) : t ? S.st.length + t.v + t.id + (t.t || '') : S.tab;
   const m = t && t.v === 'member' ? M(t.id) : null, ch = m && !S.ses && changed(m) ? diff(m) : null; const full = v === 'ses' || v === 'chat';
   const sh = S.sheet ? X[S.sheet.n](...S.sheet.a) : '';
-  const html = `<div class="dk co"><main data-k="${k}" class="${full ? 'full' : 'mainscroll pg'}">${V[v](t)}</main>${full ? '<i hidden></i>' : ch ? `<div class="chbar"><button${act('sheet', 'chg')}><b>${ch.length ? plural(ch.length, 'change') : 'Changes'}</b><small>See ${ch.length === 1 ? 'It' : 'All'}</small></button>${btn('pri', 'Send to ' + esc(first(m)), 'send')}</div>` : `<nav class="glassnav">${NAV.map((n) => `<button${n[0] === S.tab ? ' aria-current="page"' : ''}${act('tab', n[0])}>${ic(n[2], 21)}<span>${n[1]}</span></button>`).join('')}</nav>`}${sh ? `<div class="scrim"${act('scrim')}></div><section class="sheet" role="dialog" aria-modal="true" data-k="${S.sheet.n}">${sh}</section>` : ''}${S.toast ? `<div class="toast${ch ? ' hi' : ''}" role="status"><span>${esc(S.toast.t)}</span>${S.toast.u ? `<button${act('undo')}>Undo</button>` : ''}</div>` : ''}</div>`;
+  const tail = `${sh ? `<div class="scrim"${act('scrim')}></div><section class="sheet" role="dialog" aria-modal="true" data-k="${S.sheet.n}">${sh}</section>` : ''}${S.toast ? `<div class="toast${ch ? ' hi' : ''}" role="status"><span>${esc(S.toast.t)}</span>${S.toast.u ? `<button${act('undo')}>Undo</button>` : ''}</div>` : ''}`;
+  const html = wide ? DK.html(v, t, v === 'chat' || v === 'inbox' ? 'msgs' : k, tail) : `<div class="dk co"><main data-k="${k}" class="${full ? 'full' : 'mainscroll pg'}">${V[v](t)}</main>${full ? '<i hidden></i>' : ch ? `<div class="chbar"><button${act('sheet', 'chg')}><b>${ch.length ? plural(ch.length, 'change') : 'Changes'}</b><small>See ${ch.length === 1 ? 'It' : 'All'}</small></button>${btn('pri', 'Send to ' + esc(first(m)), 'send')}</div>` : `<nav class="glassnav">${NAV.map((n) => `<button${n[0] === S.tab ? ' aria-current="page"' : ''}${act('tab', n[0])}>${ic(n[2], 21)}<span>${n[1]}</span></button>`).join('')}</nav>`}${tail}</div>`;
   const old = root.querySelector('.mainscroll'); if (old && lastK !== k) pos[lastK] = old.scrollTop;
   const b = document.createElement('div'); b.innerHTML = html; if (root.firstElementChild) morph(root.firstElementChild, b.firstElementChild); else root.appendChild(b.firstElementChild);
   const el = root.querySelector('.mainscroll');
@@ -598,6 +604,7 @@ window.__coachPlan = (pt) => { // called by the member app each time it (re)star
     const l = SLOTS.reduce((a, s) => a.concat(DISH_ING[s[0] + 'a']), []); const q = mac(l); window.__coachTgt = { k: ingK(l), p: q[0], c: q[1], f: q[2], fib: 31 }; if (!pt) window.__onlineDiet = { weeks: 7, sel: { m1: ['m1a', 'm1b', 'm1c'], m2: ['m2a', 'm2b', 'm2c'], pre: ['prea', 'preb', 'prec'], m4: ['m4a', 'm4b', 'm4c'] } }; }
   if (pt) { PW = Math.max(4, p.wk.weeks); PLAN_END = dAdd(WEEK0, PW * 7 - 22); } else if (p.wk.days.length) { PW = 7; PLAN_WEEK = 1; PLAN_END = dAdd(NOW0, 45); }
 };
+DK = window.__coachDesk && window.__coachDesk({ get S() { return S; }, root, render, LOGO, V, MT, A, N, F, FLT, M, ic, icb, act, typ, btn, esc, av, pic, foodPic, row, eye, back, warn, find, plural, num, hr, day, first, needs, sub, sessOn, nextOf, teach, freeOn, diff, changed, plans, ready, CX, doc, cur, exBy, SLOT_K, SLOT_N, ingK, menuK, mac, MC, allergy, alertsOf, sesRow, clsRow, nextCard, tplCards, cycP, dayN, KIND, NOWH, REPS });
 window.__coach = { show: () => { // a member who subscribed to the Online Plan on the member side shows up here as a new one
   const o = window.__online; if (o && !o.until && !M('m40')) { const m = seedM('m40', 'Adam Samy', 'Build muscle', 26, 177, [74, 74, 78], '', [], 1, 7, 1, 0, null, [0, 0], [], 18, null, 0, 99, '', { fresh: true, joined: 0 }); m.sent = ''; setOn(m, o.k); S.m.push(m); }
   root.hidden = false; render(); }, linked: () => S.link || '', omar: () => { const m = JSON.parse(M('m1').sent); return m.diet.on; } };

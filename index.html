@@ -71,10 +71,10 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
-<script>(function(){var V='20261227224529';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261227225107';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
 <!-- Start screen: Coach or Trainee. #member, #private and #workout-only open the member side directly, #coach the coach side. -->
-<link rel="stylesheet" href="./coach.css?v=20261227224529">
-<link rel="stylesheet" href="./coach-desk.css?v=20261227224529" media="(min-width:1024px)">
+<link rel="stylesheet" href="./coach.css?v=20261227225107">
+<link rel="stylesheet" href="./coach-desk.css?v=20261227225107" media="(min-width:1024px)">
 <style>
 #gate{position:fixed;inset:0;z-index:20;background:#0A0805;color:#fff;font-family:'DM Sans',-apple-system,sans-serif;display:none;overflow:hidden}
 html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visibility:hidden}
@@ -1716,7 +1716,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 </sc-if>
 
 <sc-if value="{{hasToast}}">
-<div role="status" style="position: absolute; left: 16px; right: 16px; top: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.45); background: var(--ink); color: var(--bg); border-radius: 14px; padding: 12px 16px; font-size: 14px; font-weight: 500; z-index: 6">{{toast}}</div>
+<div role="status" style="pointer-events: none; position: absolute; left: 16px; right: 16px; top: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.45); background: var(--ink); color: var(--bg); border-radius: 14px; padding: 12px 16px; font-size: 14px; font-weight: 500; z-index: 6">{{toast}}</div>
 </sc-if>
 </div>
 </template>
@@ -1947,7 +1947,7 @@ const RMIN = 10, RMAX = 12;
 const HIST_F = [0.8, 0.85, 0.9, 0.95, 1];
 const MUSC_ALL = { Push: ['Chest', 'Chest', 'Chest', 'Shoulders', 'Shoulders', 'Triceps', 'Triceps'], Pull: ['Back', 'Back', 'Back', 'Rear delts', 'Biceps', 'Biceps', 'Lower back'], Leg: ['Warm-up', 'Quads', 'Quads', 'Hamstrings', 'Calves', 'Quads'] };
 // ===== Soul Gym: member types, programs, classes, membership (sample data) =====
-let COACH = location.hash === '#private'; // #private opens private training, anything else a regular member
+let COACH = location.hash !== '#member' && location.hash !== '#workout-only'; // the member side starts in private training; #member starts without a trainer
 let PROG = 'ppl';
 // Length and current week of the workout plan. Trainer plan: 15 weeks. Member's own plan: whatever they picked.
 let PW = COACH ? 15 : 6, PLAN_WEEK = 4;
@@ -2132,7 +2132,7 @@ class Component extends DCLogic {
   constructor(...args) {
     super(...args);
     this.state = {
-      screen: 'today', ptDiet: location.hash !== '#workout-only' && !(window.__coach && window.__coach.linked() === 'pt' && !window.__coach.omar()), ownDiet: (!COACH && window.__onlineDiet) || null, olK: 'both', bp: null, db: null, lib: null, libQ: '', gGrp: 'All', gQ: '', mach: 0, fSheet: null, fQ: '', fl: { Breakfast: [{ k: 'egg', a: 2 }, { k: 'baladi', a: 90 }], Lunch: [], Dinner: [], Snacks: [] }, csub: {}, subFor: null, pack: 6, pay: 'Card', chat: [], chatQ: '', chatRead: false, chatFrom: 'more', nRead: {}, entry: false, frz: 0, frzUsed: 0, guests: 2, inbody: false, askCoach: false, clsDay: 0, bk: {}, foodTip: false, infoFrom: 'today', bkS: null, days: false,
+      screen: 'today', ptDiet: location.hash !== '#workout-only' && !(COACH && window.__coach && !window.__coach.omar()), ownDiet: (!COACH && window.__onlineDiet) || null, olK: 'both', bp: null, db: null, lib: null, libQ: '', gGrp: 'All', gQ: '', mach: 0, fSheet: null, fQ: '', fl: { Breakfast: [{ k: 'egg', a: 2 }, { k: 'baladi', a: 90 }], Lunch: [], Dinner: [], Snacks: [] }, csub: {}, subFor: null, pack: 6, pay: 'Card', chat: [], chatQ: '', chatRead: false, chatFrom: 'more', nRead: {}, entry: false, frz: 0, frzUsed: 0, guests: 2, inbody: false, askCoach: false, clsDay: 0, bk: {}, foodTip: false, infoFrom: 'today', bkS: null, days: false,
       menu: DAYS.map((_, d) => ({ m1: ROT.m1[d], m2: ROT.m2[d], pre: ROT.pre[d], m4: ROT.m4[d] })),
       ingSw: {}, logs: initLogs(), open: TODAY + '-m2', prepOpen: null, sheet: null, mealSheet: null, logEdit: null,
       mView: 'day', mDay: TODAY, bought: {},
@@ -3431,18 +3431,18 @@ class Component extends DCLogic {
   }
 }
 
-const startMember = () => window.__startProto(Component, document.getElementById('tpl').content, document.getElementById('app'));
+const startMember = () => { window.__startProto(Component, document.getElementById('tpl').content, document.getElementById('app')); const m = document.querySelector('#app .mainscroll'); if (m) m.scrollTop = 0; };
 startMember();
 // Which side is open. When the coach has sent a new plan to the sample private member or online member, the member side opens in that mode with that plan.
 window.__role = (r) => {
   document.documentElement.dataset.role = r; const c = document.getElementById('coach'); c.hidden = r !== 'coach';
   if (r === 'coach' && window.__coach) window.__coach.show();
-  const to = r === 'trainee' && window.__coach && window.__coach.linked();
-  if (to) { COACH = to === 'pt'; PW = COACH ? 15 : 6; PLAN_WEEK = 4; PLAN_END = dAdd(WEEK0, PW * 7 - 22); MYPLAN = template('ppl'); setSessions(MYPLAN); window.__coachPlan(COACH); startMember(); }
+  if (r === 'trainee' && window.__coach) { COACH = true; PW = 15; // Trainee always opens in private training; the switch on Home turns it off
+    PLAN_WEEK = 4; PLAN_END = dAdd(WEEK0, PW * 7 - 22); MYPLAN = template('ppl'); setSessions(MYPLAN); window.__coachPlan(COACH); startMember(); }
 };
 </script>
-<script src="./coach-desk.js?v=20261227224529"></script>
-<script src="./coach.js?v=20261227224529"></script>
+<script src="./coach-desk.js?v=20261227225107"></script>
+<script src="./coach.js?v=20261227225107"></script>
 <script>if (document.documentElement.dataset.role === 'coach') window.__role('coach'); else if (COACH) startMember(); // the trainer's schedule is ready now
 (function () { var t = 0; function off() { clearTimeout(t); } // hold the logo on Home for a moment
   document.addEventListener('pointerdown', function (e) { off(); if (e.target.closest && e.target.closest('[data-hold=days]')) t = setTimeout(function () { window.__openDays && window.__openDays(); }, 550); });

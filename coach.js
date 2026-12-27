@@ -525,7 +525,7 @@ function giveWk(m, w) { // a saved plan on a member: own weights where known, da
 }
 function giveDiet(m, d) { m.diet = Object.assign(J(d), { on: true, week: 1 }, m.on ? { weeks: 7 } : {}); if (m.avoid.length) m.diet.menus.forEach((x) => { SLOT_K.forEach((s) => { if (x[s]) x[s].ings = x[s].ings.filter((g) => m.avoid.indexOf(g[0]) < 0); }); scaleMenu(x, m.diet.target); }); }
 function sendPlan(m) { const l = diff(m); m.hist.unshift({ l, b: m.sent }); m.sent = JSON.stringify({ wk: m.wk, diet: m.diet }); m.fresh = false; m.next = 0; if (m.on && m.on.d <= 3) { m.on.n++; m.on.d = CYC; m.wk.week = m.diet.week = 1; m.sent = JSON.stringify({ wk: m.wk, diet: m.diet }); } link(m); return l; }
-const link = (m) => { if (m.id === 'm1') S.link = 'pt'; if (m.id === 'm40') { S.link = 'on'; window.__online = Object.assign(window.__online || { k: m.on.k }, { until: +dAdd(NOW0, m.on.d) }); } };
+const link = (m) => { if (m.id === 'm1') S.lpt = 1; if (m.id === 'm40') { S.lon = 1; window.__online = Object.assign(window.__online || { k: m.on.k }, { until: +dAdd(NOW0, m.on.d) }); } };
 const closeTo = () => { S.sheet = null; S.lq = ''; S.lg = null; };
 const chatPush = (m, t) => { m.msgs.push({ me: 1, t }); m.unread = 0; if (m.id === 'm1') (window.__coachMsgs = window.__coachMsgs || []).push({ me: 0, t }); };
 const hitBy = (d) => sessOn(d.o).filter((x) => x.st === 'next' && !inHrs(d.on ? [d.a, d.b] : null, x.h)); // sessions a change of hours leaves without a time
@@ -565,7 +565,7 @@ const A = {
   dupT: () => { const c = cur(), t = J(doc()); t.id = (c.k === 'wk' ? 'w' : 'd') + (900 + UID++); t.n += ' copy'; (c.k === 'wk' ? S.tw : S.td).unshift(t); c.id = t.id; closeTo(); }, delT: () => { const c = cur(); keep('Plan deleted'); if (c.k === 'wk') S.tw = S.tw.filter((t) => t.id !== c.id); else S.td = S.td.filter((t) => t.id !== c.id); A.back(); },
   pk: (id) => { S.pk = S.pk.indexOf(id) > -1 ? S.pk.filter((x) => x !== id) : S.pk.concat([id]); }, pkAll: () => { S.pk = S.pk.length === S.m.length ? [] : S.m.map((m) => m.id); }, give: () => { const c = cur(), t = doc(); if (c.k === 'wk' && !t.wk.days.length) { closeTo(); say('Add a workout to this plan first.'); return; } S.pk.forEach((id) => { const m = M(id); if (c.k === 'wk') giveWk(m, t.wk); else giveDiet(m, t.diet); sendPlan(m); }); const n = S.pk.length; closeTo(); say(t.n + ' sent to ' + plural(n, 'member') + '.'); },
   nudge: (id) => { A.sheet('nudge', id); S.cst = NUDGE[0]; }, nudgeT: (t) => { S.cst = t; const e = document.getElementById('cst'); if (e) e.value = t; },
-  nudgeS: (id) => { const m = M(id), t = (S.cst || '').trim(); if (!t) { say('Write the note first.'); return; } chatPush(m, t); m.nudged = 1; S.cst = ''; if (id === 'm1') { S.link = 'pt'; window.__coachNote = t; } closeTo(); say('Note sent to ' + first(m) + '.'); },
+  nudgeS: (id) => { const m = M(id), t = (S.cst || '').trim(); if (!t) { say('Write the note first.'); return; } chatPush(m, t); m.nudged = 1; S.cst = ''; if (id === 'm1') { S.lpt = 1; window.__coachNote = t; } closeTo(); say('Note sent to ' + first(m) + '.'); },
   castS: () => { const t = (S.cst || '').trim(); if (!t) { say('Write the message first.'); return; } S.pk.forEach((id) => chatPush(M(id), t)); const n = S.pk.length; S.cst = ''; closeTo(); say('Sent to ' + plural(n, 'member') + '.'); },
   // member
   noteAdd: () => { const t = (S.note || '').trim(); if (!t) return; doc().notes.unshift([t, 0]); S.note = ''; clr('note'); }, noteDel: (i) => { keep('Note deleted'); doc().notes.splice(i, 1); }, pack: (n) => { const m = doc(); m.left += n; m.total = m.left; closeTo(); say(n + ' sessions added.'); }, avoid: (k) => { const m = doc(), F = FAM[k]; m.avoid = m.avoid.indexOf(k) > -1 ? m.avoid.filter((x) => F.indexOf(x) < 0) : m.avoid.concat(F); }, ms: (v, k) => { S.ms[k] = Math.max(1, +(S.ms[k] + v).toFixed(1)); }, msS: () => { const m = doc(); m.w = S.ms.w; m.ib = { mus: S.ms.mus, fat: S.ms.fat }; closeTo(); say('Measurement saved.'); },
@@ -583,11 +583,11 @@ const A = {
   todayS: (i) => { const m = doc(), l = JSON.parse(m.sent).wk.days; m.tdw = i === m.nx % l.length ? null : { d: iso(0), i, day: J(l[i]) }; link(m); closeTo(); say(first(m) + ' has ' + l[i].n + ' today.' + (m.tdw ? ' The plan stays the same.' : '')); },
   todayE: () => { const m = doc(), t = tdw(m), i = t ? t.i : m.nx % m.wk.days.length; if (t && t.ed && !changed(m)) m.wk.days[i] = J(t.day); cur().d = i; closeTo(); say('Change it, then tap Just Today.'); },
   justT: () => { const m = doc(), i = justT(m); if (i < 0) return; m.tdw = { d: iso(0), i, ed: 1, day: J(m.wk.days[i]) }; m.wk = JSON.parse(m.sent).wk; freshRef(); link(m); closeTo(); say(first(m) + ' has it for today. The plan stays the same.'); },
-  hdL: (v) => { S.hd.lim = Math.max(1, Math.min(8, S.hd.lim + v)); }, lim: (v) => { S.link = S.link || 'pt'; S.lim = Math.max(1, Math.min(8, S.lim + v)); },
+  hdL: (v) => { S.hd.lim = Math.max(1, Math.min(8, S.hd.lim + v)); }, lim: (v) => { S.lpt = 1; S.lim = Math.max(1, Math.min(8, S.lim + v)); },
   hdS: (v, i) => { const d = S.hd; if (i) d.b = Math.max(d.a + 1, Math.min(24, d.b + v)); else d.a = Math.max(5, Math.min(d.b - 1, d.a + v)); },
-  hdG: () => { S.link = S.link || 'pt'; const d = S.hd, l = hitBy(d), u = S.avail[(WDAY + d.o) % 7], n = d.on ? [d.a, d.b] : null; S.lim = d.lim; if (JSON.stringify(u || null) === JSON.stringify(n)) delete S.dh[iso(d.o)]; else S.dh[iso(d.o)] = n;
+  hdG: () => { S.lpt = 1; const d = S.hd, l = hitBy(d), u = S.avail[(WDAY + d.o) % 7], n = d.on ? [d.a, d.b] : null; S.lim = d.lim; if (JSON.stringify(u || null) === JSON.stringify(n)) delete S.dh[iso(d.o)]; else S.dh[iso(d.o)] = n;
     l.forEach((x) => { const w = d.o === 0 ? 'today' : 'on ' + day(d.o); chatPush(M(x.m), (n ? 'My hours ' + w + ' are now ' + hrsT(n) : 'I’m off ' + w) + '. Please pick a new time for your ' + hr(x.h) + ' session.'); }); closeTo(); say(day(d.o) + ': ' + (n ? hrsT(n) : 'off') + '.' + (l.length ? ' ' + plural(l.length, 'member') + ' told.' : '')); },
-  hdU: () => { S.link = S.link || 'pt'; delete S.dh[iso(S.hd.o)]; closeTo(); say('Back to your usual hours.'); }, hrs: (v, d, i) => { const a = S.avail[d]; const n = a[i] + v; if (i ? n > a[0] && n <= 24 : n >= 5 && n < a[1]) a[i] = n; }, out: () => { S.sheet = null; window.__role('gate'); },
+  hdU: () => { S.lpt = 1; delete S.dh[iso(S.hd.o)]; closeTo(); say('Back to your usual hours.'); }, hrs: (v, d, i) => { const a = S.avail[d]; const n = a[i] + v; if (i ? n > a[0] && n <= 24 : n >= 5 && n < a[1]) a[i] = n; }, out: () => { S.sheet = null; window.__role('gate'); },
   // live session
   start: (sid, id) => { const m = M(id); if (!plans(m)) { A.open(id, 'wk'); return; } const live = m.sent ? JSON.parse(m.sent).wk : m.wk; const w = live.days.length ? live : m.wk; const d = tdw(m) ? tdw(m).i : m.nx % w.days.length; const dayx = J(nowDay(m)); if (!dayx.ex.length) { say('This workout has no exercises yet.'); return; } S.sheet = null; S.ses = { sid, m: id, d, i: 0, day: dayx, t0: Date.now(), rest: 0, note: '', sv: 1, end: 0, log: dayx.ex.map((e) => Array.from({ length: e.s }, () => ({ kg: e.kg, r: +e.r.split('–')[1], ok: false }))) }; },
   sesX: () => { S.ses = null; closeTo(); say('Session closed. Nothing was saved.'); }, sesE: (v) => { S.ses.end = v; S.ses.rest = 0; }, sesI: (i) => { S.ses.i = i; S.ses.rest = 0; }, sesR: () => { S.ses.rest = 0; }, sesSv: () => { S.ses.sv = S.ses.sv ? 0 : 1; }, sesAdd: () => { const l = S.ses.log[S.ses.i]; l.push(Object.assign({}, l[l.length - 1], { ok: false })); },
@@ -638,7 +638,7 @@ setInterval(() => { if (!S.ses || root.hidden) return; const s = S.ses; if (s.re
 const ORIG = J(DISH_ING), ONAME = {}; Object.keys(DISHES).forEach((k) => { ONAME[k] = DISHES[k].name; });
 window.__coachPlan = (pt) => { // called by the member app each time it (re)starts a mode
   Object.keys(ORIG).forEach((k) => { DISH_ING[k] = J(ORIG[k]); DISHES[k].name = ONAME[k]; }); window.__coachTgt = null; window.__onlineDiet = null; window.__dayNames = null; window.__coachToday = null; SESS.Free = MUSC_ALL.Free = null;
-  if (S.link !== (pt ? 'pt' : 'on')) return;
+  if (!(pt ? S.lpt : S.lon)) return;
   const p = JSON.parse(M(pt ? 'm1' : 'm40').sent), K = ['Push', 'Pull', 'Leg'];
   const asEx = (e) => { const o = Object.keys(LIB).indexOf(e.x) > -1 ? LIB[e.x].e : null; const x = CX[e.x]; return [x.n, o ? o[1] : x.n.replace(' Machine', ''), e.s, e.kg, x.st, o ? o[5] : [], x.img, e.r, e.note]; };
   const td = pt && tdw(M('m1')); if (td) { SESS.Free = td.day.ex.map(asEx); MUSC_ALL.Free = td.day.ex.map((e) => CX[e.x].m); window.__coachToday = { k: 'coach', n: td.day.n, day: K[td.i] || '' }; }
@@ -650,7 +650,7 @@ window.__coachPlan = (pt) => { // called by the member app each time it (re)star
 DK = window.__coachDesk && window.__coachDesk({ get S() { return S; }, root, render, LOGO, V, MT, A, N, F, FLT, M, ic, icb, act, typ, btn, esc, av, pic, foodPic, row, eye, back, warn, find, plural, num, hr, day, first, needs, sub, sessOn, nextOf, teach, freeOn, hoursOn, hrsT, justT, nowDay, tdw, diff, changed, plans, ready, CX, doc, cur, exBy, SLOT_K, SLOT_N, ingK, menuK, mac, MC, allergy, alertsOf, sesRow, clsRow, nextCard, tplCards, cycP, dayN, KIND, NOWH, REPS });
 window.__coach = { show: () => { // a member who subscribed to the Online Plan on the member side shows up here as a new one
   const o = window.__online; if (o && !o.until && !M('m40')) { const m = seedM('m40', 'Adam Samy', 'Build muscle', 26, 177, [74, 74, 78], '', [], 1, 7, 1, 0, null, [0, 0], [], 18, null, 0, 99, '', { fresh: true, joined: 0 }); m.sent = ''; setOn(m, o.k); S.m.push(m); }
-  root.hidden = false; render(); }, linked: () => S.link || '',
+  root.hidden = false; render(); },
   // the same schedule, as the sample private member sees it
   hrsT, hr: (h) => hr(h).replace(':00', ''), nowh: NOWH,
   day: (o, skip) => ({ h: hoursOn(o), chg: iso(o) in S.dh, slots: slotsOn(o, 'm1', skip), free: freeOn(o, 'm1', skip) }),

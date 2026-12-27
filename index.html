@@ -71,10 +71,10 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
-<script>(function(){var V='20261227225107';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261227225949';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
 <!-- Start screen: Coach or Trainee. #member, #private and #workout-only open the member side directly, #coach the coach side. -->
-<link rel="stylesheet" href="./coach.css?v=20261227225107">
-<link rel="stylesheet" href="./coach-desk.css?v=20261227225107" media="(min-width:1024px)">
+<link rel="stylesheet" href="./coach.css?v=20261227225949">
+<link rel="stylesheet" href="./coach-desk.css?v=20261227225949" media="(min-width:1024px)">
 <style>
 #gate{position:fixed;inset:0;z-index:20;background:#0A0805;color:#fff;font-family:'DM Sans',-apple-system,sans-serif;display:none;overflow:hidden}
 html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visibility:hidden}
@@ -111,11 +111,11 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <button role="switch" aria-checked="{{swOn}}" aria-label="Private training" onClick="{{swTap}}" style="width: 46px; height: 40px; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 42px; height: 24px; border-radius: 12px; background: var(--sf2); border: 1px solid var(--ln); box-sizing: border-box; position: relative; display: block"><span style="position: absolute; top: 2px; left: {{swX}}px; width: 18px; height: 18px; border-radius: 50%; background: {{swC}}; transition: left .18s ease-out"></span></span></button>
 </div>
 <div style="display: flex; gap: 8px; align-items: stretch">
-<button onClick="{{goProgress}}" aria-label="Week progress: week {{planWeek}} of {{planLen}}. Open progress" style="flex: 0.78; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 11px 13px; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); background: linear-gradient(135deg, #4A3510 0%, var(--navy) 100%); color: var(--ink); text-align: left">
+<sc-if value="{{planOn}}"><button onClick="{{goProgress}}" aria-label="Week progress: week {{planWeek}} of {{planLen}}. Open progress" style="flex: 0.78; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 11px 13px; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); background: linear-gradient(135deg, #4A3510 0%, var(--navy) 100%); color: var(--ink); text-align: left">
 <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu2)">Week progress</span>
 <span style="display: flex; align-items: baseline; gap: 4px; white-space: nowrap"><span class="h" style="font-size: 20px; font-weight: 700; line-height: 1">Week {{planWeek}}</span><span style="font-size: 12px; color: var(--mu2); font-weight: 600">of {{planLen}}</span></span>
 <span style="display: block; width: 100%; height: 5px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden"><span style="display: block; height: 100%; width: {{planPct}}%; border-radius: 3px; background: var(--brand)"></span></span>
-</button><button onClick="{{hc.tap}}" style="position: relative; flex: 1.3; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 11px 12px; border-radius: 16px; border: 1px solid {{hc.bd}}; background: {{hc.bg}}; color: var(--ink); text-align: left"><span style="display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: {{hc.lc}}; white-space: nowrap"><sc-if value="{{hc.noFace}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{hc.ic}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{hc.icon}}"></path></svg></sc-if>{{hc.l}}</span><sc-if value="{{hc.face}}"><span aria-hidden="true" style="position: absolute; right: 9px; bottom: 9px; width: 42px; height: 42px; border-radius: 50%; background: {{trBg}}; border: 1px solid rgba(242,183,64,.4); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none; box-sizing: border-box">{{trIni}}</span></sc-if><span style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><span class="h" style="font-size: 18px; font-weight: 700; line-height: 1.1; color: {{hc.c}}">{{hc.v}}</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">{{hc.s}}</span></span><span style="display: flex; gap: 5px; white-space: nowrap"><sc-for list="{{hc.chips}}" as="k" hint-placeholder-count="2"><span style="padding: 3px 8px; border-radius: 999px; background: {{k.bg}}; font-size: 10.5px; color: {{k.fg}}; font-weight: 700">{{k.t}}</span></sc-for></span></button>
+</button></sc-if><button onClick="{{hc.tap}}" style="position: relative; flex: 1.3; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 11px 12px; border-radius: 16px; border: 1px solid {{hc.bd}}; background: {{hc.bg}}; color: var(--ink); text-align: left"><span style="display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: {{hc.lc}}; white-space: nowrap"><sc-if value="{{hc.noFace}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{hc.ic}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{hc.icon}}"></path></svg></sc-if>{{hc.l}}</span><sc-if value="{{hc.face}}"><span aria-hidden="true" style="position: absolute; right: 9px; bottom: 9px; width: 42px; height: 42px; border-radius: 50%; background: {{trBg}}; border: 1px solid rgba(242,183,64,.4); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none; box-sizing: border-box">{{trIni}}</span></sc-if><span style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><span class="h" style="font-size: 18px; font-weight: 700; line-height: 1.1; color: {{hc.c}}">{{hc.v}}</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">{{hc.s}}</span></span><span style="display: flex; gap: 5px; white-space: nowrap"><sc-for list="{{hc.chips}}" as="k" hint-placeholder-count="2"><span style="padding: 3px 8px; border-radius: 999px; background: {{k.bg}}; font-size: 10.5px; color: {{k.fg}}; font-weight: 700">{{k.t}}</span></sc-for></span></button>
 </div>
 
 <sc-if value="{{cheerShow}}"><button onClick="{{pv.cheer.tap}}" aria-label="{{pv.cheer.h}}. {{pv.cheer.s}}" style="position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 18px; border: 1px solid {{pv.cheer.bd}}; background: {{pv.cheer.bg}}; color: var(--ink); text-align: left; width: 100%">
@@ -152,7 +152,12 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <span class="hdate" style="font-size: 13px; color: var(--mu); font-weight: 500">{{todayHdr}}</span>
 </div>
 
-<div class="a-wo hcard" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{noPlan}}"><div class="a-wo hcard" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 48px; height: 48px; border-radius: 14px; background: rgba(240,57,43,.12); color: #F0392B; display: flex; align-items: center; justify-content: center; flex: none"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.500 6.500v11M17.500 6.500v11M3 9.500v5M21 9.500v5M6.500 12h11"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span class="h" style="font-size: 21px; font-weight: 600; line-height: 1.2">{{newL}}</span><span style="font-size: 13px; color: var(--mu); margin-top: 2px">{{newS}}</span></span></div>
+<button onClick="{{newGo}}" style="min-height: 52px; border-radius: 13px; border: 0; background: var(--ac); color: var(--on); font-weight: 700; font-size: 16px">{{newB}}</button>
+<button onClick="{{goFree}}" style="min-height: 48px; margin-top: -6px; border-radius: 13px; border: 1px solid var(--ln); background: var(--sf); color: var(--ink); font-weight: 700; font-size: 15px">Train Now in Free Mode</button>
+</div></sc-if>
+<sc-if value="{{hasPlan}}"><div class="a-wo hcard" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px">
 <button onClick="{{tw.open}}" style="display: flex; gap: 12px; align-items: center; border: 0; background: none; padding: 0; text-align: left">
 <span style="width: 48px; height: 48px; border-radius: 14px; background: rgba(240,57,43,.12); color: #F0392B; display: flex; align-items: center; justify-content: center; flex: none">
 <sc-if value="{{tw.isPush}}"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><use href="#day-push"/></svg></sc-if><sc-if value="{{tw.isPull}}"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><use href="#day-pull"/></svg></sc-if><sc-if value="{{tw.isLeg}}"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><use href="#day-leg"/></svg></sc-if><sc-if value="{{tw.isFree}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.500 6.500v11M17.500 6.500v11M3 9.500v5M21 9.500v5M6.500 12h11"></path></svg></sc-if>
@@ -184,10 +189,11 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <button onClick="{{skipToday}}" style="min-height: 36px; border: 0; background: none; color: var(--ac); font-weight: 600; padding: 0 6px">Skip</button>
 </div>
 </sc-if>
+<sc-if value="{{tw.rest}}"><button onClick="{{trainNow}}" style="min-height: 44px; border-radius: 12px; border: 1px solid var(--ln); background: var(--sf); font-weight: 600">Train It Today</button></sc-if>
 <sc-if value="{{tw.changed}}">
 <button onClick="{{undoPlan}}" style="min-height: 44px; border-radius: 12px; border: 1px solid var(--ln); background: var(--sf); font-weight: 600">Undo, I'll Train Today</button>
 </sc-if>
-</div>
+</div></sc-if>
 
 <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
 <div class="a-diet hcard" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px">
@@ -400,12 +406,26 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 </div>
 </sc-if>
 
+<sc-if value="{{isWoNew}}">
+<div style="padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+<h1 class="h" style="margin: 0; font-size: 28px; font-weight: 700">Workout</h1>
+<div class="a-wo hcard" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 48px; height: 48px; border-radius: 14px; background: rgba(240,57,43,.12); color: #F0392B; display: flex; align-items: center; justify-content: center; flex: none"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.500 6.500v11M17.500 6.500v11M3 9.500v5M21 9.500v5M6.500 12h11"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span class="h" style="font-size: 21px; font-weight: 600; line-height: 1.2">{{newL}}</span><span style="font-size: 13px; color: var(--mu); margin-top: 2px">{{newS}}</span></span></div>
+<button onClick="{{newGo}}" style="min-height: 52px; border-radius: 13px; border: 0; background: var(--ac); color: var(--on); font-weight: 700; font-size: 16px">{{newB}}</button>
+<button onClick="{{goFree}}" style="min-height: 48px; margin-top: -6px; border-radius: 13px; border: 1px solid var(--ln); background: var(--sf); color: var(--ink); font-weight: 700; font-size: 15px">Train Now in Free Mode</button>
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu); margin-top: 4px">Ready-made</span>
+<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 16px; padding: 0 14px"><sc-for list="{{readyRows}}" as="r" hint-placeholder-count="4"><button onClick="{{r.tap}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 64px; border: 0; border-top: 1px solid {{r.sep}}; background: none; padding: 0; text-align: left; color: var(--ink)"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 16px">{{r.l}}</span><span style="font-size: 13px; color: var(--mu)">{{r.s}}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color: var(--mu); flex: none"><path d="M9 6l6 6-6 6"></path></svg></button></sc-for></div>
+<button onClick="{{goGear}}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 12px; border-radius: 16px; border: 1px solid var(--ln); background: var(--sf); color: var(--ink); text-align: left"><span style="display: flex; flex: none"><sc-for list="{{gearPics}}" as="p" hint-placeholder-count="3"><img src="{{p.src}}" alt="" style="width: 50px; height: 50px; border-radius: 13px; object-fit: cover; box-shadow: 0 0 0 2px var(--sf); margin-left: {{p.ml}}; position: relative; z-index: {{p.z}}"></sc-for></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; font-weight: 700">Gym machines</span><span style="font-size: 13px; color: var(--mu)">What each one works</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color: var(--mu); flex: none"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</sc-if>
+
 <sc-if value="{{isWorkout}}" hint-placeholder-val="{{ false }}">
 <div class="a-wo" style="padding: 24px 20px 8px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; min-height: {{woMinH}}">
 <sc-if value="{{woFocusV}}"><div style="display: flex; align-items: center; margin: -10px 0 -4px -6px"><button onClick="{{goToday}}" style="min-height: 44px; padding: 0 10px 0 2px; border: 0; background: none; font-weight: 600; color: var(--mu); display: flex; align-items: center; gap: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Home</button></div></sc-if>
 <sc-if value="{{woFull}}"><div style="display: flex; justify-content: space-between; align-items: center">
 <h1 class="h" style="margin: 0; font-size: 28px; font-weight: 700">Workout</h1>
-<button onClick="{{openPlan}}" style="min-height: 34px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--wo); background: none; color: var(--wo); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"></path></svg>My Plan</button>
+<sc-if value="{{isCoach}}"><button onClick="{{openPlan}}" style="min-height: 34px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--wo); background: none; color: var(--wo); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"></path></svg>My Plan</button></sc-if>
 </div>
 
 
@@ -419,7 +439,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <sc-for list="{{schedDays}}" as="d" hint-placeholder-count="7">
 <div style="min-height: 48px; border-radius: 10px; border: 1px solid {{d.border}}; background: {{d.bg}}; color: {{d.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; text-align: center; line-height: 1.2">
 <span style="font-size: 10px; font-weight: 600">{{d.d}} {{d.n}}</span>
-<span style="font-size: 12px; font-weight: 700">{{d.s}}</span>
+<span style="font-size: 12px; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis">{{d.s}}</span>
 </div>
 </sc-for>
 </div>
@@ -438,7 +458,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 </sc-if>
 </div>
 
-<sc-if value="{{noCoach}}"><button onClick="{{openBuild}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid var(--ln); background: var(--sf); color: var(--ink); text-align: left"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu); font-size: 11px">My plan</span><span style="font-size: 16px; font-weight: 700">{{progName}}</span><span style="font-size: 13px; color: var(--mu)">{{progSub}}</span></span><span style="font-size: 14px; font-weight: 700; color: var(--ac)">Edit</span></button></sc-if>
+<sc-if value="{{noCoach}}"><button onClick="{{openBuild}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid var(--ln); background: var(--sf); color: var(--ink); text-align: left"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu); font-size: 11px">{{progH}}</span><span style="font-size: 16px; font-weight: 700">{{progName}}</span><span style="font-size: 13px; color: var(--mu)">{{progSub}}</span></span><span style="font-size: 14px; font-weight: 700; color: var(--ac)">{{progB}}</span></button></sc-if>
 <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 4px 6px 4px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
 <span style="font-size: 14px; font-weight: 600">Rest between sets</span>
 <div style="display: flex; align-items: center; gap: 2px">
@@ -451,7 +471,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 
 <div style="display: flex; flex-direction: column; gap: 2px">
 <sc-if value="{{alwaysOn}}">
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; font-weight: 600; color: var(--mu)">Today’s workout</span><span style="font-size: 13px; color: var(--mu)">{{woStatus}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; font-weight: 600; color: var(--mu)">{{ovHdr}}</span><span style="font-size: 13px; color: var(--mu)">{{woStatus}}</span></div>
 <div style="display: flex; align-items: center; gap: 10px; color: var(--wo); margin: 2px 0 2px"><sc-if value="{{ovIsPush}}"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><use href="#day-push"/></svg></sc-if><sc-if value="{{ovIsPull}}"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><use href="#day-pull"/></svg></sc-if><sc-if value="{{ovIsLeg}}"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><use href="#day-leg"/></svg></sc-if><sc-if value="{{ovIsFree}}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.500 6.500v11M17.500 6.500v11M3 9.500v5M21 9.500v5M6.500 12h11"></path></svg></sc-if><span class="h" style="font-size: 32px; font-weight: 700; line-height: 1.1; color: var(--wo)">{{sessNameV}}</span></div>
 </sc-if>
 
@@ -487,10 +507,10 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <sc-if value="{{woFull}}">
 <div style="padding: 4px 20px 6px"><button onClick="{{goProgress}}" aria-label="Your progress: {{pg.woDone}} of {{pg.woOf}} workouts this week. Open progress" style="width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 14px; border-radius: 16px; border: 1px solid var(--ln); background: var(--sf); color: var(--ink); text-align: left">
 <span style="display: flex; align-items: center; justify-content: space-between; width: 100%"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Your progress</span><span style="display: flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 600; color: var(--mu)">See All<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
-<span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-left: 0; border-left: 0"><span style="font-size: 19px; font-weight: 700; color: var(--ink); white-space: nowrap">{{pg.woDone}}<span style="font-size: 13px; color: var(--mu); font-weight: 600"> of {{pg.woOf}}</span></span><span style="font-size: 11px; color: var(--mu); line-height: 1.3">Workouts this week</span></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-left: 12px; border-left: 1px solid var(--ln)"><span style="font-size: 19px; font-weight: 700; color: #4AD991; white-space: nowrap">{{pg.bestDelta}}</span><span style="font-size: 11px; color: var(--mu); line-height: 1.3">Best lift since last time</span></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-left: 12px; border-left: 1px solid var(--ln)"><span style="font-size: 19px; font-weight: 700; color: var(--brand); white-space: nowrap">{{thirdV}}</span><span style="font-size: 11px; color: var(--mu); line-height: 1.3">{{revLbl}}</span></span></span>
+<span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-left: 0; border-left: 0"><span style="font-size: 19px; font-weight: 700; color: var(--ink); white-space: nowrap">{{pg.woDone}}<span style="font-size: 13px; color: var(--mu); font-weight: 600"> of {{pg.woOf}}</span></span><span style="font-size: 11px; color: var(--mu); line-height: 1.3">Workouts this week</span></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-left: 12px; border-left: 1px solid var(--ln)"><span style="font-size: 19px; font-weight: 700; color: #4AD991; white-space: nowrap">{{pg.bestDelta}}</span><span style="font-size: 11px; color: var(--mu); line-height: 1.3">{{pg.bestLbl}}</span></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-left: 12px; border-left: 1px solid var(--ln)"><span style="font-size: 19px; font-weight: 700; color: var(--brand); white-space: nowrap">{{thirdV}}</span><span style="font-size: 11px; color: var(--mu); line-height: 1.3">{{revLbl}}</span></span></span>
 </button></div>
 </sc-if>
-<sc-if value="{{woFull}}">
+<sc-if value="{{hasRecentW}}">
 <div style="padding: 4px 20px 0; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">Recent sessions</span>
 <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 16px; padding: 0 14px">
@@ -1037,18 +1057,29 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 </div>
 </sc-if>
 
+<sc-if value="{{isMine}}">
+<div class="a-wo" style="padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex"><button onClick="{{mnDone}}" style="min-height: 40px; display: flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: var(--mu); font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Workout</button></div>
+<div><h1 class="h" style="margin: 0; font-size: 28px; font-weight: 700">My workouts</h1><span style="font-size: 14px; color: var(--mu)">{{mnSub}}</span></div>
+<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 0 14px"><sc-for list="{{mnRows}}" as="r" hint-placeholder-count="3"><button onClick="{{r.tap}}" aria-label="Edit {{r.n}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 68px; border: 0; border-top: 1px solid {{r.sep}}; background: none; padding: 0; text-align: left; color: var(--ink)"><span style="width: 44px; height: 44px; border-radius: 12px; background: rgba(240,57,43,.12); color: #F0392B; display: flex; align-items: center; justify-content: center; flex: none"><sc-if value="{{r.isPush}}"><svg width="37" height="37" viewBox="0 0 48 48" aria-hidden="true"><use href="#day-push"/></svg></sc-if><sc-if value="{{r.isPull}}"><svg width="37" height="37" viewBox="0 0 48 48" aria-hidden="true"><use href="#day-pull"/></svg></sc-if><sc-if value="{{r.isLeg}}"><svg width="37" height="37" viewBox="0 0 48 48" aria-hidden="true"><use href="#day-leg"/></svg></sc-if><sc-if value="{{r.isFree}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.500 6.500v11M17.500 6.500v11M3 9.500v5M21 9.500v5M6.500 12h11"></path></svg></sc-if></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 16px">{{r.n}}</span><span style="font-size: 13px; color: var(--mu)">{{r.s}}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color: var(--mu); flex: none"><path d="M9 6l6 6-6 6"></path></svg></button></sc-for><button onClick="{{mnAdd}}" style="width: 100%; min-height: 54px; border: 0; border-top: 1px solid var(--ln); background: none; color: var(--ac); font-size: 15px; font-weight: 700">+ Add Workout</button></div>
+<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 4px 14px"><div style="padding: 10px 0 8px; font-size: 15px; font-weight: 700">My week</div><sc-for list="{{mnWeek}}" as="d" hint-placeholder-count="7"><button onClick="{{d.tap}}" aria-label="{{d.aria}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 46px; border: 0; border-top: 1px solid var(--ln); background: none; padding: 0; color: var(--ink); text-align: left"><span style="flex: 1; font-size: 14px; font-weight: 600">{{d.d}} <span style="color: var(--mu); font-weight: 500">{{d.n}}</span></span><span style="padding: 5px 12px; border-radius: 999px; border: 1px solid {{d.bd}}; background: {{d.bg}}; color: {{d.fg}}; font-size: 13px; font-weight: 700">{{d.w}}</span></button></sc-for></div>
+<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 700">Plan length</span><span style="font-size: 13px; color: var(--mu)">{{bWeeksEnd}}</span></div><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{bWeeks}}" as="w" hint-placeholder-count="4"><button onClick="{{w.tap}}" aria-pressed="{{w.on}}" style="min-height: 46px; padding: 0; border-radius: 12px; border: 1px solid {{w.bd}}; background: {{w.bg}}; color: {{w.fg}}; font-size: 14px; font-weight: 700">{{w.l}}</button></sc-for></div></div>
+<button onClick="{{mnDone}}" style="position: sticky; bottom: 8px; box-shadow: 0 0 0 8px var(--bg); min-height: 54px; border-radius: 14px; border: 0; background: var(--ac); color: var(--on); font-size: 16px; font-weight: 700">{{mnGo}}</button>
+</div>
+</sc-if>
+
 <sc-if value="{{isBuild}}">
 <div class="a-wo" style="padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex"><button onClick="{{goWorkoutTab}}" style="min-height: 40px; display: flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: var(--mu); font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Workout</button></div>
+<div style="display: flex"><button onClick="{{bBack}}" style="min-height: 40px; display: flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: var(--mu); font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>{{bBackL}}</button></div>
 <h1 class="h" style="margin: 0; font-size: 28px; font-weight: 700">{{bT}}</h1>
-<sc-if value="{{bFull}}">
-<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 700">Plan length</span><span style="font-size: 13px; color: var(--mu)">{{bWeeksEnd}}</span></div><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{bWeeks}}" as="w" hint-placeholder-count="4"><button onClick="{{w.tap}}" aria-pressed="{{w.on}}" style="min-height: 46px; padding: 0; border-radius: 12px; border: 1px solid {{w.bd}}; background: {{w.bg}}; color: {{w.fg}}; font-size: 14px; font-weight: 700">{{w.l}}</button></sc-for></div></div>
-<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 15px; font-weight: 700">Start from</span><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><sc-for list="{{bTpl}}" as="t" hint-placeholder-count="4"><button onClick="{{t.tap}}" aria-pressed="{{t.on}}" style="min-height: 58px; padding: 8px 12px; border-radius: 12px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: var(--ink); text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="font-size: 14px; font-weight: 700">{{t.l}}</span><span style="font-size: 12px; color: var(--mu)">{{t.s}}</span></button></sc-for></div></div>
-</sc-if>
-<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 14px 14px 6px"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-bottom: 8px"><sc-for list="{{bDays}}" as="d" hint-placeholder-count="3"><button onClick="{{d.tap}}" aria-pressed="{{d.on}}" style="min-height: 50px; padding: 0; border-radius: 12px; border: 1px solid {{d.bd}}; background: {{d.bg}}; color: {{d.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 15px; font-weight: 700">{{d.l}}</span><span style="font-size: 11px">{{d.s}}</span></button></sc-for></div>
-<sc-for list="{{bRows}}" as="r" hint-placeholder-count="6"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--ln)"><img src="{{r.img}}" alt="" style="width: 60px; height: 60px; border-radius: 12px; object-fit: cover; flex: none"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600; line-height: 1.25">{{r.n}}</span><span style="display: flex; align-items: center; gap: 6px"><button onClick="{{r.dn}}" aria-label="Fewer sets, {{r.n}}" style="width: 34px; height: 34px; border-radius: 10px; border: 0; background: var(--sf2); color: var(--ink); font-size: 18px; padding: 0">−</button><span style="min-width: 54px; text-align: center; font-size: 14px; font-weight: 700">{{r.sets}} <span style="font-size: 12px; color: var(--mu); font-weight: 500">{{r.u}}</span></span><button onClick="{{r.up}}" aria-label="More sets, {{r.n}}" style="width: 34px; height: 34px; border-radius: 10px; border: 0; background: var(--sf2); color: var(--ink); font-size: 18px; padding: 0">+</button></span></span><button onClick="{{r.x}}" aria-label="Remove {{r.n}}" style="width: 36px; height: 44px; border: 0; background: none; color: var(--mu); font-size: 20px; padding: 0">×</button></div></sc-for>
-<button onClick="{{libShow}}" style="width: 100%; min-height: 52px; border: 0; border-top: 1px solid var(--ln); background: none; color: var(--ac); font-size: 15px; font-weight: 700">+ Add Exercise</button></div>
+<sc-if value="{{bPick}}"><div style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none"><sc-for list="{{bPicks}}" as="t" hint-placeholder-count="3"><button onClick="{{t.tap}}" aria-pressed="{{t.on}}" style="flex: none; min-height: 42px; padding: 0 18px; border-radius: 21px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 15px; font-weight: 700">{{t.l}}</button></sc-for></div></sc-if>
+<sc-if value="{{bFull}}"><div style="display: flex; flex-direction: column; gap: 8px"><input type="text" value="{{bName}}" onInput="{{bNameIn}}" placeholder="Name it anything" aria-label="Workout name" dir="auto" style="width: 100%; box-sizing: border-box; min-height: 52px; border-radius: 14px; border: 1px solid var(--ln); background: var(--sf); color: var(--ink); font-size: 17px; font-weight: 600; font-family: inherit; padding: 0 16px"><div style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none"><sc-for list="{{bNames}}" as="t" hint-placeholder-count="6"><button onClick="{{t.tap}}" aria-pressed="{{t.on}}" style="flex: none; min-height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 14px; font-weight: 600">{{t.l}}</button></sc-for></div></div></sc-if>
+<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 14px 14px 0"><div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px"><span style="font-size: 15px; font-weight: 700">Exercises</span><sc-if value="{{bHas}}"><span style="font-size: 13px; color: var(--mu)">{{bCount}}</span></sc-if></div>
+<sc-for list="{{bRows}}" as="r" hint-placeholder-count="6"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--ln)"><img src="{{r.img}}" alt="" style="width: 60px; height: 60px; border-radius: 12px; object-fit: cover; flex: none"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600; line-height: 1.25">{{r.n}}</span><span style="display: flex; align-items: center; gap: 6px"><button onClick="{{r.dn}}" aria-label="Fewer sets, {{r.n}}" style="width: 34px; height: 34px; border-radius: 10px; border: 0; background: var(--sf2); color: var(--ink); font-size: 18px; padding: 0">−</button><span style="min-width: 54px; text-align: center; font-size: 14px; font-weight: 700">{{r.sets}} <span style="font-size: 12px; color: var(--mu); font-weight: 500">{{r.u}}</span></span><button onClick="{{r.up}}" aria-label="More sets, {{r.n}}" style="width: 34px; height: 34px; border-radius: 10px; border: 0; background: var(--sf2); color: var(--ink); font-size: 18px; padding: 0">+</button></span></span><button onClick="{{r.x}}" aria-label="Remove {{r.n}}" style="width: 40px; height: 40px; border: 0; background: none; color: var(--mu); font-size: 20px; padding: 0; flex: none">×</button></div></sc-for>
+<button onClick="{{libShow}}" style="width: 100%; min-height: 54px; border: 0; border-top: 1px solid var(--ln); background: none; color: var(--ac); font-size: 15px; font-weight: 700">+ Add Exercises</button></div>
+<sc-if value="{{bFull}}"><div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 6px 14px 14px"><div style="display: flex; align-items: center; gap: 8px; min-height: 44px"><span style="font-size: 15px; font-weight: 700">Days</span><span style="flex: 1; font-size: 13px; color: var(--mu)">{{bDaysS}}</span><button onClick="{{bAllGo}}" style="min-height: 40px; border: 0; background: none; color: var(--ac); font-size: 14px; font-weight: 700; padding: 0">{{bAll}}</button></div><div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px"><sc-for list="{{bDays}}" as="d" hint-placeholder-count="7"><button onClick="{{d.tap}}" aria-pressed="{{d.on}}" aria-label="{{d.aria}}" style="min-height: 52px; min-width: 0; padding: 0 1px; border-radius: 12px; border: 1px solid {{d.bd}}; background: {{d.bg}}; color: {{d.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden"><span style="font-size: 13px; font-weight: 700">{{d.l}}</span><span style="font-size: 9.5px; font-weight: 600; opacity: .75; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.s}}</span></button></sc-for></div></div></sc-if>
 <button onClick="{{bSave}}" style="position: sticky; bottom: 8px; box-shadow: 0 0 0 8px var(--bg); min-height: 54px; border-radius: 14px; border: 0; background: var(--ac); color: var(--on); font-size: 16px; font-weight: 700">{{bGo}}</button>
+<sc-if value="{{bOld}}"><button onClick="{{bDel}}" style="min-height: 48px; border: 0; background: none; color: #FF6554; font-size: 15px; font-weight: 700">Remove Workout</button></sc-if>
 </div>
 </sc-if>
 
@@ -1092,16 +1123,16 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 
 <!-- ================= SUMMARY ================= -->
 <sc-if value="{{pv.isSum}}">
-<button onClick="{{pv.goPlan}}" aria-label="Your plan: {{pv.planLeft}}, {{pv.planDone}}. Open plan" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); background: linear-gradient(135deg, #4A3510 0%, var(--navy) 100%); color: var(--ink); text-align: left; width: 100%">
+<sc-if value="{{planOn}}"><button onClick="{{pv.goPlan}}" aria-label="Your plan: {{pv.planLeft}}, {{pv.planDone}}. Open plan" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); background: linear-gradient(135deg, #4A3510 0%, var(--navy) 100%); color: var(--ink); text-align: left; width: 100%">
 <span style="display: flex; align-items: center; justify-content: space-between; width: 100%"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand)">Your plan</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mu2)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
 <span style="display: flex; align-items: baseline; justify-content: space-between; width: 100%"><span class="h" style="font-size: 22px; font-weight: 700">{{pv.planLeft}}</span><span style="font-size: 13px; color: var(--mu2); font-weight: 600">{{pv.planDone}}</span></span>
 <span style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; width: 100%"><sc-for list="{{pv.segs}}" as="s" hint-placeholder-count="15"><span style="height: 6px; border-radius: 3px; background: {{s.c}}"></span></sc-for></span>
 <sc-if value="{{isCoach}}"><span style="display: flex; align-items: center; gap: 10px; width: 100%; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></svg><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Next review: {{pv.ciNext}}</span><span style="font-size: 12px; color: var(--mu2)">{{pv.ciDone}}</span></span><span class="h" style="font-size: 18px; font-weight: 700; color: var(--brand); white-space: nowrap">{{pv.ciDays}}</span></span></sc-if>
-</button><sc-if value="{{never}}"><div style="background: linear-gradient(135deg, #4A3510 0%, var(--navy) 100%); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; color: var(--ink); text-align: left; width: 100%; box-sizing: border-box"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand)">Gym visits</span><span style="font-size: 13px; color: var(--mu2)">Last 4 weeks</span></div><div style="display: flex; align-items: baseline; justify-content: space-between"><span class="h" style="font-size: 22px; font-weight: 700">{{vN}} visits</span><span style="font-size: 13px; color: var(--mu2); font-weight: 600">Last visit {{vLast}}</span></div><div style="display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px"><sc-for list="{{vDays}}" as="v" hint-placeholder-count="28"><span style="height: 14px; border-radius: 4px; background: {{v.c}}"></span></sc-for></div></div></sc-if>
+</button></sc-if><sc-if value="{{never}}"><div style="background: linear-gradient(135deg, #4A3510 0%, var(--navy) 100%); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; color: var(--ink); text-align: left; width: 100%; box-sizing: border-box"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand)">Gym visits</span><span style="font-size: 13px; color: var(--mu2)">Last 4 weeks</span></div><div style="display: flex; align-items: baseline; justify-content: space-between"><span class="h" style="font-size: 22px; font-weight: 700">{{vN}} visits</span><span style="font-size: 13px; color: var(--mu2); font-weight: 600">Last visit {{vLast}}</span></div><div style="display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px"><sc-for list="{{vDays}}" as="v" hint-placeholder-count="28"><span style="height: 14px; border-radius: 4px; background: {{v.c}}"></span></sc-for></div></div></sc-if>
 
 <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">This week · {{pv.wkRange}}</span><span class="h" style="font-size: 17px; font-weight: 700; margin-top: 2px">{{pv.sumTitle}}</span></div>
-<button onClick="{{pv.goTrain}}" aria-label="Workouts this week: {{pv.wkWoHdr}}. Open training" style="display: flex; flex-direction: column; gap: 10px; border: 0; background: none; padding: 0; text-align: left; color: var(--ink); width: 100%">
+<sc-if value="{{pv.wkAny}}"><button onClick="{{pv.goTrain}}" aria-label="Workouts this week: {{pv.wkWoHdr}}. Open training" style="display: flex; flex-direction: column; gap: 10px; border: 0; background: none; padding: 0; text-align: left; color: var(--ink); width: 100%">
 <span style="display: flex; justify-content: space-between; align-items: baseline; width: 100%"><span style="font-size: 14px; font-weight: 600">Workouts</span><span style="font-size: 14px; font-weight: 700">{{pv.wkWoHdr}}</span></span>
 <span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%">
 <sc-for list="{{pv.wkWoList}}" as="w" hint-placeholder-count="3">
@@ -1112,7 +1143,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 </span>
 </sc-for>
 </span>
-</button>
+</button></sc-if>
 <sc-if value="{{dietOn}}"><button onClick="{{pv.goFood}}" aria-label="Meals this week: {{pv.wkMlHdr}}. Open nutrition" style="display: flex; flex-direction: column; gap: 8px; border: 0; border-top: 1px solid var(--ln); background: none; padding: 14px 0 0; text-align: left; color: var(--ink); width: 100%">
 <span style="display: flex; justify-content: space-between; align-items: baseline; width: 100%"><span style="font-size: 14px; font-weight: 600">Meals</span><span style="font-size: 14px; font-weight: 700">{{pv.wkMlHdr}}</span></span>
 <span style="display: block; width: 100%; height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden"><span style="display: block; height: 100%; width: {{pv.wkMlPct}}%; border-radius: 4px; background: #2EC27E"></span></span>
@@ -1143,7 +1174,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center"><sc-for list="{{pv.calHdr}}" as="h" hint-placeholder-count="7"><span style="font-size: 11px; color: var(--mu)">{{h}}</span></sc-for></div>
 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
 <sc-for list="{{pv.cal}}" as="c" hint-placeholder-count="7">
-<div style="height: {{pv.calW}}px; border-radius: 10px; border: 1.5px {{c.dash}} {{c.bd}}; background: {{c.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; box-sizing: border-box"><span style="font-size: 12px; font-weight: {{c.nw}}; color: {{c.nfg}}">{{c.n}}</span><sc-if value="{{pv.notMonth}}"><span style="font-size: 9px; font-weight: 700; color: {{c.fg}}">{{c.t}}</span></sc-if></div>
+<div style="height: {{pv.calW}}px; border-radius: 10px; border: 1.5px {{c.dash}} {{c.bd}}; background: {{c.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; box-sizing: border-box"><span style="font-size: 12px; font-weight: {{c.nw}}; color: {{c.nfg}}">{{c.n}}</span><sc-if value="{{pv.notMonth}}"><span style="max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 9px; font-weight: 700; color: {{c.fg}}">{{c.t}}</span></sc-if></div>
 </sc-for>
 </div>
 <div style="display: flex; gap: 14px; font-size: 11px; color: var(--mu); justify-content: center; padding-top: 4px"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; background: rgba(240,57,43,.16); border: 1.5px solid rgba(240,57,43,.45); box-sizing: border-box"></span>Done</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid rgba(240,57,43,.3); box-sizing: border-box"></span>Planned</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; border: 1.5px dashed rgba(255,255,255,.3); box-sizing: border-box"></span>Rested</span></div>
@@ -1173,7 +1204,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <sc-if value="{{pv.sessMore}}"><button onClick="{{pv.togSesAll}}" style="min-height: 44px; border: 0; border-top: 1px solid var(--ln); background: none; color: var(--mu2); font-weight: 600; font-size: 14px">{{pv.sessAllLbl}}</button></sc-if>
 </div>
 
-<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{pv.past}}"><div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
 <button onClick="{{pv.togStr}}" aria-expanded="{{pv.strOpen}}" style="display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; text-align: left; color: var(--ink); width: 100%">
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">Strength</span><span class="h" style="font-size: 17px; font-weight: 700; margin-top: 2px">{{pv.strTitle}}</span></span>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mu)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{pv.strRot}}deg); flex: none"><path d="M6 9l6 6 6-6"></path></svg></button>
@@ -1200,32 +1231,32 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <div style="display: flex; align-items: center; gap: 10px; min-height: 50px; border-bottom: 1px solid var(--ln)"><img src="{{x.img}}" alt="" style="width: 34px; height: 34px; border-radius: 8px; object-fit: cover; background: var(--sf2); flex: none"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">{{x.n}}</span><span style="font-size: 11px; color: var(--mu)">{{x.meta}} · {{x.range}}</span></span><span style="font-size: 12px; font-weight: 700; color: {{x.chFg}}; white-space: nowrap">{{x.ch}}</span></div>
 </sc-for>
 </sc-if>
-</div>
+</div></sc-if>
 
-<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{pv.past}}"><div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">Personal records</span><span class="h" style="font-size: 17px; font-weight: 700; margin-top: 2px">{{pv.prTitle}}</span></div>
 <sc-for list="{{pv.prs}}" as="p" hint-placeholder-count="3">
 <div style="display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid var(--ln)"><img src="{{p.img}}" alt="" style="width: 34px; height: 34px; border-radius: 8px; object-fit: cover; background: var(--sf2); flex: none"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">{{p.n}}</span><span style="font-size: 11px; color: var(--mu)">Max weight · {{p.d}}</span></span><span style="font-size: 13px; font-weight: 700; color: #FFC94A; white-space: nowrap">{{p.v}}</span></div>
 </sc-for>
 <sc-if value="{{pv.prMore}}"><button onClick="{{pv.togPrAll}}" style="min-height: 42px; border: 0; border-top: 1px solid var(--ln); background: none; color: var(--mu2); font-weight: 600; font-size: 14px">{{pv.prAllLbl}}</button></sc-if>
-</div>
+</div></sc-if>
 
-<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{pv.anySess}}"><div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">Muscle balance</span><span class="h" style="font-size: 17px; font-weight: 700; margin-top: 2px">{{pv.musTop}}</span></div>
 <sc-if value="{{pv.noMus}}"><span style="font-size: 13px; color: var(--mu)">Shows which muscles you trained, from Dominant to Light, once you log a workout.</span></sc-if>
 <sc-if value="{{pv.hasMus}}"><sc-for list="{{pv.musRows}}" as="m" hint-placeholder-count="4">
 <div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="width: 84px; flex: none; color: var(--mu2)">{{m.m}}</span><span style="flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden"><span style="display: block; height: 100%; width: {{m.w}}%; max-width: 100%; border-radius: 4px; background: {{m.c}}"></span></span><span style="width: 104px; flex: none; text-align: right; font-size: 12px; white-space: nowrap"><span style="font-weight: 700">{{m.p}}</span> <span style="color: {{m.c}}">{{m.lbl}}</span></span></div>
 </sc-for></sc-if>
 <sc-if value="{{pv.hasMus}}"><sc-if value="{{pv.musMore}}"><button onClick="{{pv.togMus}}" style="min-height: 42px; border: 0; border-top: 1px solid var(--ln); background: none; color: var(--mu2); font-weight: 600; font-size: 14px">{{pv.musLbl}}</button></sc-if></sc-if>
-</div>
+</div></sc-if>
 
-<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{pv.anySess}}"><div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">How sessions felt</span><span class="h" style="font-size: 17px; font-weight: 700; margin-top: 2px">{{pv.efTitle}}</span></div>
 <sc-if value="{{pv.hasEf}}"><div style="display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: rgba(255,255,255,.07)"><sc-for list="{{pv.effort}}" as="e" hint-placeholder-count="4"><span style="width: {{e.w}}%; background: {{e.c}}"></span></sc-for></div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{pv.effort}}" as="e" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 2px"><span style="display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--mu)"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{e.c}}"></span>{{e.l}}</span><span style="font-size: 15px; font-weight: 700">{{e.n}}</span></div></sc-for></div></sc-if>
-</div>
+</div></sc-if>
 
-<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 4px 16px; display: flex; flex-direction: column">
+<sc-if value="{{pv.past}}"><div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 4px 16px; display: flex; flex-direction: column">
 <button onClick="{{pv.togMore}}" aria-expanded="{{pv.moreOpen}}" style="display: flex; align-items: center; gap: 10px; min-height: 56px; border: 0; background: none; padding: 0; color: var(--ink); text-align: left"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">More stats</span><span style="font-size: 12px; color: var(--mu)">Power score, consistency, streak, lift comparison</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mu)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{pv.moreRot}}deg)"><path d="M6 9l6 6 6-6"></path></svg></button>
 <sc-if value="{{pv.moreOpenV}}">
 <sc-for list="{{pv.more}}" as="m" hint-placeholder-count="6">
@@ -1238,7 +1269,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 </sc-for>
 </div>
 </sc-if>
-</div>
+</div></sc-if>
 </sc-if>
 
 <!-- ================= NUTRITION ================= -->
@@ -1441,7 +1472,8 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <sc-if value="{{subOpen}}"><div style="position: absolute; inset: 0; background: var(--sc); display: flex; flex-direction: column; z-index: 7"><button onClick="{{subClose}}" aria-label="Close" style="flex: 1; min-height: 60px; background: none; border: 0"></button><div role="dialog" aria-label="Class subscription" style="background: var(--sf); border-radius: 24px 24px 0 0; padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; max-height: 88%; overflow-y: auto"><div style="display: flex; justify-content: space-between; align-items: center"><h2 class="h" style="margin: 0; font-size: 22px">{{subN}} subscription</h2><button onClick="{{subClose}}" aria-label="Close" style="width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--sf2); color: var(--ink); font-size: 18px; flex: none">×</button></div><div style="background: var(--bg); border: 1px solid var(--ln); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span><span class="h" style="font-size: 26px; font-weight: 700">{{subP}}</span><span style="font-size: 14px; color: var(--mu)"> a month</span></span><span style="font-size: 14px; color: var(--mu)">Every {{subN}} class on the timetable</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--mu)">First class</span><span style="font-weight: 700; text-align: right">{{subW}}</span></div><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">Pay with</span><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{pays}}" as="p" hint-placeholder-count="3"><button onClick="{{p.tap}}" aria-pressed="{{p.on}}" style="min-height: 48px; padding: 0; border-radius: 13px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: var(--ink); font-size: 14px; font-weight: 700">{{p.l}}</button></sc-for></div><button onClick="{{subGo}}" style="min-height: 52px; border-radius: 14px; border: 0; background: #A78BFA; color: #150C2E; font-size: 16px; font-weight: 700">{{subB}}</button></div></div></sc-if>
 <sc-if value="{{frzOpen}}"><div style="position: absolute; inset: 0; background: var(--sc); display: flex; flex-direction: column; z-index: 7"><button onClick="{{closeFrz}}" aria-label="Close" style="flex: 1; min-height: 60px; background: none; border: 0"></button><div role="dialog" aria-label="Freeze membership" style="background: var(--sf); border-radius: 24px 24px 0 0; padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; max-height: 88%; overflow-y: auto"><div style="display: flex; justify-content: space-between; align-items: center"><h2 class="h" style="margin: 0; font-size: 22px">Freeze membership</h2><button onClick="{{closeFrz}}" aria-label="Close" style="width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--sf2); color: var(--ink); font-size: 18px; flex: none">×</button></div><span style="font-size: 14px; color: var(--mu)">{{frzLeft}} freeze days left. Your end date moves by the same number of days.</span><div style="display: flex; align-items: center; justify-content: space-between; background: var(--bg); border: 1px solid var(--ln); border-radius: 16px; padding: 10px"><button onClick="{{frzDn}}" aria-label="Fewer days" style="width: 52px; height: 52px; border-radius: 13px; border: 0; background: var(--sf2); color: var(--ink); font-size: 24px">−</button><span style="text-align: center"><span class="h" style="display: block; font-size: 26px; font-weight: 700; line-height: 1.1">{{frzD}} days</span><span style="font-size: 13px; color: var(--mu)">{{frzTo}}</span></span><button onClick="{{frzUp}}" aria-label="More days" style="width: 52px; height: 52px; border-radius: 13px; border: 0; background: var(--sf2); color: var(--ink); font-size: 24px">+</button></div><button onClick="{{frzGo}}" style="min-height: 52px; border-radius: 14px; border: 0; background: var(--brand); color: var(--dk); font-size: 16px; font-weight: 700">Freeze Membership</button></div></div></sc-if>
 <sc-if value="{{fOpen}}"><div class="a-diet" style="position: absolute; inset: 0; background: var(--sc); display: flex; flex-direction: column; z-index: 5"><button onClick="{{fClose}}" aria-label="Close" style="flex: none; height: 56px; background: none; border: 0"></button><div role="dialog" aria-label="Add food" style="flex: 1; min-height: 0; background: var(--sf); border-radius: 24px 24px 0 0; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: center"><h2 class="h" style="margin: 0; font-size: 22px">Add to {{fSlot}}</h2><button onClick="{{fClose}}" style="min-height: 40px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--ac); color: var(--on); font-size: 15px; font-weight: 700">Done</button></div><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{fTabs}}" as="t" hint-placeholder-count="4"><button onClick="{{t.tap}}" aria-pressed="{{t.on}}" style="min-height: 38px; padding: 0; border-radius: 11px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 13px; font-weight: 700">{{t.l}}</button></sc-for></div><input type="search" value="{{fQ}}" onInput="{{fInput}}" placeholder="Search food in English or Arabic" aria-label="Search food in English or Arabic" style="width: 100%; box-sizing: border-box; min-height: 48px; border-radius: 13px; border: 1px solid var(--ln); background: var(--bg); color: var(--ink); font-size: 16px; font-family: inherit; padding: 0 14px"><div style="flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 30px"><sc-for list="{{fRes}}" as="r" hint-placeholder-count="8"><button onClick="{{r.tap}}" aria-label="Add {{r.n}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 62px; border: 0; border-bottom: 1px solid var(--ln); background: none; padding: 0; color: var(--ink); text-align: left"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">{{r.n}}</span><span style="font-size: 12px; color: var(--mu)"><bdi>{{r.ar}}</bdi> · <bdi>{{r.q}}</bdi> · {{r.k}} kcal</span></span><span style="font-size: 13px; font-weight: 700; color: var(--ac)">{{r.has}}</span><span style="width: 34px; height: 34px; border-radius: 50%; background: var(--ac); color: var(--on); display: flex; align-items: center; justify-content: center; font-size: 20px; flex: none">+</span></button></sc-for><sc-if value="{{fNone}}"><div style="padding: 24px 0; text-align: center; color: var(--mu); font-size: 14px">No food matches this search</div></sc-if></div></div></div></sc-if>
-<sc-if value="{{libOpen}}"><div class="a-wo" style="position: absolute; inset: 0; background: var(--sc); display: flex; flex-direction: column; z-index: 5"><button onClick="{{libClose}}" aria-label="Close" style="flex: none; height: 56px; background: none; border: 0"></button><div role="dialog" aria-label="Add exercises" style="flex: 1; min-height: 0; background: var(--sf); border-radius: 24px 24px 0 0; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: center"><h2 class="h" style="margin: 0; font-size: 22px">Add to {{bDay}}</h2><button onClick="{{libClose}}" style="min-height: 40px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--ac); color: var(--on); font-size: 15px; font-weight: 700">Done</button></div><input type="search" value="{{libQ}}" onInput="{{libInput}}" placeholder="Search exercise or muscle" aria-label="Search exercise or muscle" style="width: 100%; box-sizing: border-box; min-height: 48px; border-radius: 13px; border: 1px solid var(--ln); background: var(--bg); color: var(--ink); font-size: 16px; font-family: inherit; padding: 0 14px"><div style="flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 30px"><sc-for list="{{libRes}}" as="r" hint-placeholder-count="8"><button onClick="{{r.tap}}" aria-pressed="{{r.on}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 66px; border: 0; border-bottom: 1px solid var(--ln); background: none; padding: 0; color: var(--ink); text-align: left"><img src="{{r.img}}" alt="" style="width: 48px; height: 48px; border-radius: 11px; object-fit: cover; flex: none"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">{{r.n}}</span><span style="font-size: 12px; color: var(--mu)">{{r.m}}</span></span><span style="width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ac); box-sizing: border-box; background: {{r.bg}}; color: {{r.fg}}; display: flex; align-items: center; justify-content: center; font-size: 18px; flex: none">{{r.s}}</span></button></sc-for></div></div></div></sc-if>
+<sc-if value="{{dsOpen}}"><div class="a-wo" style="position: absolute; inset: 0; background: var(--sc); display: flex; flex-direction: column; z-index: 7"><button onClick="{{dsClose}}" aria-label="Close" style="flex: 1; min-height: 60px; background: none; border: 0"></button><div role="dialog" aria-label="{{dsT}}" style="background: var(--sf); border-radius: 24px 24px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 8px"><h2 class="h" style="margin: 0 0 6px; font-size: 22px">{{dsT}}</h2><sc-for list="{{dsRows}}" as="r" hint-placeholder-count="4"><button onClick="{{r.tap}}" aria-pressed="{{r.on}}" style="min-height: 54px; padding: 0 16px; border-radius: 14px; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: var(--ink); font-size: 16px; font-weight: 600; text-align: left">{{r.l}}</button></sc-for></div></div></sc-if>
+<sc-if value="{{libOpen}}"><div class="a-wo" style="position: absolute; inset: 0; background: var(--sc); display: flex; flex-direction: column; z-index: 5"><button onClick="{{libClose}}" aria-label="Close" style="flex: none; height: 56px; background: none; border: 0"></button><div role="dialog" aria-label="Add exercises" style="flex: 1; min-height: 0; background: var(--sf); border-radius: 24px 24px 0 0; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: center"><h2 class="h" style="margin: 0; font-size: 22px">Add to {{bDay}}</h2><button onClick="{{libClose}}" style="min-height: 40px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--ac); color: var(--on); font-size: 15px; font-weight: 700">Done</button></div><input type="search" value="{{libQ}}" onInput="{{libInput}}" placeholder="Search machine or muscle" aria-label="Search machine or muscle" style="width: 100%; box-sizing: border-box; min-height: 48px; border-radius: 13px; border: 1px solid var(--ln); background: var(--bg); color: var(--ink); font-size: 16px; font-family: inherit; padding: 0 14px"><div style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; flex: none"><sc-for list="{{libTabs}}" as="t" hint-placeholder-count="6"><button onClick="{{t.tap}}" aria-pressed="{{t.on}}" style="flex: none; min-height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 14px; font-weight: 600">{{t.l}}</button></sc-for></div><div style="flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 30px"><sc-for list="{{libRes}}" as="r" hint-placeholder-count="8"><button onClick="{{r.tap}}" aria-pressed="{{r.on}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 66px; border: 0; border-bottom: 1px solid var(--ln); background: none; padding: 0; color: var(--ink); text-align: left"><img src="{{r.img}}" alt="" style="width: 48px; height: 48px; border-radius: 11px; object-fit: cover; flex: none"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">{{r.n}}</span><span style="font-size: 12px; color: var(--mu)">{{r.m}}</span></span><span style="width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ac); box-sizing: border-box; background: {{r.bg}}; color: {{r.fg}}; display: flex; align-items: center; justify-content: center; font-size: 18px; flex: none">{{r.s}}</span></button></sc-for></div></div></div></sc-if>
 
 <sc-if value="{{skipOpen}}">
 <div class="a-wo" style="position: absolute; inset: 0; background: var(--sc); display: flex; flex-direction: column; z-index: 5">
@@ -1749,7 +1781,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
   // Build virtual nodes
   function build(node, scope, out) {
     for (const c of node.childNodes) {
-      if (c.nodeType === 3) { const t = interp(c.data, scope); out.push({ t: t == null ? '' : named(String(t)) }); continue; }
+      if (c.nodeType === 3) { const t = interp(c.data, scope); out.push({ t: t == null ? '' : named(String(t).replace(/(^|[^\d.,])1 (exercise|set|workout|session|piece)s\b/g, '$11 $2')) }); continue; }
       if (c.nodeType !== 1) continue;
       const tag = c.localName;
       if (tag === 'sc-if') { if (truthy(interp(c.getAttribute('value'), scope))) build(c, scope, out); continue; }
@@ -1948,7 +1980,6 @@ const HIST_F = [0.8, 0.85, 0.9, 0.95, 1];
 const MUSC_ALL = { Push: ['Chest', 'Chest', 'Chest', 'Shoulders', 'Shoulders', 'Triceps', 'Triceps'], Pull: ['Back', 'Back', 'Back', 'Rear delts', 'Biceps', 'Biceps', 'Lower back'], Leg: ['Warm-up', 'Quads', 'Quads', 'Hamstrings', 'Calves', 'Quads'] };
 // ===== Soul Gym: member types, programs, classes, membership (sample data) =====
 let COACH = location.hash !== '#member' && location.hash !== '#workout-only'; // the member side starts in private training; #member starts without a trainer
-let PROG = 'ppl';
 // Length and current week of the workout plan. Trainer plan: 15 weeks. Member's own plan: whatever they picked.
 let PW = COACH ? 15 : 6, PLAN_WEEK = 4;
 const SESS_ALL = {}, MUSC_FULL = {};
@@ -1962,7 +1993,6 @@ const LIB = {};
 Object.keys(SESS_ALL).forEach((k) => SESS_ALL[k].forEach((e, i) => { LIB[k + i] = { e, m: MUSC_FULL[k][i], k }; }));
 function setSessions(b) { Object.keys(b).forEach((k) => { SESS[k] = b[k].map((x) => { const e = LIB[x.id].e.slice(); e[2] = x.sets; return e; }); MUSC_ALL[k] = b[k].map((x) => LIB[x.id].m); }); }
 function template(p) { const K = p === 'empty' ? { Push: [], Pull: [], Leg: [] } : PROGRAMS[p].keep; const o = {}; Object.keys(SESS_ALL).forEach((k) => { o[k] = (K ? K[k] : SESS_ALL[k].map((_, i) => i)).map((i) => ({ id: k + i, sets: SESS_ALL[k][i][2] })); }); return o; }
-let MYPLAN = template('ppl');
 // Generic food search for the food log: [name, arabic, group, kcal/unit, unit, step, protein, carbs, fat, photo, usual portion]
 const FOODS = Object.assign({}, {
   egg: ['Boiled Egg', 'بيض مسلوق', '', 78, 'piece', 1, 6.3, 0.6, 5.3, '', 2],
@@ -2030,22 +2060,23 @@ function dAdd(d, k) { const x = new Date(d); x.setDate(x.getDate() + k); return 
 function dDiff(a, b) { return Math.round((b - a) / 864e5); }
 function fDM(d) { return d.getDate() + ' ' + MON3[d.getMonth()]; }
 function fWDM(d) { return WD3[d.getDay()] + ' ' + fDM(d); }
-const TODAY = 2, WDAY = NOW0.getDay(); // TODAY is the place of today in the plan week: the week starts on the weekday the plan started, so the sample member is always on day 3. WDAY is the weekday, 0 is Sunday
-const WEEK0 = dAdd(NOW0, -TODAY);
-const DAYS = [0, 1, 2, 3, 4, 5, 6].map((i) => { const d = dAdd(WEEK0, i); return [WD3[d.getDay()], String(d.getDate()), MON3[d.getMonth()]]; });
+const WDAY = NOW0.getDay(); let TODAY = 2; // TODAY is the place of today in the plan week: the week starts on the weekday the plan started, so the sample member is always on day 3. WDAY is the weekday, 0 is Sunday
+let WEEK0 = dAdd(NOW0, -TODAY);
+const weekOf = (w) => [0, 1, 2, 3, 4, 5, 6].map((i) => { const d = dAdd(w, i); return [WD3[d.getDay()], String(d.getDate()), MON3[d.getMonth()]]; });
+let DAYS = weekOf(WEEK0);
 // 3 training days a week, placed so today is always a training day
-const TRAIN_ALL = [0, 2, 4];
+let TRAIN_ALL = [0, 2, 4];
 const planDay = (d) => ((dDiff(WEEK0, d) % 7) + 7) % 7; // place of any date in its plan week
-const PASTT = TRAIN_ALL.filter((d) => d < TODAY);
-const TRAIN = TRAIN_ALL.filter((d) => d >= TODAY);
+let PASTT = TRAIN_ALL.filter((d) => d < TODAY);
+let TRAIN = TRAIN_ALL.filter((d) => d >= TODAY);
 const CYCLE = ['Push', 'Pull', 'Leg'];
-const PAST_SESS = PASTT.map((d, j) => CYCLE[(j - PASTT.length + 6) % 3]);
-const PLAN_START = dAdd(WEEK0, -21); // sample member: started 3 weeks before this week
+let PAST_SESS = PASTT.map((d, j) => CYCLE[(j - PASTT.length + 6) % 3]);
+let PLAN_START = dAdd(WEEK0, -21); // sample member: started 3 weeks before this week
 const CI = (() => { let c = dAdd(PLAN_START, 30), n = 1; while (c < NOW0) { c = dAdd(c, 15); n++; } return { d: c, days: dDiff(NOW0, c), done: n }; })();
 const WO_CI = dAdd(PLAN_START, 57);
 const WO_CI_DAYS = Math.max(0, dDiff(NOW0, WO_CI));
 // Past sessions (newest first), same 3-day pattern, cycling Push > Pull > Leg, back to the plan start
-const PASTS = (() => { const out = []; let idx = 0; for (let k = 1; k <= 120; k++) { const d = dAdd(NOW0, -k); if (d < PLAN_START) break; const w = planDay(d); const inWeek = dDiff(WEEK0, d) >= 0; const tr = inWeek ? PASTT.indexOf(w) > -1 : TRAIN_ALL.indexOf(w) > -1; if (tr) { idx = (idx + 2) % 3; out.push({ d, name: CYCLE[idx] }); } } return out; })();
+let PASTS = (() => { const out = []; let idx = 0; for (let k = 1; k <= 120; k++) { const d = dAdd(NOW0, -k); if (d < PLAN_START) break; const w = planDay(d); const inWeek = dDiff(WEEK0, d) >= 0; const tr = inWeek ? PASTT.indexOf(w) > -1 : TRAIN_ALL.indexOf(w) > -1; if (tr) { idx = (idx + 2) % 3; out.push({ d, name: CYCLE[idx] }); } } return out; })();
 // Weekly weigh-ins from the intake day, before today
 const W_VALS = [70.0, 70.2, 70.3, 70.6, 70.8, 71.0, 71.1, 71.3, 71.4, 71.6, 71.7, 71.9, 72.0, 72.2, 72.3, 72.5];
 // No weigh-ins yet: weight starts empty until the user logs one
@@ -2064,6 +2095,7 @@ function roundTo(v, step) { return Math.round(v / step) * step; }
 function freshSets() {
   const out = {};
   if (SESS.Free) out.Free = SESS.Free.map(setsOf1);
+  out.None = SESS.None.map(setsOf1);
   Object.keys(SESS).forEach((k) => { out[k] = SESS[k].map((e) => Array.from({ length: e[2] }, (_, j) => ({ w: e[3], r: LASTR[j] || 10, done: false }))); });
   return out;
 }
@@ -2128,6 +2160,43 @@ function machEx(i, sets) { // a gym machine as an exercise; its weight comes fro
   const m = MACHINES[i], l = Object.values(LIB).find((x) => m[8].includes(x.e[6])), body = /Pull-Up|Back Extension/.test(m[0]); const g = m[4].split(', ')[0];
   return { e: [m[0], m[0].replace(/ Machine$/, ''), sets, body ? 0 : l ? l.e[3] : TODAY_KG[m[2].split(' ')[0]], l ? l.e[4] : 5, [], m[3], '', '', true], m: /hest/.test(g) ? 'Chest' : /Lats|Upper back/.test(g) ? 'Back' : g };
 }
+// ===== A member without a trainer makes their own workouts =====
+// OWN.w is the list: [{ n: name, ex: [{ id, sets }], days: [weekday, ...] }]. One workout can fill the whole week, or each day has its own. Ids are keys of LIB, where every gym machine gets one too (m0, m1, ...).
+[SESS, MUSC_ALL].forEach((o, i) => Object.defineProperty(o, 'None', { value: i ? ['Chest'] : [LIB.Push0.e], enumerable: false })); // stands in while there is no workout yet, never shown
+MACHINES.forEach((m, i) => { if (!/^ex-/.test(m[3])) LIB['m' + i] = Object.assign(machEx(i, 3), { k: '', ar: m[1] }); });
+const PICKS = Object.keys(LIB); // what the member can pick from
+const GROUPS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs'];
+const groupOf = (m) => (/hest/.test(m) ? 'Chest' : /ack/.test(m) ? 'Back' : /hould|elt/.test(m) ? 'Shoulders' : /ceps/.test(m) && !/Quad/.test(m) ? 'Arms' : 'Legs');
+const fitsName = (n, id) => { const m = LIB[id].m, g = groupOf(m); return /push/i.test(n) ? g === 'Chest' || m === 'Shoulders' || m === 'Triceps' : /pull|back/i.test(n) ? g === 'Back' || m === 'Rear delts' || m === 'Biceps' : /leg|lower/i.test(n) ? g === 'Legs' : /upper/i.test(n) ? g !== 'Legs' : g === n; };
+const dayIcon = (k) => { const n = String(k || ''), P = /^push/i.test(n), U = /^pull/i.test(n), L = /^legs?\b/i.test(n); return { isPush: P, isPull: U, isLeg: L, isFree: !P && !U && !L }; };
+const PT_CAL = { TODAY, WEEK0, DAYS, TRAIN_ALL, PASTT, TRAIN, PAST_SESS, PLAN_START, PASTS };
+const newOwn = () => ({ w: [], weeks: 6 });
+let OWN = newOwn();
+const SPREAD = [[], [0, 2, 4], [0, 3], [0, 2, 4], [0, 1, 3, 5], [0, 1, 2, 4, 5], [0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5, 6]]; // days from today, by the number of workouts
+const ownDays = (n) => Array.from({ length: n }, (_, i) => (n === 1 ? SPREAD[1] : SPREAD[Math.min(n, 7)].filter((_, j) => j === i)).map((o) => (WDAY + o) % 7));
+const READY = [['ppl', 'Push, Pull, Leg', '3 workouts, one a day'], ['full', 'Full Body', '1 workout, 3 days a week'], ['starter', 'Machine Starter', 'New to the gym, 25 min'], ['express', 'Express 30', 'Short on time']];
+function readyOwn(p) {
+  const w = p === 'full' ? [{ n: 'Full Body', ex: ['Push0', 'Pull0', 'Push4', 'Leg2', 'Leg3', 'Pull5'].map((id) => ({ id, sets: 3 })) }] : (() => { const t = template(p); return Object.keys(t).map((n) => ({ n, ex: t[n] })); })();
+  const d = ownDays(w.length); return { w: w.map((x, i) => Object.assign(x, { days: d[i] })), weeks: 6 };
+}
+const ownOn = (o) => OWN.w.find((w) => w.days.includes((WDAY + o) % 7)); // the workout on a day, counted from today
+const ownOrder = () => TRAIN.map((o) => ownOn(o).n);
+function clearSess() { [SESS, MUSC_ALL].forEach((o) => Object.keys(o).forEach((k) => { delete o[k]; })); }
+function applyOwn() { // the plan starts today, with nothing behind it
+  TODAY = 0; WEEK0 = PLAN_START = NOW0; DAYS = weekOf(NOW0); PASTT = []; PAST_SESS = []; PASTS = []; clearSess();
+  OWN.w.forEach((w) => { SESS[w.n] = w.ex.map((x) => { const e = LIB[x.id].e.slice(); e[2] = x.sets; e[9] = true; return e; }); MUSC_ALL[w.n] = w.ex.map((x) => LIB[x.id].m); });
+  TRAIN_ALL = TRAIN = [0, 1, 2, 3, 4, 5, 6].filter(ownOn); PW = OWN.weeks; PLAN_WEEK = 1; PLAN_END = OWN.end || dAdd(NOW0, PW * 7 - 1);
+}
+function ptCal() { ({ TODAY, WEEK0, DAYS, TRAIN_ALL, PASTT, TRAIN, PAST_SESS, PLAN_START, PASTS } = PT_CAL); }
+function setMode(c) { // true: private training. false: a member on their own
+  COACH = c; if (c) { ptCal(); clearSess(); PW = 15; PLAN_WEEK = 4; PLAN_END = dAdd(WEEK0, PW * 7 - 22); setSessions(template('ppl')); }
+  if (window.__coachPlan) window.__coachPlan(c);
+  if (c) return;
+  const O = window.__onlineWk; // a new Online Plan from a trainer takes the place of what was there
+  if (O && OWN.src !== O.src) { const d = ownDays(O.days.length), used = {}; OWN = { src: O.src, weeks: 7, end: dAdd(NOW0, 45), w: O.days.map((x, i) => { const n = used[x.n] ? x.n + ' ' + (i + 1) : x.n; used[n] = 1; return { n, days: d[i], ex: x.ex.map((e, j) => { const id = 'o' + i + '-' + j; LIB[id] = { e: e.e, m: e.m, k: '' }; return { id, sets: e.e[2] }; }) }; }) }; }
+  applyOwn();
+}
+if (!COACH) applyOwn();
 class Component extends DCLogic {
   constructor(...args) {
     super(...args);
@@ -2136,7 +2205,7 @@ class Component extends DCLogic {
       menu: DAYS.map((_, d) => ({ m1: ROT.m1[d], m2: ROT.m2[d], pre: ROT.pre[d], m4: ROT.m4[d] })),
       ingSw: {}, logs: initLogs(), open: TODAY + '-m2', prepOpen: null, sheet: null, mealSheet: null, logEdit: null,
       mView: 'day', mDay: TODAY, bought: {},
-      alt: (COACH && window.__coachToday) || null, fp: null, order: ['Push', 'Pull', 'Leg'], plan: 'normal', skipSheet: false, editSched: false, pick: null, restSec: 90,
+      alt: (COACH && window.__coachToday) || null, fp: null, order: COACH ? ['Push', 'Pull', 'Leg'] : ownOrder(), dayS: null, libG: 'All', plan: 'normal', skipSheet: false, editSched: false, pick: null, restSec: 90,
       ex: 0, sets: freshSets(), exSwap: {}, ovOpen: null, exSheet: null, editSet: null,
       started: false, finished: false, confirm: false, rest: 0, video: false,
       prog: 0, toast: '', unit: 'kg', effort: null, noteOpen: false, startAt: null, tick: 0, mealFb: {}, wtOpen: false, shopSwap: null, shopSw: {}, microOpen: false, weight: null, weighDraft: null, weighDate: null
@@ -2169,7 +2238,7 @@ class Component extends DCLogic {
   }
   notes() { // [id, title, line, when, colour, icon, screen, extra state]
     const c = this.clsOf(1).find((x) => !x.full && !PAID[x.n]) || this.clsOf(1)[0]; const hrs = HOURS[1]; const cal = 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18';
-    const S0 = this.state; return (S0.plan === 'normal' && !S0.finished ? [['wo', 'Your workout is ready', 'Come by whenever suits you.', 'Today', '#F0392B', 'M6.500 6.500v11M17.500 6.500v11M3 9.500v5M21 9.500v5M6.500 12h11', 'workout', {}]] : []).concat(COACH ? [
+    const S0 = this.state; return (S0.plan === 'normal' && !S0.finished && (COACH || TRAIN[0] === TODAY) ? [['wo', 'Your workout is ready', 'Come by whenever suits you.', 'Today', '#F0392B', 'M6.500 6.500v11M17.500 6.500v11M3 9.500v5M21 9.500v5M6.500 12h11', 'workout', {}]] : []).concat(COACH ? [
       ...(this.pt().wait.length ? [['new', 'Session needs a new time', TR1 + '’s hours changed', 'Today', '#FF8A80', cal, 'pt', {}]] : []),
       ['msg', 'Message from ' + TRAINER, ((window.__coachMsgs || []).slice(-1)[0] || { t: 'Keep the same weight today.' }).t, 'Today', '#22D3EE', 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z', 'chat', { chatRead: true, chatFrom: 'notif' }],
       ['pt', 'Next session with ' + TR1, this.ptNext().replace(/^none/, 'None'), 'Today', '#F2B740', cal, 'pt', {}]
@@ -2211,12 +2280,12 @@ class Component extends DCLogic {
     return F({ l: 'Next with ' + TR1, v: nx ? this.ptWhen(nx) : 'Not booked', s: nx ? P.hr(nx.h) : '', chips: [chip(P.left + ' sessions left', 'g'), rev], tap: go('pt') });
   }
   dayVals(asView) { // hold the logo on Home: opens Home as it looks on each kind of day
-    const S = this.state, to = (c, k, st) => () => { if (window.__coach) window.__coach.set(c ? k : ''); window.__coachNote = null; M_END = k === 'end' ? dAdd(NOW0, 9) : dAdd(M_START, 182); asView(c, true)(); this.setState(Object.assign({ screen: 'today' }, st ? st() : {})); };
+    const S = this.state, to = (c, k, st) => () => { if (window.__coach) window.__coach.set(c ? k : ''); window.__coachNote = null; if (!c) OWN = k === 'new' ? newOwn() : readyOwn('ppl'); M_END = k === 'end' ? dAdd(NOW0, 9) : dAdd(M_START, 182); asView(c, true)(); this.setState(Object.assign({ screen: 'today' }, st ? st() : {})); };
     const cls = () => { const c = [0, 1].reduce((a, k) => a.concat(this.clsOf(k)), []).find((x) => !x.past && !x.full); return { bk: { [c.id]: 1 } }; };
     window.__openDays = () => this.setState({ days: true });
     return { dyOpen: S.days, dyClose: () => this.setState({ days: false }), dyG: [
       ['Private training', [['Session today', to(true, 'booked')], ['Trainer in, no session booked', to(true, '')], ['Trainer off', to(true, 'off')], ['Trainer changed the hours', to(true, 'moved')], ['Note from the trainer', () => { const t = 'Log your meals this week so we can see your progress \u{1F4AA}', l = window.__coachMsgs = window.__coachMsgs || []; if (!l.some((x) => x.t === t)) l.push({ me: 0, t }); to(true, '')(); window.__coachNote = t; this.setState({ days: false }); }], ['Membership ending', to(true, 'end')]]],
-      ['Member', [['No class booked', to(false, '')], ['Class booked', to(false, '', cls)], ['No food logged this week', to(false, '', () => ({ foodTip: true, fl: { Breakfast: [], Lunch: [], Dinner: [], Snacks: [] } }))], ['Membership ending', to(false, 'end')]]]
+      ['Member', [['New, no workout yet', to(false, 'new')], ['No class booked', to(false, '')], ['Class booked', to(false, '', cls)], ['No food logged this week', to(false, '', () => ({ foodTip: true, fl: { Breakfast: [], Lunch: [], Dinner: [], Snacks: [] } }))], ['Membership ending', to(false, 'end')]]]
     ].map((g) => ({ l: g[0], r: g[1].map((x) => ({ l: x[0], tap: x[1] })) })) };
   }
   bookVals() { // sheet: the trainer's days and free times
@@ -2260,39 +2329,68 @@ class Component extends DCLogic {
     };
   }
   weekChips(cur, col, pick) { return [2, 4, 6, 8].map((n) => { const on = n === cur; return { l: n + ' weeks', on: on ? 'true' : 'false', bg: on ? col : 'var(--bg)', fg: on ? (col === 'var(--diet)' ? 'var(--dk)' : '#FFFFFF') : 'var(--ink)', bd: on ? col : 'var(--ln)', tap: () => pick(n) }; }); }
-  planVals(go, scr) {
-    const S = this.state; const B = S.bp || { weeks: PW, day: 'Push', tpl: PROG, sess: MYPLAN };
-    const up = (o) => this.setState({ bp: Object.assign({}, B, o) });
-    const L = B.sess[B.day]; const setL = (l) => { const q = Object.assign({}, B.sess); q[B.day] = l; up({ sess: q, tpl: '' }); };
-    const mk = (on) => ({ on: on ? 'true' : 'false', bd: on ? 'var(--ac)' : 'var(--ln)', bg: on ? 'var(--acs)' : 'var(--bg)' });
-    const q = S.libQ.trim().toLowerCase();
+  editOwn(i) { // opens one workout: i is its place in OWN.w, -1 is a new one
+    const w = OWN.w[i], free = [0, 1, 2, 3, 4, 5, 6].filter((o) => !ownOn(o)), days = !OWN.w.length ? ownDays(1)[0] : free.slice(0, 1).map((o) => (WDAY + o) % 7);
+    this.setState({ screen: 'build', lib: null, bp: w ? { i, n: w.n, ex: w.ex, days: w.days } : { i: -1, n: '', ex: [], days } });
+  }
+  commitOwn(o, msg) { // puts OWN to work; a workout already finished today stays finished
+    const S = this.state, k = S.alt ? 'Free' : S.order[0], done = S.finished; let alt = null;
+    if (done) { alt = S.alt || { k: 'day', n: k, day: k }; SESS.Free = SESS[k]; MUSC_ALL.Free = MUSC_ALL[k]; }
+    applyOwn(); const sets = freshSets(); if (done) sets.Free = S.sets[k];
+    this.setState(Object.assign({ order: ownOrder(), sets, alt, exSwap: done ? { Free: S.exSwap[k] || {} } : {}, plan: 'normal', swapFrom: null, ex: 0, ovOpen: null, woFocus: false, dayS: null, bp: null }, o)); if (msg) this.say(msg);
+  }
+  planVals(go, scr) { // the member's own workouts: the list with its week, and one workout
+    const S = this.state, B = S.bp || { i: -1, n: '', ex: [], days: [] }, up = (o) => this.setState({ bp: Object.assign({}, this.state.bp || B, o) });
+    const L = B.ex, setL = (ex) => up({ ex }), q = S.libQ.trim().toLowerCase(), nEx = (n) => n + (n === 1 ? ' exercise' : ' exercises'), wd = (d) => WD3[d], byToday = (l) => l.slice().sort((a, b) => ((a - WDAY + 7) % 7) - ((b - WDAY + 7) % 7));
+    const pill = (on) => ({ on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'var(--bg)', fg: on ? 'var(--on)' : 'var(--ink)', bd: on ? 'var(--ac)' : 'var(--ln)' });
+    const busy = () => { if (S.started && !S.finished) { this.say('Finish today\u2019s workout first, then edit your plan.'); return true; } return false; };
+    const names = OWN.w.map((w) => w.n).join(', '), days = (w) => (w.days.length === 7 ? 'Every day' : w.days.length ? byToday(w.days).map(wd).join(', ') : 'No day yet');
+    const nameFor = () => { let n = B.n.trim().replace(/\s+/g, ' ') || 'My Workout'; if (/^(rest|skipped|free|none)$/i.test(n)) n += ' Day'; const used = OWN.w.filter((_, i) => i !== B.i).map((w) => w.n.toLowerCase()); let r = n, k = 2; while (used.includes(r.toLowerCase())) r = n + ' ' + k++; return r; };
+    const fit = (id) => (fitsName(B.n, id) ? 1 : 0), D = S.dayS;
     return {
-      isBuild: scr === 'build', bT: B.today ? 'Just Today' : 'My workout plan', bFull: !B.today, bGo: B.today ? 'Train This Today' : 'Start This Plan', openToday: () => this.setState({ screen: 'build', bp: { today: true, weeks: PW, day: S.order[0], tpl: PROG, sess: MYPLAN } }), openBuild: () => { if (S.started && !S.finished) { this.say('Finish today\u2019s workout first, then edit your plan.'); return; } this.setState({ screen: 'build', bp: null }); },
-      progName: PROG && PROGRAMS[PROG] ? PROGRAMS[PROG].n : 'My own plan', progSub: 'Week ' + PLAN_WEEK + ' of ' + PW + ' · ends ' + fDM(PLAN_END),
-      bWeeks: this.weekChips(B.weeks, 'var(--wo)', (n) => up({ weeks: n })), bWeeksEnd: 'Ends ' + fWDM(dAdd(NOW0, B.weeks * 7 - 1)),
-      bTpl: [['ppl', 'Push Pull Legs', 'Full plan, 45 min'], ['starter', 'Machine Starter', 'New to the gym, 25 min'], ['express', 'Express 30', 'Short on time'], ['empty', 'Empty plan', 'Pick every exercise']].map((t) => Object.assign({ l: t[1], s: t[2], tap: () => up({ tpl: t[0], sess: template(t[0]) }) }, mk(B.tpl === t[0]))),
-      bDays: ['Push', 'Pull', 'Leg'].map((k) => { const on = k === B.day; return { l: k, s: B.sess[k].length + (B.sess[k].length === 1 ? ' exercise' : ' exercises'), on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'var(--bg)', fg: on ? 'var(--on)' : 'var(--ink)', bd: on ? 'var(--ac)' : 'var(--ln)', tap: () => up({ day: k }) }; }),
-      bRows: L.map((x, i) => { const sets = (n) => () => setL(L.map((y, j) => j === i ? { id: y.id, sets: Math.max(1, Math.min(6, y.sets + n)) } : y)); return { n: LIB[x.id].e[0], img: exImg(LIB[x.id].e), sets: x.sets, u: x.sets === 1 ? 'set' : 'sets', dn: sets(-1), up: sets(1), x: () => setL(L.filter((_, j) => j !== i)) }; }),
-      bDay: B.day, libOpen: !!S.lib, libShow: () => this.setState({ lib: true, libQ: '' }), libClose: () => this.setState({ lib: null }), libQ: S.libQ, libInput: (e) => this.setState({ libQ: e.target.value }),
-      libRes: Object.keys(LIB).filter((id) => !q || (LIB[id].e[0] + ' ' + LIB[id].m).toLowerCase().includes(q)).sort((a, b) => (LIB[b].k === B.day) - (LIB[a].k === B.day)).map((id) => { const on = L.some((x) => x.id === id); return { n: LIB[id].e[0], m: LIB[id].m, img: exImg(LIB[id].e), on: on ? 'true' : 'false', s: on ? '✓' : '+', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--on)' : 'var(--ac)', tap: () => setL(on ? L.filter((x) => x.id !== id) : L.concat([{ id, sets: LIB[id].e[2] }])) }; }),
+      isMine: scr === 'mine', isBuild: scr === 'build', bToday: !!B.today, bFull: !B.today, bT: B.today ? 'Just Today' : B.i < 0 ? 'New workout' : B.n || 'My workout', bGo: B.today ? 'Train This Today' : 'Save Workout',
+      bBack: B.today || !OWN.w.length ? go('workout', { woFocus: false }) : go('mine'), bBackL: B.today || !OWN.w.length ? 'Workout' : 'My workouts',
+      openToday: () => { const k = S.order[0], w = OWN.w.find((x) => x.n === k); this.setState({ screen: 'build', lib: null, bp: { today: true, i: -1, n: k, ex: w.ex, was: w.ex, wn: k, base: w.ex, days: [] } }); },
+      openBuild: () => { if (busy()) return; if (OWN.w.length) go('mine')(); else this.editOwn(-1); },
+      progH: names ? 'My workouts' : 'My plan', progName: names || 'Add Workout', progSub: names ? 'Week ' + PLAN_WEEK + ' of ' + PW + ' · ends ' + fDM(PLAN_END) : 'Pick the machines, the sets and the days', progB: names ? 'Edit' : 'Add',
+      readyRows: READY.map((t, i) => ({ l: t[1], s: t[2], sep: i ? 'var(--ln)' : 'transparent', tap: () => { OWN = readyOwn(t[0]); this.commitOwn({ screen: 'mine' }, t[1] + ' is yours. Change anything you like.'); } })),
+      // the list
+      mnWeek: [0, 1, 2, 3, 4, 5, 6].map((o) => { const w = ownOn(o), d = (WDAY + o) % 7; return { d: o ? WD3[d] : 'Today', n: dAdd(NOW0, o).getDate(), w: w ? w.n : 'Rest', aria: WDFULL[d] + ', ' + (w ? w.n : 'rest'), bg: w ? 'rgba(240,57,43,.12)' : 'transparent', bd: w ? 'rgba(240,57,43,.45)' : 'var(--ln)', fg: w ? '#FF6554' : 'var(--mu)', tap: () => { if (!busy()) this.setState({ dayS: o }); } }; }),
+      mnRows: OWN.w.map((w, i) => ({ ...dayIcon(w.n), n: w.n, s: days(w) + ' · ' + nEx(w.ex.length), sep: i ? 'var(--ln)' : 'transparent', tap: () => { if (!busy()) this.editOwn(i); } })),
+      mnAdd: () => { if (!busy()) this.editOwn(-1); }, mnSub: OWN.w.length === 1 ? 'One workout, ' + TRAIN.length + (TRAIN.length === 1 ? ' day a week' : ' days a week') : OWN.w.length + ' workouts, ' + TRAIN.length + (TRAIN.length === 1 ? ' day a week' : ' days a week'),
+      mnGo: TRAIN[0] === 0 && !S.finished ? 'Go to Today\u2019s Workout' : 'Done', mnDone: go('workout', { woFocus: false }),
+      bWeeks: this.weekChips(OWN.weeks, 'var(--wo)', (n) => { OWN.weeks = n; delete OWN.end; PW = n; PLAN_END = dAdd(NOW0, n * 7 - 1); this.setState({}); }), bWeeksEnd: 'Ends ' + fWDM(PLAN_END),
+      dsOpen: D != null, dsClose: () => this.setState({ dayS: null }), dsT: D == null ? '' : D ? WDFULL[(WDAY + D) % 7] : 'Today',
+      dsRows: D == null ? [] : OWN.w.concat([null]).map((w) => { const d = (WDAY + D) % 7, on = (ownOn(D) || null) === w; return { l: w ? w.n : 'Rest', on: on ? 'true' : 'false', bd: on ? 'var(--ac)' : 'var(--ln)', bg: on ? 'var(--acs)' : 'var(--bg)', tap: () => { OWN.w.forEach((x) => { x.days = x.days.filter((y) => y !== d); }); if (w) w.days = w.days.concat([d]); this.commitOwn({}); } }; }),
+      // one workout
+      bName: B.n, bNameIn: (e) => up({ n: e.target.value.slice(0, 24) }), bNames: ['Push', 'Pull', 'Leg', 'Upper Body', 'Lower Body', 'Full Body'].map((l) => Object.assign({ l, tap: () => up({ n: l }) }, pill(B.n === l))),
+      bPick: B.today && OWN.w.length > 1, bPicks: OWN.w.map((w) => Object.assign({ l: w.n, tap: () => up({ n: w.n, ex: w.ex, base: w.ex }) }, pill(B.n === w.n))),
+      bHas: L.length > 0, bCount: nEx(L.length) + ' · about ' + Math.round(L.reduce((a, x) => a + x.sets, 0) * 2.4) + ' min',
+      bRows: L.map((x, i) => { const sets = (n) => () => setL(L.map((y, j) => j === i ? { id: y.id, sets: Math.max(1, Math.min(8, y.sets + n)) } : y)); return { n: LIB[x.id].e[0], img: exImg(LIB[x.id].e), sets: x.sets, u: x.sets === 1 ? 'set' : 'sets', dn: sets(-1), up: sets(1), x: () => setL(L.filter((_, j) => j !== i)) }; }),
+      bDays: [0, 1, 2, 3, 4, 5, 6].map((o) => { const d = (WDAY + o) % 7, on = B.days.includes(d), t = ownOn(o), other = !on && t && OWN.w.indexOf(t) !== B.i ? t.n : ''; return Object.assign({ l: WD3[d], s: other || (o ? '' : 'Today'), aria: WDFULL[d] + (other ? ', now ' + other : ''), tap: () => up({ days: on ? B.days.filter((x) => x !== d) : B.days.concat([d]) }) }, pill(on)); }),
+      bDaysS: B.days.length === 7 ? 'Every day' : B.days.length + (B.days.length === 1 ? ' day a week' : ' days a week'), bAll: B.days.length < 7 ? 'Every Day' : 'Clear', bAllGo: () => up({ days: B.days.length < 7 ? [0, 1, 2, 3, 4, 5, 6] : [] }),
+      bOld: !B.today && B.i >= 0, bDel: () => { const n = OWN.w[B.i].n; OWN.w = OWN.w.filter((_, i) => i !== B.i); this.commitOwn({ screen: OWN.w.length ? 'mine' : 'workout' }, n + ' removed.'); },
+      bDay: B.n.trim() || 'your workout', libOpen: !!S.lib, libShow: () => this.setState({ lib: L.map((x) => x.id), libQ: '', libG: 'All' }), libClose: () => this.setState({ lib: null }), libQ: S.libQ, libInput: (e) => this.setState({ libQ: e.target.value }),
+      libTabs: ['All'].concat(GROUPS).map((l) => Object.assign({ l, tap: () => this.setState({ libG: l }) }, pill(S.libG === l))),
+      libRes: PICKS.concat(L.map((x) => x.id).filter((id) => !PICKS.includes(id))).filter((id) => (S.libG === 'All' || groupOf(LIB[id].m) === S.libG) && (!q || (LIB[id].e[0] + ' ' + LIB[id].m + ' ' + groupOf(LIB[id].m) + ' ' + (LIB[id].ar || '')).toLowerCase().includes(q))).sort((a, b) => fit(b) - fit(a)).map((id) => { const on = L.some((x) => x.id === id); return { n: LIB[id].e[0], m: LIB[id].m, img: exImg(LIB[id].e), on: on ? 'true' : 'false', s: on ? '✓' : '+', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--on)' : 'var(--ac)', tap: () => setL(on ? L.filter((x) => x.id !== id) : L.concat([{ id, sets: LIB[id].e[2] }])) }; }),
       bSave: () => {
-        if (B.today) { if (!L.length) { this.say('Add at least one exercise.'); return; }
-          const same = B.day === S.order[0] && JSON.stringify(L) === JSON.stringify(MYPLAN[B.day]), own = L.some((x) => LIB[x.id].k !== B.day);
-          SESS.Free = L.map((x) => { const e = LIB[x.id].e.slice(); e[2] = x.sets; return e; }); MUSC_ALL.Free = L.map((x) => LIB[x.id].m);
-          this.setState({ screen: 'workout', woFocus: false, bp: null, alt: same ? null : { k: 'day', n: own ? 'My Workout' : B.day, day: own ? '' : B.day }, sets: freshSets(), exSwap: {}, ex: 0, ovOpen: null, plan: 'normal' }); this.say(same ? 'Today is ready.' : 'Ready for today. Your plan stays the same.'); return; }
-        const miss = ['Push', 'Pull', 'Leg'].find((k) => !B.sess[k].length); if (miss) { up({ day: miss }); this.say('Add at least one exercise to ' + miss + '.'); return; }
-        MYPLAN = B.sess; PROG = B.tpl; setSessions(MYPLAN); PW = B.weeks; PLAN_WEEK = 1; PLAN_END = dAdd(NOW0, PW * 7 - 1);
-        this.setState({ screen: 'workout', woFocus: false, bp: null, alt: null, sets: freshSets(), exSwap: {}, ex: 0, ovOpen: null, planOpen: null, started: false, finished: false, startAt: null }); this.say('Your ' + PW + '-week plan starts today.'); }
+        if (!L.length) { this.say('Add at least one exercise.'); return; }
+        if (B.today) { const same = B.n === B.wn && JSON.stringify(L) === JSON.stringify(B.was), own = !L.some((x) => B.base.some((y) => y.id === x.id));
+          SESS.Free = L.map((x) => { const e = LIB[x.id].e.slice(); e[2] = x.sets; e[9] = true; return e; }); MUSC_ALL.Free = L.map((x) => LIB[x.id].m);
+          this.setState({ screen: 'workout', woFocus: false, bp: null, alt: same && TRAIN[0] === TODAY ? null : { k: 'day', n: own ? 'My Workout' : B.n, day: own ? '' : B.n }, sets: freshSets(), exSwap: {}, ex: 0, ovOpen: null, plan: 'normal' }); this.say(same ? 'Today is ready.' : 'Ready for today. Your plan stays the same.'); return; }
+        if (!B.days.length) { this.say('Pick at least one day.'); return; }
+        const w = { n: nameFor(), ex: L, days: B.days }; OWN.w = OWN.w.map((x, i) => (i === B.i ? w : Object.assign({}, x, { days: x.days.filter((d) => !B.days.includes(d)) }))).concat(B.i < 0 ? [w] : []);
+        this.commitOwn({ screen: 'mine' }, w.n + ' is in your week.'); }
     };
   }
   gearVals(go, scr) { // gym machines: list and one machine
     const S = this.state; const list = (t) => t ? t.split(', ') : []; const q = S.gQ.trim().toLowerCase(); const m = MACHINES[S.mach]; const main = list(m[4]), also = list(m[5]);
     const top = () => { const e = document.querySelector('.mainscroll'); return e ? e.scrollTop : 0; }; const back = (y) => setTimeout(() => { const e = document.querySelector('.mainscroll'); if (e) e.scrollTop = y; }, 0);
-    const plan = []; Object.keys(SESS).forEach((k) => SESS[k].forEach((e) => { if (m[8].includes(e[6])) plan.push({ n: e[0], d: k + ' · ' + e[2] + (e[2] === 1 ? ' set' : ' sets') }); }));
+    const plan = []; Object.keys(SESS).forEach((k) => SESS[k].forEach((e) => { if (m[8].includes(e[6]) || m[3] === e[6]) plan.push({ n: e[0], d: k + ' · ' + e[2] + (e[2] === 1 ? ' set' : ' sets') }); }));
     const hits = MACHINES.map((x, i) => ({ x, i })).filter(({ x }) => (S.gGrp === 'All' || x[2].split(' ').includes(S.gGrp)) && (!q || [x[0], x[1], x[2], x[4], x[5]].join(' ').toLowerCase().includes(q)));
     return {
       isGear: scr === 'gear' || scr === 'pick', gTitle: scr === 'pick' ? 'Pick a Machine' : 'Gym machines', gBackL: scr === 'pick' && S.started ? 'Session' : 'Workout', isMach: scr === 'mach',
-      canFree: !COACH && !S.started && !S.finished && !S.woFocus, altOn: !!S.alt, altOff: !S.alt, dropAlt: () => { this.setState({ alt: null, ovOpen: null }); this.say('Back to your plan.'); },
+      canFree: !COACH && !S.started && !S.finished && !S.woFocus, altOn: !!S.alt && TRAIN.length > 0, altOff: !S.alt, dropAlt: () => { this.setState({ alt: null, ovOpen: null }); this.say('Back to your plan.'); },
       goFree: () => { this.woY = top(); this.setState({ screen: 'pick', gGrp: 'All', gQ: '' }); },
       fpOpen: !!S.fp, fpClose: () => this.setState({ fp: null }), fp: !S.fp ? {} : (() => { const F = S.fp, M1 = MACHINES[F.i], n = (v) => () => this.setState({ fp: { i: F.i, sets: Math.max(1, Math.min(8, F.sets + v)) } });
         return { n: M1[0], ar: M1[1], m: M1[4], img: imgSrc(M1[3]), sets: F.sets, u: F.sets === 1 ? 'set' : 'sets', dn: n(-1), up: n(1), go: () => { const x = machEx(F.i, F.sets), on = S.started && S.alt; // starts Free Mode, or adds the next machine to it
@@ -2435,7 +2533,8 @@ class Component extends DCLogic {
 
     // ---------- schedule ----------
     const sched = schedule(S.order, S.plan);
-    const ALT = S.alt, sessName = ALT ? 'Free' : S.order[0], sessT = ALT ? ALT.n : sessName, dayK = ALT ? ALT.day : sessName, FREE = !!ALT && ALT.k === 'free'; // sessName is the key, sessT the name on screen
+    const ALT = S.alt, sessName = ALT ? 'Free' : S.order[0] || 'None', sessT = ((n) => (/[^\x00-\x7F]/.test(n) ? '\u2068' + n + '\u2069' : n))(ALT ? ALT.n : sessName), dayK = ALT ? ALT.day : sessName, FREE = !!ALT && ALT.k === 'free', planOn = COACH || TRAIN.length > 0, OFF = !COACH && !ALT && TRAIN[0] !== TODAY, NOPLAN = OFF && !planOn; // sessName is the key, sessT the name on screen
+    const todayK = dayK;
     const list = SESS[sessName];
     const swaps = S.exSwap[sessName] || {};
     const exInfo = (i) => {
@@ -2451,24 +2550,29 @@ class Component extends DCLogic {
     const setsTotal = allSets.length;
     const nextTrainIdx = sched.findIndex((s, i) => i > TODAY && s !== 'Rest' && s !== 'Skipped');
 
-    const woStatus = S.finished ? 'Done' : S.started ? setsDone + ' of ' + setsTotal + ' sets' : ALT && S.plan === 'normal' ? (ALT.k === 'coach' ? 'From ' + TR1 + ', just today' : 'Just today') : S.plan === 'moved' ? 'Moved to tomorrow' : S.plan === 'skipped' ? 'Day off' : 'Ready';
+    const nextDay = OFF && planOn ? (TRAIN[0] === 1 ? 'tomorrow' : 'on ' + WDFULL[(WDAY + TRAIN[0]) % 7]) : '';
+    const takeNext = () => { SESS.Free = SESS[sessName]; MUSC_ALL.Free = MUSC_ALL[sessName]; return { alt: { k: 'day', n: sessName, day: sessName }, sets: Object.assign({}, S.sets, { Free: S.sets[sessName] }) }; }; // on a rest day: the next workout, today
+    const woStatus = OFF ? 'Next ' + nextDay : S.finished ? 'Done' : S.started ? setsDone + ' of ' + setsTotal + ' sets' : ALT && S.plan === 'normal' ? (ALT.k === 'coach' ? 'From ' + TR1 + ', just today' : 'Just today') : S.plan === 'moved' ? 'Moved to tomorrow' : S.plan === 'skipped' ? 'Day off' : 'Ready';
     const woLabel = S.finished ? 'View Summary' : S.started ? 'Resume Workout' : S.plan === 'normal' ? 'Start Workout' : 'Start Workout';
     const homeWoLabel = S.finished ? 'View Summary' : S.started ? 'Resume Workout' : 'View Workout';
-    const woAction = S.finished ? go('summary') : () => this.setState({ screen: 'session', started: true, plan: 'normal', editSched: false, startAt: S.startAt || Date.now() });
+    const woAction = S.finished ? go('summary') : () => this.setState(Object.assign({ screen: 'session', started: true, plan: 'normal', editSched: false, startAt: S.startAt || Date.now() }, OFF ? takeNext() : {}));
     const minutes = Math.round(setsTotal * 2.4);
     const doneMin = S.startAt ? Math.max(1, Math.round(((S.endAt || Date.now()) - S.startAt) / 60000)) : 0;
     const doneVol = Math.round(allSets.filter((s) => s.done).reduce((a, s) => a + s.w * s.r, 0)).toLocaleString('en-US');
     const tw = S.finished ? {
-      isPush: dayK === 'Push', isPull: dayK === 'Pull', isLeg: dayK === 'Leg', isFree: !dayK,
+      ...dayIcon(dayK),
       label: "Today's workout · done", title: sessT + ' done ✓', meta: doneMin + ' min · ' + setsDone + ' sets · ' + doneVol + ' kg · tap for summary',
       active: false, canMove: false, canMoveRow: false, swappedNote: '', changed: false, thumbs: [], more: '', open: go('summary')
+    } : OFF ? {
+      ...dayIcon(dayK), label: 'Rest day', title: 'Next: ' + sessT, meta: nextDay.charAt(0).toUpperCase() + nextDay.slice(1) + ' · ' + list.length + ' exercises · about ' + minutes + ' min',
+      open: go('workout', { editSet: null }), active: false, canMove: false, rest: true, thumbs: [], more: ''
     } : S.plan === 'normal' ? {
-      isPush: dayK === 'Push', isPull: dayK === 'Pull', isLeg: dayK === 'Leg', isFree: !dayK,
+      ...dayIcon(dayK),
       label: this.withWho(), title: sessT, meta: list.length + ' exercises · ' + setsTotal + ' sets · about ' + minutes + ' min',
       open: go('workout', { editSet: null, woFocus: true }), active: true, canMove: !S.started && !S.finished, canMoveRow: !S.started && !S.finished && !S.swapFrom, swappedNote: !S.started && !S.finished && S.swapFrom ? 'Swapped from ' + S.swapFrom[0] + ' today.' : '', changed: false,
       thumbs: list.slice(0, 5).map((e) => ({ src: exImg(e) })), more: list.length > 5 ? '+' + (list.length - 5) : ''
     } : {
-      isPush: dayK === 'Push', isPull: dayK === 'Pull', isLeg: dayK === 'Leg', isFree: !dayK,
+      ...dayIcon(dayK),
       label: 'Rest today', title: S.plan === 'moved' ? sessT + ' moved to tomorrow' : 'Taking it easy',
       meta: nextTrainIdx > -1 ? 'Next: ' + sched[nextTrainIdx] + ' on ' + DAYS[nextTrainIdx][0] + ' ' + DAYS[nextTrainIdx][1] : '',
       open: go('workout', { editSet: null }), active: false, canMove: false, changed: true, thumbs: [], more: ''
@@ -2518,7 +2622,7 @@ class Component extends DCLogic {
       };
     });
     const ov = {
-      title: S.plan === 'normal' ? 'Today · ' + sessT : sessT + ' · ' + (S.plan === 'moved' ? 'tomorrow' : 'skipped'),
+      title: OFF ? 'Next · ' + sessT : S.plan === 'normal' ? 'Today · ' + sessT : sessT + ' · ' + (S.plan === 'moved' ? 'tomorrow' : 'skipped'),
       meta: list.length + ' exercises · ' + setsTotal + ' sets · about ' + minutes + ' min · rest ' + mmss(S.restSec)
     };
 
@@ -2621,7 +2725,7 @@ class Component extends DCLogic {
     });
     if (!changes.length) changes.push({ text: 'Every set was logged within the ' + RMIN + '–' + RMAX + ' rep range.' });
     const volume = allSets.filter((s) => s.done).reduce((a, s) => a + s.w * s.r, 0);
-    const MUSC = { Free: MUSC_ALL.Free, Push: ['Chest', 'Chest', 'Chest', 'Shoulders', 'Shoulders', 'Triceps', 'Triceps'], Pull: ['Back', 'Back', 'Back', 'Rear delts', 'Biceps', 'Biceps', 'Lower back'], Leg: ['Warm-up', 'Quads', 'Quads', 'Hamstrings', 'Calves', 'Quads'] };
+    const MUSC = !COACH ? MUSC_ALL : { Free: MUSC_ALL.Free, Push: ['Chest', 'Chest', 'Chest', 'Shoulders', 'Shoulders', 'Triceps', 'Triceps'], Pull: ['Back', 'Back', 'Back', 'Rear delts', 'Biceps', 'Biceps', 'Lower back'], Leg: ['Warm-up', 'Quads', 'Quads', 'Hamstrings', 'Calves', 'Quads'] };
     const doneAll = allSets.filter((s) => s.done);
     const lastVol = lastVolOf(sessName);
     const volPct = lastVol ? Math.round((volume - lastVol) / lastVol * 100) : 0;
@@ -2635,8 +2739,8 @@ class Component extends DCLogic {
       headline: setsDone === setsTotal ? 'Excellent work!' : setsDone >= setsTotal * 0.7 ? 'Great session!' : 'Session saved',
       stats: [{ v: (S.startAt ? Math.max(1, Math.round(((S.endAt || Date.now()) - S.startAt) / 60000)) : 0) + ' min', l: 'Duration' }, { v: exDoneN + '/' + list.length, l: 'Exercises' }, { v: setsDone + '/' + setsTotal, l: 'Sets' }],
       volume: Math.round(volume).toLocaleString('en-US'),
-      volDelta: !doneAll.length ? 'No sets logged' : ALT ? 'Just for today' : (volPct >= 0 ? '+' : '') + volPct + '% vs last ' + sessName,
-      volColor: volPct >= 0 && doneAll.length && !ALT ? ACC : 'var(--mu)',
+      volDelta: !doneAll.length ? 'No sets logged' : ALT ? 'Just for today' : !COACH ? 'Your first ' + sessName : (volPct >= 0 ? '+' : '') + volPct + '% vs last ' + sessName,
+      volColor: volPct >= 0 && doneAll.length && !ALT && COACH ? ACC : 'var(--mu)',
       best: bestS ? bestS.w + ' × ' + bestS.r : '–', bestName: bestS ? bestS.name : 'No sets logged',
       bests, hasBest: bests.length > 0, changes,
       muscles: Object.keys(muscAgg).map((m) => ({ name: m, pct: Math.round(muscAgg[m] / muscMax * 100), sets: muscAgg[m] + (muscAgg[m] === 1 ? ' set' : ' sets') })),
@@ -2654,7 +2758,8 @@ class Component extends DCLogic {
     };
 
     // ---------- progress ----------
-    const LIFTS = [['Push', 'Incline press', 'Chest fly'], ['Push', 'Shoulder press'], ['Pull', 'Pulldown'], ['Leg', 'Lunge', 'Leg ext.']].map((q) => [q[0], Math.max(0, SESS[q[0]].findIndex((e) => e[1] === (SESS[q[0]].some((z) => z[1] === q[1]) ? q[1] : q[2])))]);
+    const own4 = []; if (!COACH) Object.keys(SESS).forEach((k) => SESS[k].forEach((e, i) => { if (e[3] > 0 && own4.length < 4) own4.push([k, i]); }));
+    const LIFTS = !COACH ? (own4.length ? own4 : [['None', 0]]) : [['Push', 'Incline press', 'Chest fly'], ['Push', 'Shoulder press'], ['Pull', 'Pulldown'], ['Leg', 'Lunge', 'Leg ext.']].map((q) => [q[0], Math.max(0, SESS[q[0]].findIndex((e) => e[1] === (SESS[q[0]].some((z) => z[1] === q[1]) ? q[1] : q[2])))]);
     const lifts = LIFTS.map((L, li) => {
       const e = SESS[L[0]][L[1]];
       const ps = PASTS.filter((x) => x.name === L[0]).slice(0, HIST_F.length).reverse();
@@ -2679,7 +2784,7 @@ class Component extends DCLogic {
     const liftBars = selLift.pts.map((p) => ({ w: p.w, date: p.date, h: Math.round(16 + (hi === lo ? 1 : (p.w - lo) / (hi - lo)) * 70), bg: p.today ? ACC : 'var(--acs)', labelColor: p.today ? ACC : 'var(--ink)' }));
     const liftLine = selLift.name + ': ' + selLift.pts[0].w + ' kg on ' + selLift.pts[0].date + ', ' + selLift.now + ' kg ' + (selLift.pts[selLift.pts.length - 1].today ? 'today' : 'last time') + '. Tap a lift to see its history.';
     const wkWorkouts = PASTT.length + (S.finished ? 1 : 0);
-    const plannedWorkouts = 3;
+    const plannedWorkouts = COACH ? 3 : Math.max(TRAIN.length, wkWorkouts);
     const mealsLogged = Object.keys(S.logs).length;
     const pw = [
       { cls: 'a-wo', label: 'Workouts done', done: wkWorkouts, of: plannedWorkouts, pct: Math.round(wkWorkouts / plannedWorkouts * 100) },
@@ -2891,12 +2996,12 @@ class Component extends DCLogic {
     }
 
     const scr = S.screen;
-    const tabC = (k) => (scr === k || (k === 'workout' && (scr === 'plan' || scr === 'pick' || scr === 'build' || scr === 'gear' || scr === 'mach')) || (k === 'meals' && scr === 'db') ? 'var(--ink)' : 'var(--mu)');
+    const tabC = (k) => (scr === k || (k === 'workout' && (scr === 'plan' || scr === 'pick' || scr === 'build' || scr === 'mine' || scr === 'gear' || scr === 'mach')) || (k === 'meals' && scr === 'db') ? 'var(--ink)' : 'var(--mu)');
     const showTabs = scr !== 'chat' && scr !== 'session' && scr !== 'summary';
     const bkd = this.booked(); const cd = this.clsOf(S.clsDay); const todayCls = this.clsOf(0).filter((c) => !c.past); const homeC = todayCls.length ? todayCls : this.clsOf(1);
     const vSet = PASTS.map((p) => dDiff(p.d, NOW0)).filter((k) => k < 28); const vN = vSet.length;
     const PTV = this.pt();
-    const asView = (c, again) => () => { if (c === COACH && !again) return; COACH = c; PW = c ? 15 : 6; PLAN_WEEK = 4; PLAN_END = dAdd(WEEK0, PW * 7 - 22); MYPLAN = template('ppl'); setSessions(MYPLAN); if (window.__coachPlan) window.__coachPlan(c); clearInterval(this.timer); this.setState(Object.assign(new Component({}).state, { screen: scr === 'more' ? 'more' : 'today' })); };
+    const asView = (c, again) => () => { if (c === COACH && !again) return; setMode(c); clearInterval(this.timer); this.setState(Object.assign(new Component({}).state, { screen: scr === 'more' ? 'more' : 'today' })); };
     const flip = () => { const c = !COACH; M_END = dAdd(M_START, 182); asView(c)(); this.say(c ? 'Private training view.' : 'Member view.'); };
     const seg = (on) => ({ on: on ? 'true' : 'false', bg: on ? 'var(--brand)' : 'transparent', fg: on ? 'var(--dk)' : 'var(--mu2)' });
     const frzD = Math.max(1, S.frz || 7);
@@ -2954,7 +3059,7 @@ class Component extends DCLogic {
         ['Trainer sessions', '#F2B740', 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18', '', PTV.wait.length ? 'A session needs a new time' : PTV.left + ' of ' + PTV.total + ' left' + (PTV.next.length ? ' · next ' + (PTV.next[0].o ? this.ptWhen(PTV.next[0]) : 'today') : ''), go('pt')],
         ...(DP ? [['Shopping List', '#2EC27E', 'M3 6h18l-2 10H5zM8 20h.01M17 20h.01M7 6l2-3M17 6l-2-3', '', 'From your week plan', () => this.setState({ screen: 'meals', mView: 'shop' })]] : [])
       ] : [
-        ['My workout plan', '#F2B740', 'M9 4h6v3H9zM6 5h3M15 5h3v16H6V5M9 12h6M9 16h4', '', (PROG && PROGRAMS[PROG] ? PROGRAMS[PROG].n : 'My own plan') + ' · week ' + PLAN_WEEK + ' of ' + PW, go('build', { bp: null })]
+        ['My workout plan', '#F2B740', 'M9 4h6v3H9zM6 5h3M15 5h3v16H6V5M9 12h6M9 16h4', '', OWN.w.length ? OWN.w.map((w) => w.n).join(', ') : 'Make your first workout', OWN.w.length ? go('mine') : () => this.editOwn(-1)]
       ])
       ].map((t) => ({ label: t[0], c: t[1], bg: t[1] + '22', icon: t[2], badge: t[3], hasBadge: !!t[3], sub: t[4], tap: t[5] })),
       moreGroups: [
@@ -3001,43 +3106,43 @@ class Component extends DCLogic {
       logOpen: !!S.logEdit, lg, otherOpen: !!S.other, os, closeLog: () => this.setState({ logEdit: null }),
       wkMeals: Object.keys(S.logs).length,
       themeCls: 'dk',
-      isToday: scr === 'today', isMeals: DP && scr === 'meals', isWorkout: scr === 'workout', isSession: scr === 'session', isSummary: scr === 'summary', isProgress: scr === 'progress',
+      isToday: scr === 'today', isMeals: DP && scr === 'meals', isWorkout: scr === 'workout' && !NOPLAN, isWoNew: scr === 'workout' && NOPLAN, noPlan: NOPLAN, hasPlan: !NOPLAN, planOn, ovHdr: OFF ? 'Next workout' : 'Today’s workout', trainNow: () => { if (!OFF || !planOn) return; this.setState(Object.assign({ screen: 'workout', woFocus: true }, takeNext())); this.say(sessName + ' is on today.'); }, newL: OWN.w.length ? 'Pick your days' : 'Your first workout', newS: OWN.w.length ? OWN.w.map((w) => w.n).join(', ') + ' · any day you like' : 'Pick the machines, the sets and the days', newB: OWN.w.length ? 'Open My Workouts' : 'Add Workout', newGo: OWN.w.length ? go('mine') : () => this.editOwn(-1), hasRecentW: !S.woFocus && (PASTS.length > 0 || S.finished), isSession: scr === 'session', isSummary: scr === 'summary', isProgress: scr === 'progress',
       isPlan: scr === 'plan',
-      openPlan: () => this.setState({ screen: 'plan', planDay: S.order[0], planOpen: null }),
+      openPlan: !COACH ? go('mine') : () => this.setState({ screen: 'plan', planDay: S.order[0], planOpen: null }),
       planBack: go('workout'),
       planRest: mmss(S.restSec),
       planDaysLine: ['Push', 'Pull', 'Leg'].map((k) => { const i = sched.indexOf(k); return i > -1 ? DAYS[i][0] : '–'; }).join(', '),
       planHero: PLANIMG.hero,
       planTabs: ['Push', 'Pull', 'Leg'].map((k) => { const sel = (S.planDay || S.order[0]) === k; const i = sched.indexOf(k); return { name: k, img: PLANIMG[k], day: i > -1 ? DAYS[i][0] + ' ' + DAYS[i][1] + (i === TODAY ? ' · today' : '') : 'not this week', sel: sel ? 'true' : 'false', ring: sel ? 3 : 0, op: sel ? 1 : 0.6, fg: sel ? 'var(--ink)' : 'var(--mu)', pick: () => this.setState({ planDay: k, planOpen: null }) }; }),
-      ...(() => { const k = S.planDay || S.order[0]; const L = SESS[k]; const sets = L.reduce((a, e) => a + e[2], 0); const mus = Array.from(new Set(MUSC_ALL[k])).filter((m) => m !== 'Warm-up').join(', ');
+      ...(() => { const k = SESS[S.planDay] ? S.planDay : S.order[0] || 'None'; const L = SESS[k]; const sets = L.reduce((a, e) => a + e[2], 0); const mus = Array.from(new Set(MUSC_ALL[k])).filter((m) => m !== 'Warm-up').join(', ');
         return { planMeta: L.length + ' exercises · ' + sets + ' sets · about ' + Math.round(sets * 2.4) + ' min', planMuscles: 'Works: ' + mus,
           planRows: L.map((e, i) => { const open = S.planOpen === i; return { n: i + 1, name: e[0], img: exImg(e), plan: (e[1] === 'Warm-up' ? '1 round · about 5 min' : e[2] + ' sets × ' + (e[7] || '10–12') + ' · rest ' + mmss(S.restSec)), sets: e[2], reps: e[7] || '10–12', last: e[3] ? e[3] + ' kg' : 'Body weight', alts: e[5].length ? e[5].map((a) => a[0]).join(', ') : (COACH ? 'none, your trainer keeps this one fixed' : 'none'), open: open ? 'true' : '', rot: open ? 90 : 0, sep: i === L.length - 1 ? 'transparent' : 'var(--ln)', toggle: () => this.setState({ planOpen: open ? null : i }), play: () => this.say('Plays the form video.') }; }) }; })(),
       navH: showTabs ? 92 : 0, showTabs, cToday: (scr === 'info' && S.infoFrom !== 'more') || scr === 'services' || scr === 'classes' || scr === 'online' ? 'var(--ink)' : tabC('today'), cMeals: tabC('meals'), cWorkout: tabC('workout'), cProgress: tabC('progress'),
-      tabToday: (scr === 'info' && S.infoFrom !== 'more') || scr === 'today' || scr === 'online' || scr === 'services' || scr === 'classes' ? 'page' : 'false', tabMeals: scr === 'meals' ? 'page' : 'false', tabWorkout: scr === 'pick' || scr === 'workout' || scr === 'plan' || scr === 'gear' || scr === 'mach' ? 'page' : 'false', tabProgress: scr === 'progress' ? 'page' : 'false',
-      goToday: go('today', { editSet: null }), goMeals: go('meals', { mView: 'day', mDay: TODAY }), goWorkout: go('workout', { editSet: null }), goWorkoutTab: go('workout', { editSet: null, woFocus: false }), woFull: !S.woFocus, alwaysOn: true, sessNameV: sessT, ovIsPush: dayK === 'Push', ovIsPull: dayK === 'Pull', ovIsLeg: dayK === 'Leg', ovIsFree: !dayK, woFocusV: !!S.woFocus, woFabCls: S.woFocus ? 'wo-big' : 'wo-fab', woMinH: 'auto', goProgress: go('progress'),
+      tabToday: (scr === 'info' && S.infoFrom !== 'more') || scr === 'today' || scr === 'online' || scr === 'services' || scr === 'classes' ? 'page' : 'false', tabMeals: scr === 'meals' ? 'page' : 'false', tabWorkout: scr === 'pick' || scr === 'mine' || scr === 'build' || scr === 'workout' || scr === 'plan' || scr === 'gear' || scr === 'mach' ? 'page' : 'false', tabProgress: scr === 'progress' ? 'page' : 'false',
+      goToday: go('today', { editSet: null }), goMeals: go('meals', { mView: 'day', mDay: TODAY }), goWorkout: go('workout', { editSet: null }), goWorkoutTab: go('workout', { editSet: null, woFocus: false }), woFull: !S.woFocus, alwaysOn: true, sessNameV: sessT, ovIsPush: dayIcon(dayK).isPush, ovIsPull: dayIcon(dayK).isPull, ovIsLeg: dayIcon(dayK).isLeg, ovIsFree: dayIcon(dayK).isFree, woFocusV: !!S.woFocus, woFabCls: S.woFocus ? 'wo-big' : 'wo-fab', woMinH: 'auto', goProgress: go('progress'),
       weekLine: '12 weeks to go',
       segments, doneCount, taskCount: order.length, progressNote, kcalPlan: kcalPlan.toLocaleString('en-US'), kcalEaten: kcalEaten.toLocaleString('en-US'),
       tw, woStatus, woLabel, woAction, homeWoLabel, homeWoAction: (S.finished || S.started) ? woAction : go('workout', { editSet: null, woFocus: true }), woBtnBg: S.finished ? 'var(--sf2)' : ACC, woBtnShadow: S.finished ? '0 8px 24px rgba(0,0,0,.5)' : '0 6px 16px rgba(240,57,43,.14), 0 2px 8px rgba(0,0,0,.45)', woMeta: S.finished ? 'Today\u2019s session' : sessT + ' · ' + list.length + ' exercises · about ' + minutes + ' min', woBtnFg: S.finished ? 'var(--ink)' : 'var(--on)',
       moveTomorrow: () => { this.setState({ plan: 'moved', alt: null }); this.say(S.order[0] + ' moved to ' + DAYS[TODAY + 1][0] + ' ' + DAYS[TODAY + 1][1] + '. The rest of the week stays the same.'); },
       skipToday: () => this.setState({ skipSheet: true }),
       skipOpen: !!S.skipSheet, closeSkip: () => this.setState({ skipSheet: false }), skipName: sessT,
-      skipJustRest: () => { this.setState({ skipSheet: false, alt: null, plan: 'skipped' }); this.say('No problem. Next up: ' + (TRAIN.length > 1 ? S.order[1] + ' on ' + DAYS[TRAIN[1]][0] + '.' : S.order[1] + ' next week.')); },
+      skipJustRest: () => { this.setState({ skipSheet: false, alt: null, plan: 'skipped' }); this.say('No problem. Next up: ' + (!S.order[1] ? S.order[0] + ' next week.' : TRAIN.length > 1 ? S.order[1] + ' on ' + DAYS[TRAIN[1]][0] + '.' : S.order[1] + ' next week.')); },
       skipOpts: S.order.slice(1, TRAIN.length).map((k, j) => { const di = TRAIN[j + 1]; const dl = DAYS[di][0] + ' ' + DAYS[di][1]; return {
-        name: k, isPush: k === 'Push', isPull: k === 'Pull', isLeg: k === 'Leg', note: S.order[0] + ' moves to ' + dl,
-        pick: () => { const o = S.order.slice(); o[j + 1] = o[0]; o[0] = k; this.setState({ skipSheet: false, alt: null, order: o, plan: 'normal', swapFrom: S.order.slice() }); this.say('Today is ' + k + ' now. ' + S.order[0] + ' moved to ' + dl + '. Your week is updated.'); } }; }),
+        name: k, ...dayIcon(k), note: S.order[0] + ' moves to ' + dl,
+        pick: () => { const o = S.order.slice(); o[j + 1] = o[0]; o[0] = k; this.setState({ skipSheet: false, alt: null, order: o, plan: 'normal', swapFrom: S.order.slice() }); this.say('Today is ' + k + ' now. ' + S.order[0] + ' moved to ' + dl + '. Your week is updated.'); } }; }).filter((o, i, a) => COACH || (o.name !== S.order[0] && a.findIndex((x) => x.name === o.name) === i)),
       undoPlan: () => this.setState({ plan: 'normal' }),
       undoSwap: () => { const f = S.swapFrom; this.setState({ order: f, swapFrom: null }); this.say('Back to ' + f[0] + ' today. Your week is as before.'); },
       schedDays, schedRows, restOpts, ov, ovRows,
       editingSched: S.editSched, notEditingSched: !S.editSched,
-      toggleSched: () => this.setState({ editSched: !S.editSched, pick: null }),
-      schedBtnLabel: S.editSched ? 'Done' : 'Edit Order', schedBtnBg: S.editSched ? 'var(--sf2)' : 'transparent', schedBtnFg: S.editSched ? 'var(--ink)' : 'var(--ac)',
+      toggleSched: !COACH ? go('mine') : () => this.setState({ editSched: !S.editSched, pick: null }),
+      schedBtnLabel: !COACH ? 'Edit Week' : S.editSched ? 'Done' : 'Edit Order', schedBtnBg: S.editSched ? 'var(--sf2)' : 'transparent', schedBtnFg: S.editSched ? 'var(--ink)' : 'var(--ac)',
       planWeek: PLAN_WEEK, planPct: Math.max(4, Math.round(PLAN_WEEK / PW * 100)), ciDays: CI.days === 0 ? 'Today' : CI.days === 1 ? '1 day' : CI.days + ' days', ciLabel: fWDM(CI.d), ciWd: WDFULL[CI.d.getDay()], woCiDays: WO_CI_DAYS,
       todayHdr: WD3[NOW0.getDay()] + ', ' + fDM(NOW0), todayFull: WDFULL[NOW0.getDay()] + ', ' + fDM(NOW0), weekRange: DAYS[0][0] + ' ' + DAYS[0][1] + ' – ' + DAYS[6][0] + ' ' + DAYS[6][1], wStartLbl: fDM(PLAN_START),
       pjText: (PLAN_WEEK > 1 ? PJ_PAST.slice(0, Math.min(3, PLAN_WEEK - 1)).map((v, i) => 'Week ' + (i + 1) + ': ' + v + '%').join(', ') + (PLAN_WEEK > 4 ? ', …' : '') + ', this' : 'This') + ' week so far: ' + pjNow + '%.',
       ...(() => { const n = mLeft(), on = !S.promoHidden && (S.promoPreview || n <= OFFER.days); return { promoShow: on, cheerShow: !on, promoT: 'Membership ends ' + (n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : 'today'), promoS: 'Renew for 6 or 12 months by ' + fWDM(M_END) + ' and get 1 month free.' }; })(),
       promoHide: () => { this.setState({ promoHidden: true, promoPreview: false }); this.say('Hidden. It comes back a few days before the end, not every day.'); },
       promoOpen: go('renew', { pack: 6 }),
-      canTomorrow: TODAY < 6, skipSub: TRAIN.length > 1 ? 'Train another day of your plan today. Your week updates by itself.' : 'This is your last session this week, so the next one is ' + S.order[1] + ' next week.',
+      canTomorrow: TODAY < 6 && (COACH || sched[TODAY + 1] === 'Rest'), skipSub: !COACH ? 'Your plan is there whenever you’re back.' : TRAIN.length > 1 ? 'Train another day of your plan today. Your week updates by itself.' : 'This is your last session this week, so the next one is ' + S.order[1] + ' next week.',
       wkWorkouts, wkLine: 'This week' + (wkWorkouts ? ' · ' + wkWorkouts + ' of ' + plannedWorkouts + ' done' : ''), pw, pj, pjNow, lifts, liftBars, liftLine, body,
       pv: (() => {
         // ===== Progress v2: Summary + Training / Nutrition / Body / Habits / Plan =====
@@ -3066,42 +3171,42 @@ class Component extends DCLogic {
         // ---------- training data ----------
         const FEEL = ['Moderate', 'Hard', 'Moderate', 'Easy', 'Hard', 'Moderate', 'Moderate'];
         const nm = (x) => (x.name === 'Free' ? sessT : x.name);
-        const setsOf = (n) => SESS[n].reduce((a, e) => a + e[2], 0);
+        const setsOf = (s) => (s.today ? doneAll.length : SESS[s.name].reduce((a, e) => a + e[2], 0)), volOf = (s) => (s.today ? volume : lastVolOf(s.name)); // today counts what was really done
         const allSess = PASTS.map((p, i) => ({ d: p.d, name: p.name, feel: FEEL[i % FEEL.length], today: false }));
         if (S.finished) allSess.unshift({ d: NOW0, name: sessName, feel: S.effort === 'Max' ? 'Extreme' : (S.effort || 'Moderate'), today: true });
         const planned = (dt) => { if (dt < PLAN_START) return null; const i = inWk(dt); if (i > -1) return sched[i] !== 'Rest' && sched[i] !== 'Skipped' ? sched[i] : null; return TRAIN_ALL.indexOf(planDay(dt)) > -1 ? 'Plan' : null; };
         const doneOn = (dt) => allSess.find((s) => same(s.d, dt));
         const sIn = allSess.filter((s) => s.d >= R0 && s.d <= R1);
         const planIn = dates.filter((d) => planned(d)).length;
-        const setsIn = sIn.reduce((a, s) => a + setsOf(s.name), 0);
-        const repsIn = sIn.reduce((a, s) => a + SESS[s.name].reduce((x, e) => x + LASTR.slice(0, e[2]).reduce((p, q) => p + q, 0), 0), 0);
-        const volIn = sIn.reduce((a, s) => a + lastVolOf(s.name), 0);
+        const setsIn = sIn.reduce((a, s) => a + setsOf(s), 0);
+        const repsIn = sIn.reduce((a, s) => a + (s.today ? doneAll.reduce((x, y) => x + y.r, 0) : 0) + (s.today ? [] : SESS[s.name]).reduce((x, e) => x + LASTR.slice(0, e[2]).reduce((p, q) => p + q, 0), 0), 0);
+        const volIn = sIn.reduce((a, s) => a + volOf(s), 0);
         const minIn = Math.round(setsIn * 2.4);
-        const trTitle = per === 'day' ? (doneOn(R0) ? nm(doneOn(R0)) + ' done' + (off === 0 ? ' today' : '') : off === 0 ? (planned(NOW0) ? sessT + ' is ready today' : 'Rest day today') : planned(R0) ? 'No workout logged' : 'Rest day') : sIn.length + ' of ' + planIn + ' workouts done';
-        const woStats = [['Workouts', sIn.length + '/' + planIn], ['Sets', setsIn], ['Reps', nf(repsIn)], ['Volume', nf(volIn) + ' kg']].map((x) => ({ l: x[0], v: x[1] }));
+        const trTitle = per === 'day' ? (doneOn(R0) ? nm(doneOn(R0)) + ' done' + (off === 0 ? ' today' : '') : off === 0 ? (planned(NOW0) ? sessT + ' is ready today' : 'Rest day today') : planned(R0) ? 'No workout logged' : 'Rest day') : !planIn && !COACH ? (sIn.length ? sIn.length + ' workouts done' : 'Your week is open') : sIn.length + ' of ' + planIn + ' workouts done';
+        const woStats = [['Workouts', planIn || COACH ? sIn.length + '/' + planIn : sIn.length], ['Sets', setsIn], ['Reps', nf(repsIn)], ['Volume', nf(volIn) + ' kg']].map((x) => ({ l: x[0], v: x[1] }));
         // calendar: week strip or month grid (plan weeks)
         const calCell = (dt) => { const s = doneOn(dt); const p = planned(dt); const fut = dt > NOW0; const isT = same(dt, NOW0);
-          return { n: dt.getDate(), t: s ? s.name : p && p !== 'Plan' ? p : p ? '' : '', bg: s ? 'rgba(240,57,43,.16)' : 'transparent', bd: s ? 'rgba(240,57,43,.45)' : p && !fut && !isT ? 'rgba(255,255,255,.22)' : p ? 'rgba(240,57,43,.3)' : 'transparent', fg: s ? '#FF6554' : 'var(--mu)', nfg: isT ? 'var(--ink)' : dt.getMonth() !== R0.getMonth() && per === 'month' ? 'transparent' : 'var(--mu2)', nw: isT ? 700 : 500, dash: p && !s && !fut && !isT && dt >= PLAN_START ? 'dashed' : 'solid' }; };
+          return { n: dt.getDate(), t: s ? nm(s) : p && p !== 'Plan' ? p : p ? '' : '', bg: s ? 'rgba(240,57,43,.16)' : 'transparent', bd: s ? 'rgba(240,57,43,.45)' : p && !fut && !isT ? 'rgba(255,255,255,.22)' : p ? 'rgba(240,57,43,.3)' : 'transparent', fg: s ? '#FF6554' : 'var(--mu)', nfg: isT ? 'var(--ink)' : dt.getMonth() !== R0.getMonth() && per === 'month' ? 'transparent' : 'var(--mu2)', nw: isT ? 700 : 500, dash: p && !s && !fut && !isT && dt >= PLAN_START ? 'dashed' : 'solid' }; };
         const calStart = dAdd(R0, -planDay(R0));
         const calN = per === 'month' ? Math.ceil((dDiff(calStart, mEnd) + 1) / 7) * 7 : 7;
         const cal = []; for (let k = 0; k < calN; k++) cal.push(calCell(dAdd(calStart, k)));
         const calHdr = DAYS.map((d) => d[0].slice(0, 2));
         // sessions list
         const sessRows = sIn.map((s, i) => { const k = 'ses' + dDiff(PLAN_START, s.d);
-          const ex = SESS[s.name].filter((e) => e[2] > 0).map((e) => { const first = PASTS.filter((p) => p.name === s.name).length; const pr = e[3] > 0 && i === 0 && first > 1; return { n: e[0], v: e[3] > 0 ? e[2] + ' × ' + (e[3] + ' kg × ' + LASTR[0]) : e[2] + ' × ' + LASTR[0] + ' reps', pr }; });
-          return { title: (s.today ? 'Today' : fWDM(s.d)) + ' · ' + nm(s), isPush: s.name === 'Push', isPull: s.name === 'Pull', isLeg: s.name === 'Leg', isFree: s.name === 'Free', meta: SESS[s.name].length + ' exercises · ' + setsOf(s.name) + ' sets · ' + Math.round(setsOf(s.name) * 2.4) + ' min · ' + nf(lastVolOf(s.name)) + ' kg', feel: s.feel, open: isO(k) ? 'true' : 'false', openV: isO(k), rot: isO(k) ? 180 : 0, tog: tg(k), ex }; });
+          const ex = SESS[s.name].map((e, j) => (s.today ? Object.assign(e.slice(), { 2: S.sets[s.name][j].filter((x) => x.done).length }) : e)).filter((e) => e[2] > 0).map((e) => { const first = PASTS.filter((p) => p.name === s.name).length; const pr = e[3] > 0 && i === 0 && first > 1; return { n: e[0], v: e[3] > 0 ? e[2] + ' × ' + (e[3] + ' kg × ' + LASTR[0]) : e[2] + ' × ' + LASTR[0] + ' reps', pr }; });
+          return { title: (s.today ? 'Today' : fWDM(s.d)) + ' · ' + nm(s), ...dayIcon(s.today ? todayK : s.name), meta: (s.today ? exDoneN : SESS[s.name].length) + ' exercises · ' + setsOf(s) + ' sets · ' + (s.today ? doneMin : Math.round(setsOf(s) * 2.4)) + ' min · ' + nf(volOf(s)) + ' kg', feel: s.feel, open: isO(k) ? 'true' : 'false', openV: isO(k), rot: isO(k) ? 180 : 0, tog: tg(k), ex }; });
         const sessShown = isO('sesAll') ? sessRows : sessRows.slice(0, 3);
         // strength: main lifts (reuses lifts + liftBars), all exercises (search and history), PRs
         const upN = lifts.filter((l) => /^\+/.test(l.delta)).length;
-        const exAll = []; ['Push', 'Pull', 'Leg'].forEach((n) => SESS[n].forEach((e) => { if (!(e[3] > 0)) return; const cnt = PASTS.filter((p) => p.name === n).length + (S.finished && sessName === n ? 1 : 0); if (!cnt) return;
+        const exAll = []; Object.keys(SESS).forEach((n) => SESS[n].forEach((e) => { if (!(e[3] > 0)) return; const cnt = PASTS.filter((p) => p.name === n).length + (S.finished && sessName === n ? 1 : 0); if (!cnt) return;
           const f0 = HIST_F[Math.max(0, HIST_F.length - Math.min(cnt, HIST_F.length))]; const first = roundTo(e[3] * f0, e[4]); const last = PASTS.find((p) => p.name === n);
           exAll.push({ n: e[0], img: exImg(e), sess: n, cnt, first, now: e[3], ch: e[3] - first, lastD: S.finished && sessName === n ? 'Today' : last ? fDM(last.d) : '' }); }));
         const q = (S.pvQ || '').trim().toLowerCase();
         const exList = exAll.filter((x) => !q || x.n.toLowerCase().indexOf(q) > -1).map((x) => ({ n: x.n, img: x.img, meta: x.sess + ' · done ' + x.cnt + (x.cnt === 1 ? ' time' : ' times') + ' · last ' + x.lastD, ch: x.ch > 0 ? '+' + (+x.ch.toFixed(1)) + ' kg' : 'Same', chFg: x.ch > 0 ? '#4AD991' : 'var(--mu)', range: x.first + ' → ' + x.now + ' kg' }));
         const prs = exAll.filter((x) => x.ch > 0).sort((a, b) => b.ch - a.ch).map((x) => ({ n: x.n, img: x.img, v: x.now + ' kg × ' + LASTR[0], d: x.lastD }));
         // muscle balance
-        const mus = {}; ['Push', 'Pull', 'Leg'].forEach((n) => MUSC_ALL[n].forEach((m) => { if (m !== 'Warm-up') mus[m] = mus[m] || 0; }));
-        sIn.forEach((s) => MUSC_ALL[s.name].forEach((m, j) => { if (m !== 'Warm-up') mus[m] = (mus[m] || 0) + (SESS[s.name][j] ? SESS[s.name][j][2] : 0); }));
+        const mus = {}; Object.keys(SESS).forEach((n) => MUSC_ALL[n].forEach((m) => { if (m !== 'Warm-up') mus[m] = mus[m] || 0; }));
+        sIn.forEach((s) => MUSC_ALL[s.name].forEach((m, j) => { if (m !== 'Warm-up') mus[m] = (mus[m] || 0) + (s.today ? S.sets[s.name][j].filter((x) => x.done).length : SESS[s.name][j] ? SESS[s.name][j][2] : 0); }));
         const musTot = Object.values(mus).reduce((a, b) => a + b, 0) || 1;
         const musLbl = (p) => p >= 25 ? ['Dominant', '#FF6554'] : p >= 15 ? ['Active', '#FFC94A'] : p >= 8 ? ['Moderate', '#4AD991'] : p >= 4 ? ['Low', '#60A5FA'] : ['Light', 'var(--mu)'];
         const musRows = Object.keys(mus).map((m) => ({ m, p: Math.round(mus[m] / musTot * 100) })).sort((a, b) => b.p - a.p).map((x) => { const L = musLbl(x.p); return { m: x.m, p: x.p + '%', w: Math.max(2, x.p * 2), lbl: L[0], c: L[1] }; });
@@ -3123,8 +3228,8 @@ class Component extends DCLogic {
         const more = [
           ['Power score', String(power), 'Your best set on the 4 main lifts (weight × reps), added up and divided by 10. Goes up as you get stronger.'],
           ['Power growth', prevVol ? (volIn >= prevVol ? '+' : '') + Math.round((volIn - prevVol) / prevVol * 100) + '%' : '—', 'Training volume ' + perName + ' compared with the period before.'],
-          ['Consistency', Math.round(allSess.length / (wksSince * 3) * 100) + '%', 'Planned workouts you did since ' + fDM(PLAN_START) + ' (' + allSess.length + ' sessions).'],
-          ['Next 30 days', '12 workouts', 'What your plan has ready for you, 3 a week.'],
+          ['Consistency', Math.round(allSess.length / (wksSince * plannedWorkouts || 1) * 100) + '%', 'Planned workouts you did since ' + fDM(PLAN_START) + ' (' + allSess.length + ' sessions).'],
+          ['Next 30 days', Math.round(plannedWorkouts * 30 / 7 / (COACH ? 30 / 28 : 1)) + ' workouts', 'What your plan has ready for you, ' + plannedWorkouts + ' a week.'],
           ['Workouts a week', (allSess.length / wksSince).toFixed(1), 'Average since your plan started.'],
           ['Average set', LIFTS_AVG(), 'Typical weight × reps across your logged sets.'],
           ['Current streak', streakD + (streakD === 1 ? ' day' : ' days'), 'Days in a row with a workout. On a 3-day plan, weeks on plan says more: ' + planWeeksOk + (planWeeksOk === 1 ? ' week' : ' weeks') + ' with all 3 workouts.'],
@@ -3231,20 +3336,20 @@ class Component extends DCLogic {
         const sumWk = { wo: wkWorkouts + ' of ' + plannedWorkouts, ml: (() => { let a = 0, b = 0; for (let i = 0; i <= TODAY; i++) { const e = eatDay(dAdd(WEEK0, i)); a += e ? e.n : 0; b += Math.max(dueOn(dAdd(WEEK0, i)), e ? e.n : 0); } return [a, b]; })() };
         const wkAvgK = (() => { const ds = []; for (let i = 0; i < TODAY; i++) ds.push(eatDay(dAdd(WEEK0, i))); const v = ds.filter(Boolean); return v.length ? v.reduce((a, e) => a + e.k, 0) / v.length : 0; })();
         const tiles = [
-          { k: 'train', l: 'Training', c: '#FF6554', bg: 'rgba(240,57,43,.12)', ic: 'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12', v: upN + (upN === 1 ? ' lift up' : ' lifts up'), s: 'since last time · ' + allSess.length + ' sessions' },
+          { k: 'train', l: 'Training', c: '#FF6554', bg: 'rgba(240,57,43,.12)', ic: 'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12', v: !COACH ? allSess.length + ' workouts' : upN + (upN === 1 ? ' lift up' : ' lifts up'), s: !COACH ? 'so far' : 'since last time · ' + allSess.length + ' sessions' },
           { k: 'food', l: 'Nutrition', c: '#2EC27E', bg: 'rgba(46,194,126,.14)', ic: 'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M18 21V3c-2 0-4 3-4 7s2 5 4 5', v: wkAvgK ? nf(wkAvgK) + ' kcal' : nf(dayK0()) + ' kcal', s: wkAvgK ? 'a day this week · target ' + nf(TGT.k) : 'today · target ' + nf(TGT.k) },
           { k: 'body', l: 'Body', c: '#F472B6', bg: 'rgba(244,114,182,.14)', ic: 'M4 20h16V8a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4zM12 8l2 3', v: HW ? wNow.toFixed(1) + ' kg' : 'No weigh-in', s: !HW ? 'Add one any time' : WH.length === 1 ? 'first weigh-in · today' : (wd >= 0 ? '+' : '') + wd + ' kg since start' },
           { k: 'habits', l: 'Habits', c: '#22D3EE', bg: 'rgba(34,211,238,.13)', ic: 'M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z', v: nf(water) + ' ml', s: 'water today · slept ' + hm(lastN.s[0]) }
         ].map((t) => Object.assign(t, { go: setTab(t.k) })).map((t) => DP || t.k !== 'food' ? t : Object.assign(t, { l: 'Food log', v: nf(flT[0]) + ' kcal', s: 'logged today', go: go('meals') }));
         function dayK0() { const e = eatDay(NOW0); return e ? e.k : 0; }
-        const tabs = [['sum', 'Summary'], ['train', 'Training'], ['food', 'Nutrition'], ['body', 'Body'], ['habits', 'Habits'], ['plan', 'Plan']].filter((t) => DP || t[0] !== 'food').map((t) => { const on = tab === t[0]; return { l: t[1], on: on ? 'true' : 'false', bg: on ? 'var(--brand)' : 'var(--sf)', fg: on ? 'var(--dk)' : 'var(--mu2)', bd: on ? 'var(--brand)' : 'var(--ln)', pick: setTab(t[0]) }; });
+        const tabs = [['sum', 'Summary'], ['train', 'Training'], ['food', 'Nutrition'], ['body', 'Body'], ['habits', 'Habits'], ['plan', 'Plan']].filter((t) => (DP || t[0] !== 'food') && (planOn || t[0] !== 'plan')).map((t) => { const on = tab === t[0]; return { l: t[1], on: on ? 'true' : 'false', bg: on ? 'var(--brand)' : 'var(--sf)', fg: on ? 'var(--dk)' : 'var(--mu2)', bd: on ? 'var(--brand)' : 'var(--ln)', pick: setTab(t[0]) }; });
         const wkMiss = sumWk.ml[1] - sumWk.ml[0];
-        const ans = { sum: !DP ? (wkWorkouts >= plannedWorkouts ? 'Every workout done' : (plannedWorkouts - wkWorkouts) + (plannedWorkouts - wkWorkouts === 1 ? ' workout ready for you' : ' workouts ready for you')) : sumWk.ml[0] + (sumWk.ml[0] === 1 ? ' meal' : ' meals') + ' logged so far' };
+        const ans = { sum: !plannedWorkouts ? 'Your week is open' : !DP ? (wkWorkouts >= plannedWorkouts ? 'Every workout done' : (plannedWorkouts - wkWorkouts) + (plannedWorkouts - wkWorkouts === 1 ? ' workout ready for you' : ' workouts ready for you')) : sumWk.ml[0] + (sumWk.ml[0] === 1 ? ' meal' : ' meals') + ' logged so far' };
         const toast = (m) => () => this.say(m);
         // ---------- Home encouragement (changes with what the user did) ----------
         const eve = clockNow().getHours() >= 17 || clockNow().getHours() < 5;
         const face = COACH && S.plan === 'normal' ? (() => { const P = this.pt(), x = P.next[0]; return P.wait.length ? null : { o: x && x.o === 0 ? P.hr(x.h) : '', off: !P.day(0).h }; })() : null; // who is around today
-        const cheer = (() => { const pT = sched[TODAY]; const planT = pT !== 'Rest' && pT !== 'Skipped';
+        const cheer = (() => { const pT = sched[TODAY]; const planT = pT !== 'Rest' && pT !== 'Skipped' || (!!ALT && !COACH);
           const lgT = !DP ? 0 : SLOTS.filter((sl) => S.logs[TODAY + '-' + sl[0]]).length; const dueT = DP ? dueOn(NOW0) : 0;
           const nextMiss = SLOTS.slice(0, dueT).find((sl) => !S.logs[TODAY + '-' + sl[0]]);
           const best = lifts.filter((l) => /^\+/.test(l.delta)).sort((a, b) => parseFloat(b.delta) - parseFloat(a.delta))[0];
@@ -3258,8 +3363,9 @@ class Component extends DCLogic {
           else if (face && face.o) { m = 'sun'; e = '\u{1F91D}'; h = 'See you at ' + face.o; s = sessT + ' with ' + TR1 + '.'; }
           else if (face && face.off && planT) { m = 'almost'; e = '\u{1F60E}'; h = TR1 + ' is off today'; s = sessT + ' is ready if you\u2019re coming.'; }
           else if (lgT === 0 && dueT >= 2) { m = 'almost'; e = '\u{1F642}'; h = 'Your meals are ready'; s = 'Log one whenever you like.'; }
-          else if ((!DP || wkMiss <= 1) && wkWorkouts >= Math.min(2, plannedWorkouts)) { m = 'track'; e = '\u{1F44F}'; h = 'Nice week so far'; s = wkWorkouts + (wkWorkouts === 1 ? ' workout' : ' workouts') + (DP ? ' and ' + sumWk.ml[0] + (sumWk.ml[0] === 1 ? ' meal' : ' meals') + ' in.' : ' in.'); }
+          else if (wkWorkouts && (!DP || wkMiss <= 1) && wkWorkouts >= Math.min(2, plannedWorkouts)) { m = 'track'; e = '\u{1F44F}'; h = 'Nice week so far'; s = wkWorkouts + (wkWorkouts === 1 ? ' workout' : ' workouts') + (DP ? ' and ' + sumWk.ml[0] + (sumWk.ml[0] === 1 ? ' meal' : ' meals') + ' in.' : ' in.'); }
           else if (nextMiss) { m = 'almost'; e = '\u{1F642}'; h = 'Good day so far'; s = nextMiss[1] + ' is ready when you are.'; }
+          else if (NOPLAN) { m = 'sun'; e = eve ? '\u{1F319}' : '\u{2600}\u{FE0F}'; h = 'Good time to start'; s = 'Your first workout takes a minute.'; }
           else if (planT) { m = 'sun'; e = eve ? '\u{1F319}' : '\u{2600}\u{FE0F}'; h = !eve ? 'New day, new reps' : 'Good time to train'; s = sessT + ' is ready when you are.'; }
           else { m = 'rest'; e = '\u{1F634}'; h = 'Rest day, enjoy it'; s = 'Muscles grow while you rest.'; }
           const MOOD = {
@@ -3275,13 +3381,14 @@ class Component extends DCLogic {
             meh: ['#7A7362', '#A89F8C', 'Today', 'cg-tilt', false] }[m];
           const wins = []; if (planWeeksOk) wins.push(planWeeksOk + (planWeeksOk === 1 ? ' perfect week' : ' perfect weeks'));
           if (best) wins.push(best.name.replace(/^30-Degree /, '').replace(/ Smith Press/, '').replace(/ Machine$/, '') + ' ' + best.delta);
+          if (!note) s = '\u200e' + s; // stays left to right when a workout has an Arabic name
           return { h, s, e, ws: note ? 'normal' : 'nowrap', tap: note ? () => { window.__coachNote = null; go('chat', { chatRead: true, chatFrom: 'today' })(); } : tip ? go('meals') : go('progress'), wins: wins.map((w) => ({ w })), hasWins: wins.length > 0, tag: MOOD[2], anim: MOOD[3], spark: MOOD[4], c1: MOOD[0], c2: MOOD[1],
             bg: 'radial-gradient(120% 140% at 100% 0%, ' + MOOD[0] + '40 0%, ' + MOOD[0] + '14 38%, rgba(20,17,11,1) 72%)', bd: MOOD[0] + '55', ring: 'conic-gradient(from 200deg, ' + MOOD[0] + ', ' + MOOD[1] + ', ' + MOOD[0] + ')', glow: '0 0 18px ' + MOOD[0] + '66', chipBg: MOOD[0] + '22', chipFg: MOOD[1] }; })();
         return {
-          cheer, tabs, isSum: tab === 'sum', isTrain: tab === 'train', isFood: tab === 'food', isBody: tab === 'body', isHabits: tab === 'habits', isPlan: tab === 'plan', hasPer: tab === 'train' || tab === 'food', pers, perLbl, perSub, canPrev, canNext, prevOp: canPrev ? 1 : 0.3, nextOp: canNext ? 1 : 0.3, goPrev: () => { if (canPrev) this.setState({ pvOff: off - 1 }); }, goNext: () => { if (canNext) this.setState({ pvOff: off + 1 }); },
+          cheer, tabs, past: COACH, anySess: COACH || sIn.length > 0, wkAny: plannedWorkouts > 0, isSum: tab === 'sum', isTrain: tab === 'train', isFood: tab === 'food', isBody: tab === 'body', isHabits: tab === 'habits', isPlan: tab === 'plan', hasPer: tab === 'train' || tab === 'food', pers, perLbl, perSub, canPrev, canNext, prevOp: canPrev ? 1 : 0.3, nextOp: canNext ? 1 : 0.3, goPrev: () => { if (canPrev) this.setState({ pvOff: off - 1 }); }, goNext: () => { if (canNext) this.setState({ pvOff: off + 1 }); },
           // summary
           sumTitle: ans.sum, wkWoList, wkWoHdr: wkWorkouts + ' of ' + plannedWorkouts + ' done', wkMlHdr: sumWk.ml[0] + ' of ' + sumWk.ml[1] + ' logged so far', wkMlPct: sumWk.ml[1] ? Math.round(sumWk.ml[0] / sumWk.ml[1] * 100) : 0, wkMiss: wkMissList.length ? 'Add any time: ' + wkMissList.slice(0, 2).join(', ') + (wkMissList.length > 2 ? ' and ' + (wkMissList.length - 2) + ' more' : '') : 'Every meal so far is logged.', wkMissFg: wkMissList.length ? 'var(--mu)' : '#4AD991', wkRange: fDM(WEEK0) + ' – ' + fDM(dAdd(WEEK0, 6)), sumWo: sumWk.wo, sumMl: sumWk.ml[0] + ' of ' + sumWk.ml[1], tiles, goTrain: setTab('train'), goFood: setTab('food'), goPlan: setTab('plan'),
-          planLeft: 'Week ' + PLAN_WEEK + ' of ' + PW, planDone: (PLAN_WEEK - 1) + (PLAN_WEEK - 1 === 1 ? ' week' : ' weeks') + ' completed', planDays: dDiff(dAdd(PLAN_END, 1 - PW * 7), NOW0) + ' days in', planWeek: PLAN_WEEK, segs, ciDone: '1 of 9 reviews done', ciNext: 'Diet · ' + fWDM(CI.d), ciDate: fWDM(CI.d), ciDays: CI.days + (CI.days === 1 ? ' day' : ' days'),
+          planLeft: 'Week ' + PLAN_WEEK + ' of ' + PW, planDone: PLAN_WEEK === 1 ? 'First week' : (PLAN_WEEK - 1) + (PLAN_WEEK - 1 === 1 ? ' week' : ' weeks') + ' completed', planDays: COACH ? dDiff(dAdd(PLAN_END, 1 - PW * 7), NOW0) + ' days in' : 'Day 1', planWeek: PLAN_WEEK, segs, ciDone: '1 of 9 reviews done', ciNext: 'Diet · ' + fWDM(CI.d), ciDate: fWDM(CI.d), ciDays: CI.days + (CI.days === 1 ? ' day' : ' days'),
           // training
           trTitle, woStats, lifts: lifts.map((l) => Object.assign({}, l, { fg: /^\+/.test(l.delta) ? '#4AD991' : 'var(--mu)' })), cal, calHdr, isMonth: per === 'month', notMonth: per !== 'month', calW: per === 'month' ? 34 : 40,
           sessRows: sessShown, hasSess: sessRows.length > 0, noSess: sessRows.length === 0, sessMore: sessRows.length > 3, sessAllLbl: isO('sesAll') ? 'Show Less' : 'Show All ' + sessRows.length, togSesAll: tg('sesAll'),
@@ -3344,7 +3451,7 @@ class Component extends DCLogic {
           a2: S.weight == null ? 'No weigh-in yet' : dW > 0 ? 'Heading to your goal' : dW === 0 ? 'Weight steady so far' : 'Weight down a little',
           a3: (PW - PLAN_WEEK) + (PW - PLAN_WEEK === 1 ? ' week' : ' weeks') + ' to go',
           wNow: S.weight == null ? '–' : (+S.weight).toFixed(1), wU: S.weight == null ? '' : ' kg', wD: S.weight == null ? 'not logged yet' : vals.length < 2 ? 'first weigh-in' : (dW >= 0 ? '+' : '') + dW + ' since start',
-          bestName: best ? best.name : '', bestDelta: best ? (best.delta === 'Same' ? 'Same' : best.delta) : '',
+          bestName: best ? best.name : '', bestLbl: COACH ? 'Best lift since last time' : 'Lifted this week', bestDelta: !COACH ? (S.finished ? sumV.volume : '0') + ' kg' : best ? (best.delta === 'Same' ? 'Same' : best.delta) : '',
           planEnd: fWDM(PLAN_END), woCi: WO_CI_DAYS + ' days', woCiLbl: fWDM(WO_CI), weeks };
       })(),
       pr: (() => {
@@ -3391,7 +3498,7 @@ class Component extends DCLogic {
       recentSess: (() => { const vol = lastVolOf; const R = [];
         if (S.finished) R.push(['Today · ' + sessT, dayK, sumV.stats[0].v + ' · ' + setsDone + ' sets · ' + sumV.volume + ' kg', 'NEW', 'var(--ac)', go('summary')]);
         PASTS.slice(0, 3).map((p) => [fWDM(p.d), p.name]).forEach((x) => { const n = SESS[x[1]].reduce((a, e) => a + e[2], 0); R.push([x[0] + ' · ' + x[1], x[1], Math.round(n * 2.4) + ' min · ' + n + ' sets · ' + Math.round(vol(x[1])).toLocaleString('en-US') + ' kg', '', 'var(--mu)', () => this.say(x[1] + ' on ' + x[0] + ': every set and weight.')]); });
-        return R.map((r, i) => ({ title: r[0], isPush: r[1] === 'Push', isPull: r[1] === 'Pull', isLeg: r[1] === 'Leg', isFree: !r[1], meta: r[2], tag: r[3], tagFg: r[4], tap: r[5], sep: i === R.length - 1 ? 'transparent' : 'var(--ln)' })); })(),
+        return R.map((r, i) => ({ title: r[0], ...dayIcon(r[1]), meta: r[2], tag: r[3], tagFg: r[4], tap: r[5], sep: i === R.length - 1 ? 'transparent' : 'var(--ln)' })); })(),
       effortOpts: ['Easy', 'Moderate', 'Hard', 'Max'].map((l) => { const on = S.effort === l; return { l, on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'var(--sf2)', fg: on ? 'var(--on)' : 'var(--ink)', bd: on ? 'var(--ac)' : 'var(--ln)', pick: () => { this.setState({ effort: on ? null : l }); if (!on) this.say('Saved: ' + l + '' + (COACH ? '. Your trainer sees it with this session.' : '.')); } }; }),
       noteClosed: !S.noteOpen, noteOpenV: S.noteOpen, openNote: () => this.setState({ noteOpen: true }),
       unitLbl: S.unit === 'lb' ? 'lbs' : 'kg', unitOpts: ['kg', 'lb'].map((u) => ({ l: u === 'lb' ? 'lbs' : u, on: S.unit === u ? 'true' : 'false', bg: S.unit === u ? 'var(--ac)' : 'transparent', fg: S.unit === u ? 'var(--on)' : 'var(--mu)', pick: () => this.setState({ unit: u }) })),
@@ -3437,12 +3544,11 @@ startMember();
 window.__role = (r) => {
   document.documentElement.dataset.role = r; const c = document.getElementById('coach'); c.hidden = r !== 'coach';
   if (r === 'coach' && window.__coach) window.__coach.show();
-  if (r === 'trainee' && window.__coach) { COACH = true; PW = 15; // Trainee always opens in private training; the switch on Home turns it off
-    PLAN_WEEK = 4; PLAN_END = dAdd(WEEK0, PW * 7 - 22); MYPLAN = template('ppl'); setSessions(MYPLAN); window.__coachPlan(COACH); startMember(); }
+  if (r === 'trainee') { OWN = newOwn(); setMode(true); startMember(); } else ptCal(); // Trainee always opens in private training; the switch on Home turns it off
 };
 </script>
-<script src="./coach-desk.js?v=20261227225107"></script>
-<script src="./coach.js?v=20261227225107"></script>
+<script src="./coach-desk.js?v=20261227225949"></script>
+<script src="./coach.js?v=20261227225949"></script>
 <script>if (document.documentElement.dataset.role === 'coach') window.__role('coach'); else if (COACH) startMember(); // the trainer's schedule is ready now
 (function () { var t = 0; function off() { clearTimeout(t); } // hold the logo on Home for a moment
   document.addEventListener('pointerdown', function (e) { off(); if (e.target.closest && e.target.closest('[data-hold=days]')) t = setTimeout(function () { window.__openDays && window.__openDays(); }, 550); });

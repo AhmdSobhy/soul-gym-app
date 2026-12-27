@@ -125,7 +125,7 @@ const seedM = (id, n, goal, age, cm, w, tid, wds, week, weeks, f, kcal, no, ss, 
   id, n, goal, age, cm, w0: w[0], w: w[1], wg: w[2], wk: tid ? wkFrom(tid, wds, week, weeks, f) : { weeks: 4, week: 1, days: [] }, diet: kcal ? Object.assign(dietOf(kcal, weeks, no), { week }) : { on: false, weeks: 4, week: 1, target: 2000, menus: [] }, avoid: no || [],
   left: ss[0], total: ss[1], off, h, last, meals, rev, alert: alert || '', notes: [], msgs: [], unread: 0, tel: '01' + '0125'[+id.slice(1) % 4] + '0 000 00' + String(+id.slice(1)).padStart(2, '0'), nx: 0, revs: [], hist: [], c: AV[+id.slice(1) % AV.length], joined: week * 7
 }, x);
-const offT = [0, 1, 2, 3, 4, 5, 6].filter((o) => TRAIN_ALL.indexOf((TODAY + o) % 7) > -1);
+const offT = [0, 1, 2, 3, 4, 5, 6].filter((o) => [0, 2, 4].indexOf((2 + o) % 7) > -1);
 const M0 = [
   seedM('m1', 'Ahmed Sobhy', 'Build muscle', 27, 178, [70, 70.6, 75.5], 'w1', offT.map((o) => [o]), 4, 15, 1, BASE_K, null, [8, 12], offT.filter((o) => o), 19, 2, 45, CI.days, '', { nx: 0,
     notes: [['Form on the incline press is much better now.', -10]], msgs: [{ me: 1, t: 'Great work this week. Your lifts are moving up.' }, { me: 0, t: 'Thank you! The last set was tough.' }, { me: 1, t: 'That’s how it should feel. Keep the same weight today.' }], revs: [[-12, 70.2, 'Strong start. Calories stay the same.']] }),
@@ -637,15 +637,16 @@ setInterval(() => { if (!S.ses || root.hidden) return; const s = S.ses; if (s.re
 // ===== The sample member of the trainee side in private training is m1: what the coach sends shows there at once =====
 const ORIG = J(DISH_ING), ONAME = {}; Object.keys(DISHES).forEach((k) => { ONAME[k] = DISHES[k].name; });
 window.__coachPlan = (pt) => { // called by the member app each time it (re)starts a mode
-  Object.keys(ORIG).forEach((k) => { DISH_ING[k] = J(ORIG[k]); DISHES[k].name = ONAME[k]; }); window.__coachTgt = null; window.__onlineDiet = null; window.__dayNames = null; window.__coachToday = null; SESS.Free = MUSC_ALL.Free = null;
+  Object.keys(ORIG).forEach((k) => { DISH_ING[k] = J(ORIG[k]); DISHES[k].name = ONAME[k]; }); window.__coachTgt = null; window.__onlineDiet = null; window.__onlineWk = null; window.__dayNames = null; window.__coachToday = null; SESS.Free = MUSC_ALL.Free = null;
   if (!(pt ? S.lpt : S.lon)) return;
   const p = JSON.parse(M(pt ? 'm1' : 'm40').sent), K = ['Push', 'Pull', 'Leg'];
   const asEx = (e) => { const o = Object.keys(LIB).indexOf(e.x) > -1 ? LIB[e.x].e : null; const x = CX[e.x]; return [x.n, o ? o[1] : x.n.replace(' Machine', ''), e.s, e.kg, x.st, o ? o[5] : [], x.img, e.r, e.note]; };
   const td = pt && tdw(M('m1')); if (td) { SESS.Free = td.day.ex.map(asEx); MUSC_ALL.Free = td.day.ex.map((e) => CX[e.x].m); window.__coachToday = { k: 'coach', n: td.day.n, day: K[td.i] || '' }; }
-  K.forEach((k, i) => { const days = p.wk.days.filter((x) => x.ex.length), d = days[i % (days.length || 1)]; if (!d) return; if (d.n !== k) (window.__dayNames = window.__dayNames || {})[k] = d.n; SESS[k] = d.ex.map(asEx); MUSC_ALL[k] = d.ex.map((e) => CX[e.x].m); });
+  if (!pt) { const l = p.wk.days.filter((x) => x.ex.length); window.__onlineWk = l.length ? { src: S.lon + M('m40').sent, days: l.map((x) => ({ n: x.n, ex: x.ex.map((e) => ({ e: asEx(e), m: CX[e.x].m })) })) } : null; }
+  else K.forEach((k, i) => { const days = p.wk.days.filter((x) => x.ex.length), d = days[i % (days.length || 1)]; if (!d) return; if (d.n !== k) (window.__dayNames = window.__dayNames || {})[k] = d.n; SESS[k] = d.ex.map(asEx); MUSC_ALL[k] = d.ex.map((e) => CX[e.x].m); });
   if (p.diet.on) { ['a', 'b', 'c'].forEach((v, i) => { const mn = p.diet.menus[i % p.diet.menus.length]; ['m1', 'm2', 'pre', 'm4'].forEach((s) => { const x = mn[s]; if (!x || !x.ings.length) return; DISHES[s + v].name = x.n; DISH_ING[s + v] = x.ings.map((g) => { const o = ORIG[s + v].find((z) => z[0] === g[0]); return [g[0], g[1], o ? o[2] : altsOf(g[0]).slice(0, 2)]; }); }); });
     const l = SLOTS.reduce((a, s) => a.concat(DISH_ING[s[0] + 'a']), []); const q = mac(l); window.__coachTgt = { k: ingK(l), p: q[0], c: q[1], f: q[2], fib: 31 }; if (!pt) window.__onlineDiet = { weeks: 7, sel: { m1: ['m1a', 'm1b', 'm1c'], m2: ['m2a', 'm2b', 'm2c'], pre: ['prea', 'preb', 'prec'], m4: ['m4a', 'm4b', 'm4c'] } }; }
-  if (pt) { PW = Math.max(4, p.wk.weeks); PLAN_END = dAdd(WEEK0, PW * 7 - 22); } else if (p.wk.days.length) { PW = 7; PLAN_WEEK = 1; PLAN_END = dAdd(NOW0, 45); }
+  if (pt) { PW = Math.max(4, p.wk.weeks); PLAN_END = dAdd(WEEK0, PW * 7 - 22); }
 };
 DK = window.__coachDesk && window.__coachDesk({ get S() { return S; }, root, render, LOGO, V, MT, A, N, F, FLT, M, ic, icb, act, typ, btn, esc, av, pic, foodPic, row, eye, back, warn, find, plural, num, hr, day, first, needs, sub, sessOn, nextOf, teach, freeOn, hoursOn, hrsT, justT, nowDay, tdw, diff, changed, plans, ready, CX, doc, cur, exBy, SLOT_K, SLOT_N, ingK, menuK, mac, MC, allergy, alertsOf, sesRow, clsRow, nextCard, tplCards, cycP, dayN, KIND, NOWH, REPS });
 window.__coach = { show: () => { // a member who subscribed to the Online Plan on the member side shows up here as a new one

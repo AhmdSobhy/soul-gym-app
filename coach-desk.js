@@ -11,7 +11,7 @@ const bar = (p, col) => `<span class="bar" style="--c:${col}"><i style="width:${
 const NAV = [['home', 'Home', 'house'], ['mem', 'Members', 'users'], ['cal', 'Schedule', 'calendar-days'], ['lib', 'Plans', 'clipboard-list'], ['msg', 'Messages', 'message-circle'], ['prof', 'Profile', 'user']];
 function side(v) {
   const on = v === 'inbox' || v === 'chat' ? 'msg' : v === 'member' || v === 'review' ? 'mem' : v === 'tpl' ? 'lib' : S().tab; const un = S().m.reduce((a, m) => a + m.unread, 0);
-  return `<aside class="side"><span class="logo">${c.LOGO}</span><nav>${NAV.map((n) => `<button${n[0] === on ? ' aria-current="page"' : ''} title="${n[1]}"${n[0] === 'msg' ? act('dmsg') : act('tab', n[0])}>${ic(n[2], 20)}<span>${n[1]}</span>${n[0] === 'msg' && un ? `<i class="dotn">${un}</i>` : ''}</button>`).join('')}</nav><button class="me"${act('tab', 'prof')}><span class="av" style="--c:#F2B740;--s:40px">${TRAINER.split(' ').map((w) => w[0]).join('')}</span><span class="gr"><b>${TRAINER}</b><small>Fitness Manager</small></span></button></aside>`;
+  return `<aside class="side"><span class="logo">${c.LOGO}</span><nav>${NAV.map((n) => `<button${n[0] === on ? ' aria-current="page"' : ''} title="${n[1]}"${n[0] === 'msg' ? act('dmsg') : act('tab', n[0])}>${ic(n[2], 20)}<span>${n[1]}</span>${n[0] === 'msg' && un ? `<i class="dotn">${un}</i>` : ''}</button>`).join('')}</nav><button class="me"${act('tab', 'prof')}><span class="av" style="--c:#F2B740;--s:40px${TRAINER_PIC ? ';background:' + TR_BG : ''}">${TR_INI}</span><span class="gr"><b>${TRAINER}</b><small>Fitness Manager</small></span></button></aside>`;
 }
 const head = (t, s, r) => `<header class="dh"><span class="gr"><h1>${t}</h1>${s ? `<small>${s}</small>` : ''}</span>${r || ''}</header>`;
 

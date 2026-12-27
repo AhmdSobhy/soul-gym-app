@@ -70,9 +70,9 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
-<script>(function(){var V='20261227204624';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261227205138';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
 <!-- Start screen: Coach or Trainee. #member, #private and #workout-only open the member side directly, #coach the coach side. -->
-<link rel="stylesheet" href="./coach.css?v=20261227204624">
+<link rel="stylesheet" href="./coach.css?v=20261227205138">
 <style>
 #gate{position:fixed;inset:0;z-index:20;background:#0A0805;color:#fff;font-family:'DM Sans',-apple-system,sans-serif;display:none;overflow:hidden}
 html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visibility:hidden}
@@ -219,7 +219,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <sc-for list="{{homeMac}}" as="h" hint-placeholder-count="3"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--mu); white-space: nowrap"><span style="color: {{h.c}}; font-weight: 700">{{h.l}}</span> {{h.v}}</span><span style="height: 4px; border-radius: 2px; background: var(--sf2); overflow: hidden"><span style="display: block; height: 100%; width: {{h.pct}}%; background: {{h.c}}"></span></span></span></sc-for>
 </span>
 </button></sc-if>
-<button onClick="{{goServices}}" style="display: flex; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 18px; border: 1px solid rgba(167,139,250,.3); background: linear-gradient(135deg, rgba(167,139,250,.16) 0%, rgba(167,139,250,.03) 100%), var(--sf); color: var(--ink); text-align: left"><span style="width: 44px; height: 44px; border-radius: 13px; background: rgba(167,139,250,.18); color: #A78BFA; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Gym services</span><span style="font-size: 13px; color: var(--mu)">Classes, private training, InBody</span></span><svg style="flex: none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--mu)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button onClick="{{goServices}}" style="display: flex; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 18px; border: 1px solid rgba(167,139,250,.3); background: linear-gradient(135deg, rgba(167,139,250,.16) 0%, rgba(167,139,250,.03) 100%), var(--sf); color: var(--ink); text-align: left"><span style="width: 44px; height: 44px; border-radius: 13px; background: rgba(167,139,250,.18); color: #A78BFA; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Gym services</span><span style="font-size: 13px; color: var(--mu)">{{svcLine}}</span></span><svg style="flex: none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--mu)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
 </div>
 </sc-if>
 
@@ -873,7 +873,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <span aria-hidden="true" style="position: absolute; top: -40px; right: -30px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(242,183,64,.22) 0%, rgba(242,183,64,0) 70%)"></span>
 <span style="position: relative; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 21px; flex: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>
 <span style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
-<span style="font-weight: 700; font-size: 17px">My account</span>
+<span style="font-weight: 700; font-size: 17px">{{accName}}</span>
 <span style="font-size: 13px; color: var(--mu2)">{{acctSub}}</span>
 </span>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: relative; color: var(--mu2); flex: none"><path d="M9 6l6 6-6 6"></path></svg>
@@ -969,6 +969,21 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{pays}}" as="p" hint-placeholder-count="3"><button onClick="{{p.tap}}" aria-pressed="{{p.on}}" style="min-height: 48px; padding: 0; border-radius: 13px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: var(--ink); font-size: 14px; font-weight: 700">{{p.l}}</button></sc-for></div>
 <div style="display: flex; justify-content: space-between; font-size: 14px; padding: 2px 2px 0"><span style="color: var(--mu)">New end date</span><span style="font-weight: 700">{{rnUntil}}</span></div>
 <button onClick="{{rnGo}}" style="min-height: 54px; border-radius: 14px; border: 0; background: var(--brand); color: var(--dk); font-size: 16px; font-weight: 700">{{rnBtn}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isOnline}}">
+<div style="padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex"><button onClick="{{goServices}}" style="min-height: 40px; display: flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: var(--mu); font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Gym services</button></div>
+<h1 class="h" style="margin: 0; font-size: 28px; font-weight: 700">Online Plan</h1>
+<div style="font-size: 15px; color: var(--mu2); margin-top: -8px">A trainer writes your plan. You train on your own.</div>
+<sc-if value="{{olOff}}"><div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{olKinds}}" as="p" hint-placeholder-count="3"><button onClick="{{p.tap}}" aria-pressed="{{p.on}}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border-radius: 16px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: var(--ink); text-align: left"><span style="width: 22px; height: 22px; border-radius: 50%; border: 2px solid {{p.ring}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{p.dot}}"></span></span><span style="font-size: 16px; font-weight: 700">{{p.l}}</span></button></sc-for></div></sc-if>
+<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 4px 16px"><sc-for list="{{olSteps}}" as="s" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 13px; min-height: 66px; border-top: 1px solid {{s.sep}}"><span style="width: 30px; height: 30px; border-radius: 50%; background: {{s.bg}}; color: {{s.fg}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex: none">{{s.n}}</span><span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 700">{{s.l}}</span><span style="font-size: 13px; color: var(--mu)">{{s.s}}</span></span></div></sc-for></div>
+<sc-if value="{{olOff}}"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">Pay with</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{pays}}" as="p" hint-placeholder-count="3"><button onClick="{{p.tap}}" aria-pressed="{{p.on}}" style="min-height: 48px; padding: 0; border-radius: 13px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: var(--ink); font-size: 14px; font-weight: 700">{{p.l}}</button></sc-for></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; padding: 2px 2px 0"><span style="color: var(--mu)">3 months, 2 plans</span><span style="font-weight: 700">{{olPrice}}</span></div>
+<button onClick="{{olGo}}" style="min-height: 54px; border-radius: 14px; border: 0; background: #22D3EE; color: #04181C; font-size: 16px; font-weight: 700">Subscribe for {{olPrice}}</button></sc-if>
+<sc-if value="{{olOn}}"><button onClick="{{olPlan}}" style="min-height: 54px; border-radius: 14px; border: 0; background: #22D3EE; color: #04181C; font-size: 16px; font-weight: 700">{{olBtn}}</button></sc-if>
 </div>
 </sc-if>
 
@@ -1719,11 +1734,13 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
     if (m) return look(m[1], scope);
     return str.replace(HOLE, (_, p) => { const v = look(p, scope); return v == null ? '' : String(v); });
   }
+  // When the coach's plan has its own workout names, show them in place of Push, Pull and Leg
+  function named(t) { const n = window.__dayNames; if (!n) return t; if (t === 'Push Pull Legs') return ['Push', 'Pull', 'Leg'].map((k) => n[k] || k).filter((x, i, a) => a.indexOf(x) === i).join(', '); return t.replace(/^(Push|Pull|Leg)(?=$| day\b| · )/, (k) => n[k] || k); }
   function truthy(v) { return !(v === false || v == null || v === 0 || v === '' || v === 'false'); }
   // Build virtual nodes
   function build(node, scope, out) {
     for (const c of node.childNodes) {
-      if (c.nodeType === 3) { const t = interp(c.data, scope); out.push({ t: t == null ? '' : String(t) }); continue; }
+      if (c.nodeType === 3) { const t = interp(c.data, scope); out.push({ t: t == null ? '' : named(String(t)) }); continue; }
       if (c.nodeType !== 1) continue;
       const tag = c.localName;
       if (tag === 'sc-if') { if (truthy(interp(c.getAttribute('value'), scope))) build(c, scope, out); continue; }
@@ -1973,10 +1990,11 @@ const CLS_C = { Yoga: '#2EC27E', Pilates: '#F472B6', Mobility: '#22D3EE', Spinni
 const PT_ALL = 12;
 // Placeholder details until the gym sends the real ones: packages [months, EGP], payment ways, hours, trainer
 const PACKS = [[1, 900], [3, 2400], [6, 4200], [12, 7200]];
+const ONLINE = { price: 1500, kinds: [['wk', 'Workout plan'], ['diet', 'Diet plan'], ['both', 'Workout and diet plan']] }; // placeholder price for 3 months: 2 plans of 45 days
 const PAYS = ['Card', 'InstaPay', 'Reception'];
 const HOURS = [['Saturday to Thursday', 7, 24, [0, 1, 2, 3, 4, 6]], ['Friday', 13, 22, [5]]];
 const GYM_TEL = '0100 000 0000';
-const TRAINER = 'Karim Adel';
+const TRAINER = 'Ahmed Morghany', MEMBER = 'Ahmed Sobhy';
 function fEnd(d) { return fDM(d) + (dDiff(NOW0, d) > 300 ? ' ' + d.getFullYear() : ''); } // year only when far away
 function egp(n) { return n.toLocaleString('en-US') + ' EGP'; }
 function addMonths(d, n) { const x = new Date(d.getFullYear(), d.getMonth() + n, 1); x.setDate(Math.min(d.getDate(), new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return x; }
@@ -2089,7 +2107,7 @@ class Component extends DCLogic {
   constructor(...args) {
     super(...args);
     this.state = {
-      screen: 'today', ptDiet: location.hash !== '#workout-only' && !(window.__coach && window.__coach.linked() && !window.__coach.omar()), ownDiet: null, bp: null, db: null, lib: null, libQ: '', gGrp: 'All', gQ: '', mach: 0, fSheet: null, fQ: '', fl: { Breakfast: [{ k: 'egg', a: 2 }, { k: 'baladi', a: 90 }], Lunch: [], Dinner: [], Snacks: [] }, csub: {}, subFor: null, pack: 6, pay: 'Card', chat: [], chatQ: '', chatRead: false, chatFrom: 'more', nRead: {}, entry: false, frz: 0, frzUsed: 0, guests: 2, inbody: false, askCoach: false, clsDay: 0, bk: {}, ptLeft: 8, ptT: {}, ptOpen: null,
+      screen: 'today', ptDiet: location.hash !== '#workout-only' && !(window.__coach && window.__coach.linked() === 'pt' && !window.__coach.omar()), ownDiet: (!COACH && window.__onlineDiet) || null, olK: 'both', bp: null, db: null, lib: null, libQ: '', gGrp: 'All', gQ: '', mach: 0, fSheet: null, fQ: '', fl: { Breakfast: [{ k: 'egg', a: 2 }, { k: 'baladi', a: 90 }], Lunch: [], Dinner: [], Snacks: [] }, csub: {}, subFor: null, pack: 6, pay: 'Card', chat: [], chatQ: '', chatRead: false, chatFrom: 'more', nRead: {}, entry: false, frz: 0, frzUsed: 0, guests: 2, inbody: false, askCoach: false, clsDay: 0, bk: {}, ptLeft: 8, ptT: {}, ptOpen: null,
       menu: DAYS.map((_, d) => ({ m1: ROT.m1[d], m2: ROT.m2[d], pre: ROT.pre[d], m4: ROT.m4[d] })),
       ingSw: {}, logs: initLogs(), open: TODAY + '-m2', prepOpen: null, sheet: null, mealSheet: null, logEdit: null,
       mView: 'day', mDay: TODAY, bought: {},
@@ -2216,7 +2234,7 @@ class Component extends DCLogic {
       fOpen: !!S.fSheet, fSlot: cur, fClose: () => this.setState({ fSheet: null }), fQ: S.fQ, fInput: (e) => this.setState({ fQ: e.target.value }), fNone: !res.length,
       fTabs: FMEALS.map((m) => { const on = m === cur; return { l: m, on: on ? 'true' : 'false', bg: on ? 'var(--acs)' : 'var(--bg)', fg: on ? 'var(--ac)' : 'var(--mu2)', bd: on ? 'var(--ac)' : 'var(--ln)', tap: () => this.setState({ fSheet: m }) }; }),
       fRes: res.map((k) => { const f = FOODS[k]; const x = S.fl[cur].find((y) => y.k === k); return { n: f[0], ar: f[1], q: amt(k, f[10]), k: Math.round(f[3] * f[10]), has: x ? amt(k, x.a) : '', tap: () => { put(cur, k, (x ? x.a : 0) + f[10]); } }; }),
-      isDb: scr === 'db', openDb: go('db', { db: null }), hasOwnDiet: !!S.ownDiet, dietLeft: S.ownDiet ? (S.ownDiet.weeks - 1) + (S.ownDiet.weeks === 2 ? ' week' : ' weeks') : '', dietLine: COACH ? 'From your trainer · week ' + PLAN_WEEK + ' of ' + PW : S.ownDiet ? 'Week 1 of ' + S.ownDiet.weeks + ' · ends ' + fDM(dAdd(NOW0, S.ownDiet.weeks * 7 - 1)) : '',
+      isDb: scr === 'db', openDb: go('db', { db: null }), hasOwnDiet: !!S.ownDiet, dietLeft: S.ownDiet ? (S.ownDiet.weeks - 1) + (S.ownDiet.weeks === 2 ? ' week' : ' weeks') : '', dietLine: COACH ? 'From your trainer · week ' + PLAN_WEEK + ' of ' + PW : S.ownDiet ? 'Week 1 of ' + S.ownDiet.weeks + ' · ends ' + fDM(dAdd(NOW0, S.ownDiet.weeks === 7 ? 45 : S.ownDiet.weeks * 7 - 1)) : '',
       dWeeks: this.weekChips(D.weeks, 'var(--diet)', (n) => upD({ weeks: n })), dWeeksEnd: 'Ends ' + fWDM(dAdd(NOW0, D.weeks * 7 - 1)),
       dSlots: SLOTS.map((s) => ({ l: s[1], n: D.sel[s[0]].length + ' picked', opts: Object.keys(DISHES).filter((id) => DISHES[id].slot === s[0]).map((id) => { const on = D.sel[s[0]].indexOf(id) > -1; return { n: DISHES[id].name, k: Math.round(dishKcal(id)), img: imgOf(DISHES[id].ings[0][0]), on: on ? 'true' : 'false', s: on ? '✓' : '', bg: on ? 'var(--ac)' : 'transparent', bd: on ? 'var(--ac)' : 'var(--ln)', tap: () => { const c = D.sel[s[0]]; if (on && c.length === 1) { this.say('Keep at least one meal for ' + s[1] + '.'); return; } const q2 = Object.assign({}, D.sel); q2[s[0]] = on ? c.filter((z) => z !== id) : c.concat([id]); upD({ sel: q2 }); } }; }) })),
       dSave: () => { const menu = DAYS.map((_, d) => { const o = {}; SLOTS.forEach((s) => { const c = D.sel[s[0]]; o[s[0]] = c[((d - TODAY) % 7 + 7) % 7 % c.length]; }); return o; }); const logs = {}; Object.keys(S.logs).forEach((k) => { if (k.indexOf(TODAY + '-') !== 0) logs[k] = S.logs[k]; });
@@ -2811,10 +2829,19 @@ class Component extends DCLogic {
       ].map((r, i) => ({ l: r[0], v: r[1], b: r[2], c: r[3], bg: r[3] + '22', ic: r[4], tap: r[5], sep: i ? 'var(--ln)' : 'transparent' })),
       frzOpen: S.frz > 0, closeFrz: () => this.setState({ frz: 0 }), frzLeft: 14 - S.frzUsed, frzD, frzTo: 'Back on ' + fWDM(dAdd(NOW0, frzD)), frzDn: () => this.setState({ frz: Math.max(1, frzD - 1) }), frzUp: () => this.setState({ frz: Math.min(14, frzD + 1) }),
       frzGo: () => { M_END = dAdd(M_END, frzD); this.setState({ frz: 0, frzUsed: frzD }); this.say('Frozen for ' + frzD + (frzD === 1 ? ' day' : ' days') + '. Your membership now ends ' + fDM(M_END) + '.'); },
-      isClasses: scr === 'classes', goClasses: go('classes', { clsDay: 0 }), isServices: scr === 'services', goServices: go('services'),
+      isClasses: scr === 'classes', goClasses: go('classes', { clsDay: 0 }), svcLine: COACH ? 'Classes, private training, InBody' : 'Classes, training plans, InBody', accName: COACH ? MEMBER : 'My account', isOnline: scr === 'online', ...(() => { // Online Plan: a trainer's plan for 45 days at a time, no sessions and no daily follow-up
+        const O = window.__online, k = S.olK, has = !!(O && O.until), when = O && O.until ? fWDM(new Date(O.until)) : '';
+        const steps = !O ? [['Meet the trainer at the gym', 'Your level, goal and health'], ['Your plan for 45 days', 'Follow it in the app'], ['Meet again, get the next plan', 'Based on your progress']] : [['Meet the trainer at the gym', has ? 'Done' : 'Reception will call you with a time'], ['Your plan for 45 days', has ? 'Until ' + when : 'Here after the meeting'], ['Meet again, get the next plan', has ? when : 'After 45 days']];
+        const at = !O ? -1 : has ? 1 : 0;
+        return { olOff: !O, olOn: !!O, olPrice: egp(ONLINE.price), olKinds: ONLINE.kinds.map((x) => ({ l: x[1], on: k === x[0] ? 'true' : 'false', bd: k === x[0] ? '#22D3EE' : 'var(--ln)', bg: k === x[0] ? 'rgba(34,211,238,.1)' : 'var(--sf)', dot: k === x[0] ? '#22D3EE' : 'transparent', ring: k === x[0] ? '#22D3EE' : 'var(--mu)', tap: () => this.setState({ olK: x[0] }) })),
+          olSteps: steps.map((x, i) => ({ n: i < at ? '✓' : i + 1, l: x[0], s: x[1], sep: i ? 'var(--ln)' : 'transparent', bg: i === at ? '#22D3EE' : 'rgba(34,211,238,.13)', fg: i === at ? '#04181C' : '#22D3EE' })),
+          olGo: () => { window.__online = { k, until: 0 }; this.setState({}); this.say(S.pay === 'Reception' ? 'Subscribed. Pay at reception on your next visit.' : 'Subscribed. Reception will call you with a time.'); },
+          olBtn: has ? 'View My Plan' : 'Call Reception', olPlan: () => { if (!has) { this.say('Calls reception.'); return; } if (O.k === 'diet') go('meals')(); else go('workout')(); } }; })(),
+      isServices: scr === 'services', goServices: go('services'),
       svc: [
         { l: 'Classes', s: 'Yoga, spinning and more come with your membership. CrossFit, boxing and Pilates need a class subscription.', tag: bkd.length ? bkd.length + ' booked' : 'Included + subscription', b: 'See Timetable', c: '#A78BFA', rgb: '167,139,250', ic: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18', tap: go('classes', { clsDay: 0 }) },
         { l: 'Private training', s: COACH ? 'Next session ' + this.ptLbl(0) + ', ' + this.ptTime(0) + '.' : 'One-to-one sessions with a trainer who writes your workout plan, and your diet plan if you want one.', tag: COACH ? S.ptLeft + ' of ' + PT_ALL + ' sessions left' : 'Subscription', b: COACH ? 'My Sessions' : S.askCoach ? 'Cancel Request' : 'Ask for a Trainer', c: '#F2B740', rgb: '242,183,64', ic: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M19 15a7 7 0 0 1 3 6', tap: COACH ? go('pt') : () => { this.setState({ askCoach: !S.askCoach }); this.say(S.askCoach ? 'Request cancelled.' : 'Request sent. Reception will help you pick a trainer.'); } },
+        ...(COACH ? [] : [{ l: 'Online Plan', s: !window.__online ? 'A trainer writes your workout or diet plan, and a new one every 45 days. No sessions.' : window.__online.until ? 'Your plan runs until ' + fWDM(new Date(window.__online.until)) + '. Then you meet for the next one.' : 'Subscribed. Reception will call you with a time to meet the trainer.', tag: window.__online ? 'Active' : egp(ONLINE.price) + ' for 3 months', b: window.__online ? 'My Online Plan' : 'See How It Works', c: '#22D3EE', rgb: '34,211,238', ic: 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2M9 14l2 2 4-4', tap: go('online') }]),
         { l: 'InBody scan', s: S.inbody ? 'Requested. Reception will confirm the time.' : 'Muscle, fat and water in one minute.', tag: 'Optional', b: S.inbody ? 'Cancel Request' : 'Book a Scan', c: '#F472B6', rgb: '244,114,182', ic: 'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 8a1.5 1.5 0 1 0 0-.01M9 12h6M12 12v5', tap: () => { this.setState({ inbody: !S.inbody }); this.say(S.inbody ? 'InBody request cancelled.' : 'InBody requested. Reception will confirm the time.'); } }
       ],
       clsDays: Array.from({ length: 7 }, (_, k) => { const d = dAdd(NOW0, k); const on = S.clsDay === k; return { d: k ? WD3[d.getDay()] : 'Today', n: d.getDate(), on: on ? 'true' : 'false', bg: on ? '#A78BFA' : 'var(--sf)', fg: on ? '#150C2E' : 'var(--ink)', bd: on ? '#A78BFA' : 'var(--ln)', dot: bkd.some((b) => b.k === k) ? (on ? '#150C2E' : '#A78BFA') : 'transparent', tap: () => this.setState({ clsDay: k }) }; }),
@@ -2835,7 +2862,7 @@ class Component extends DCLogic {
       isMore: S.screen === 'more', goMore: go('more'), tabMore: S.screen === 'more' || S.screen === 'pt' || S.screen === 'weight' || S.screen === 'renew' || S.screen === 'info' || S.screen === 'notif' || S.screen === 'account' ? 'page' : 'false', cMore: S.screen === 'more' || S.screen === 'pt' || S.screen === 'weight' || S.screen === 'renew' || S.screen === 'info' || S.screen === 'notif' || S.screen === 'account' ? 'var(--ink)' : 'var(--mu)',
       moreProfile: () => this.setState({ screen: 'account', acTab: 'plan' }),
       moreTiles: [
-['Gym services', '#A78BFA', 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6', '', 'Classes, private training, InBody', go('services')],
+['Gym services', '#A78BFA', 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6', '', COACH ? 'Classes, private training, InBody' : 'Classes, training plans, InBody', go('services')],
         ...(COACH ? [
         ['Chat with trainer', '#22D3EE', 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z', S.chatRead ? '' : '2', TRAINER + (S.chatRead ? '' : ' · 2 new messages'), go('chat', { chatRead: true, chatFrom: scr === 'pt' ? 'pt' : 'more' })],
         ['Trainer sessions', '#F2B740', 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18', '', S.ptLeft + ' of ' + PT_ALL + ' left · next ' + this.ptLbl(0), go('pt')],
@@ -2900,8 +2927,8 @@ class Component extends DCLogic {
       ...(() => { const k = S.planDay || sessName; const L = SESS[k]; const sets = L.reduce((a, e) => a + e[2], 0); const mus = Array.from(new Set(MUSC_ALL[k])).filter((m) => m !== 'Warm-up').join(', ');
         return { planMeta: L.length + ' exercises · ' + sets + ' sets · about ' + Math.round(sets * 2.4) + ' min', planMuscles: 'Works: ' + mus,
           planRows: L.map((e, i) => { const open = S.planOpen === i; return { n: i + 1, name: e[0], img: exImg(e), plan: (e[1] === 'Warm-up' ? '1 round · about 5 min' : e[2] + ' sets × ' + (e[7] || '10–12') + ' · rest ' + mmss(S.restSec)), sets: e[2], reps: e[7] || '10–12', last: e[3] ? e[3] + ' kg' : 'Body weight', alts: e[5].length ? e[5].map((a) => a[0]).join(', ') : (COACH ? 'none, your trainer keeps this one fixed' : 'none'), open: open ? 'true' : '', rot: open ? 90 : 0, sep: i === L.length - 1 ? 'transparent' : 'var(--ln)', toggle: () => this.setState({ planOpen: open ? null : i }), play: () => this.say('Plays the form video.') }; }) }; })(),
-      navH: showTabs ? 92 : 0, showTabs, cToday: scr === 'services' || scr === 'classes' ? 'var(--ink)' : tabC('today'), cMeals: tabC('meals'), cWorkout: tabC('workout'), cProgress: tabC('progress'),
-      tabToday: scr === 'today' || scr === 'services' || scr === 'classes' ? 'page' : 'false', tabMeals: scr === 'meals' ? 'page' : 'false', tabWorkout: scr === 'workout' || scr === 'plan' || scr === 'gear' || scr === 'mach' ? 'page' : 'false', tabProgress: scr === 'progress' ? 'page' : 'false',
+      navH: showTabs ? 92 : 0, showTabs, cToday: scr === 'services' || scr === 'classes' || scr === 'online' ? 'var(--ink)' : tabC('today'), cMeals: tabC('meals'), cWorkout: tabC('workout'), cProgress: tabC('progress'),
+      tabToday: scr === 'today' || scr === 'online' || scr === 'services' || scr === 'classes' ? 'page' : 'false', tabMeals: scr === 'meals' ? 'page' : 'false', tabWorkout: scr === 'workout' || scr === 'plan' || scr === 'gear' || scr === 'mach' ? 'page' : 'false', tabProgress: scr === 'progress' ? 'page' : 'false',
       goToday: go('today', { editSet: null }), goMeals: go('meals', { mView: 'day', mDay: TODAY }), goWorkout: go('workout', { editSet: null }), goWorkoutTab: go('workout', { editSet: null, woFocus: false }), woFull: !S.woFocus, alwaysOn: true, sessNameV: sessName, ovIsPush: sessName === 'Push', ovIsPull: sessName === 'Pull', ovIsLeg: sessName === 'Leg', woFocusV: !!S.woFocus, woFabCls: S.woFocus ? 'wo-big' : 'wo-fab', woMinH: 'auto', goProgress: go('progress'),
       homeMac: (() => { const e = [0, 0, 0], pl = macros(SLOTS.reduce((a, s2) => a.concat(ingsFor(TODAY, s2[0])), [])); mealRows.forEach((m) => { const l = S.logs[m.key]; if (l && l.mac) l.mac.forEach((v, i) => { e[i] += v; }); }); return [['Protein', '#4AD991'], ['Carbs', '#60A5FA'], ['Fat', '#FFC94A']].map((x, i) => ({ l: x[0], c: x[1], v: Math.round(e[i]) + ' / ' + pl[i] + ' g', pct: Math.min(100, Math.round(e[i] / Math.max(1, pl[i]) * 100)) })); })(),
       weekLine: '12 weeks to go',
@@ -3315,14 +3342,15 @@ class Component extends DCLogic {
 
 const startMember = () => window.__startProto(Component, document.getElementById('tpl').content, document.getElementById('app'));
 startMember();
-// Which side is open. When the coach has sent the sample member a new plan, the member side opens in private training with that plan.
+// Which side is open. When the coach has sent a new plan to the sample private member or online member, the member side opens in that mode with that plan.
 window.__role = (r) => {
   document.documentElement.dataset.role = r; const c = document.getElementById('coach'); c.hidden = r !== 'coach';
   if (r === 'coach' && window.__coach) window.__coach.show();
-  if (r === 'trainee' && window.__coach && window.__coach.linked()) { COACH = true; PLAN_WEEK = 4; MYPLAN = template('ppl'); setSessions(MYPLAN); window.__coachPlan(true); startMember(); }
+  const to = r === 'trainee' && window.__coach && window.__coach.linked();
+  if (to) { COACH = to === 'pt'; PW = COACH ? 15 : 6; PLAN_WEEK = 4; PLAN_END = dAdd(WEEK0, PW * 7 - 22); MYPLAN = template('ppl'); setSessions(MYPLAN); window.__coachPlan(COACH); startMember(); }
 };
 </script>
-<script src="./coach.js?v=20261227204624"></script>
+<script src="./coach.js?v=20261227205138"></script>
 <script>if (document.documentElement.dataset.role === 'coach') window.__role('coach');</script>
 <script>
 /* Workout tab: the inline Start Workout turns into a small floating pill as soon as half of it scrolls under the top */

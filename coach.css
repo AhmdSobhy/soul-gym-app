@@ -247,3 +247,9 @@ html.sa #coach,html.sa #gate{bottom:auto;height:var(--fullh,100vh)}
 #coach .toast button{pointer-events:auto;font-weight:700;color:#8A5A00;min-height:32px;margin:-6px 0}
 @media (max-width:359px){#coach .ing .pic{display:none}#coach .glassnav button{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){#coach *{animation:none!important;transition:none!important}}
+#coach .cy{color:#22D3EE}
+#coach .two .card b.cy{color:#22D3EE}
+#coach .tg.on{background:rgba(34,211,238,.13);color:#22D3EE}
+#coach .onc{border-color:rgba(34,211,238,.35)}
+#coach .b.cyb{background:#22D3EE;color:#04181C;border:0}
+#coach .seg button{white-space:nowrap}

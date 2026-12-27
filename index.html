@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Clickable mobile app prototype for Soul Gym, in black and gold with red, green and blue accents. Two member views: with a trainer, or training alone with class booking. A member sees today's workout and meals, logs sets with a rest timer, logs meals, checks a week plan and shopping list, and follows progress. Sample data.">
+<meta name="claude:search" content="Clickable mobile app prototype for Soul Gym, in black and gold with red, green and blue accents. Opens with a choice of Coach or Trainee. The coach side manages members, edits workout and diet plans, books and runs sessions, and sends reviews. Two member views: with a trainer, or training alone with class booking. A member sees today's workout and meals, logs sets with a rest timer, logs meals, checks a week plan and shopping list, and follows progress. Sample data.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
@@ -70,10 +70,31 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
-<script>(function(){var V='20261227202324';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261227204624';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<!-- Start screen: Coach or Trainee. #member, #private and #workout-only open the member side directly, #coach the coach side. -->
+<link rel="stylesheet" href="./coach.css?v=20261227204624">
+<style>
+#gate{position:fixed;inset:0;z-index:20;background:#0A0805;color:#fff;font-family:'DM Sans',-apple-system,sans-serif;display:none;overflow:hidden}
+html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visibility:hidden}
+#gate>div{height:100%;max-width:480px;margin:auto;position:relative;box-sizing:border-box;padding:max(34px,env(safe-area-inset-top)) 20px max(26px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#0A0805,rgba(10,8,5,0) 16%,rgba(10,8,5,0) 46%,#0A0805 66%),url(./img/gate.jpg) 88% 9%/auto 58% no-repeat}
+#gate header{display:flex;flex-direction:column;align-items:center;gap:9px}
+#gate p{margin:0;color:#D8CFBC;font-size:15px;font-weight:500}
+#gate nav{display:grid;gap:10px}
+#gate button{display:flex;align-items:center;gap:14px;min-height:78px;padding:0 18px;border-radius:20px;text-align:left;border:1px solid rgba(255,226,160,.2);background:#14110B;color:#fff}
+#gate button.c{background:#F2B740;color:#171003;border:0}
+#gate button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#gate span{flex:1;display:flex;flex-direction:column}#gate b{font-size:20px;font-weight:700}#gate small{font-size:14px;font-weight:500;color:#A89F8C}#gate .c small{color:#4A3510}
+#gate svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#gate header svg{stroke:none}
+</style>
+<script>document.documentElement.dataset.role = { '#member': 'trainee', '#private': 'trainee', '#workout-only': 'trainee', '#coach': 'coach' }[location.hash] || 'gate';</script>
 </head>
 <body>
+<div id="gate"><div><header><svg role="img" aria-label="Soul Gym" height="44" viewBox="0 0 553 118" style="flex: none; display: block"><g fill="#F2B740" fill-rule="evenodd"><path transform="scale(1.25)" d="M49.7 0.0L153.9 0.0L141.7 12.0L54.7 12.0L11.7 49.2L11.7 56.2L43.2 80.6L119.7 80.6L145.7 57.9L125.7 39.2L164.0 39.2L173.7 48.7L123.0 93.7L38.2 93.7L0.0 62.4L0.0 43.2ZM58.2 15.7L139.7 15.7L125.2 28.0L62.4 28.0L53.7 34.5L63.2 40.9L120.2 40.9L139.7 57.9L117.7 76.7L44.7 76.7L31.2 65.2L109.2 65.2L120.2 59.0L109.2 52.7L55.7 52.7L34.7 35.2Z"></path><path transform="translate(224.5,4.2) scale(2)" d="M31.5 0.0L50.5 0.0L50.5 7.0L29.0 7.0L24.5 11.0L46.7 11.0L39.0 21.7L29.2 28.7L0.0 28.7L6.8 21.7L30.5 21.7L35.2 17.7L10.8 17.7L23.0 5.5ZM64.0 0.0L82.5 0.0L83.2 6.3L72.5 22.0L63.5 28.7L43.5 28.7L42.7 21.7L55.0 5.5ZM61.0 7.0L50.0 21.7L65.2 21.7L75.5 7.0ZM90.0 0.0L97.3 0.0L83.0 21.7L98.2 21.7L112.5 0.0L119.8 0.0L105.8 21.7L95.5 28.7L76.5 28.7L75.8 21.7ZM123.0 0.0L130.2 0.0L116.3 21.7L164.0 21.7L154.5 28.7L110.0 28.7L109.2 21.7ZM37.7 38.5L60.5 38.5L65.0 42.5L58.0 42.5L56.8 41.3L43.5 41.3L43.5 48.7L59.5 48.7L59.5 46.7L52.5 46.7L52.5 44.0L65.5 44.0L65.5 51.7L37.7 51.7ZM65.0 38.5L73.2 38.5L77.2 42.5L81.2 38.5L89.2 38.5L80.5 46.7L80.5 51.7L73.5 51.7L73.5 46.7ZM91.0 38.5L101.8 38.5L106.5 45.3L111.2 38.5L122.0 38.5L122.0 51.7L115.2 51.7L115.2 41.7L109.0 51.7L103.5 51.7L97.5 41.7L97.5 51.7L91.0 51.7Z"></path></g></svg><p>Free your soul</p></header><nav>
+<button class="c" onclick="__role('coach')"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg><span><b>Coach</b><small>Members, plans and sessions</small></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<button onclick="__role('trainee')"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></svg><span><b>Trainee</b><small>My workout, diet and classes</small></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</nav></div></div>
 <div id="app"></div>
+<div id="coach" hidden></div>
 <template id="tpl">
 <div class="{{themeCls}}" style="width: 100%; height: 100%; position: relative; overflow: hidden; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; font-size: 15px; line-height: 1.4">
 <div class="mainscroll" style="flex: 1; min-height: 0; overflow-y: auto; padding-bottom: {{navH}}px; box-sizing: border-box; scroll-padding-bottom: {{navH}}px">
@@ -615,7 +636,7 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 <button onClick="{{e.play}}" aria-label="Play form video" style="position: relative; height: 170px; border-radius: 12px; border: 0; padding: 0; overflow: hidden; background: var(--sf2); display: block; width: 100%"><img src="{{e.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block"><span style="position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgba(0,0,0,.55); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span style="position: absolute; left: 10px; bottom: 10px; font-size: 12px; font-weight: 600; color: #FFFFFF; background: rgba(0,0,0,.55); padding: 3px 8px; border-radius: 999px">Form video</span></button>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
 <div style="background: var(--sf2); border-radius: 10px; padding: 8px 10px"><div style="font-size: 11px; color: var(--mu)">Sets</div><div style="font-weight: 700">{{e.sets}}</div></div>
-<div style="background: var(--sf2); border-radius: 10px; padding: 8px 10px"><div style="font-size: 11px; color: var(--mu)">Reps</div><div style="font-weight: 700">10–12</div></div>
+<div style="background: var(--sf2); border-radius: 10px; padding: 8px 10px"><div style="font-size: 11px; color: var(--mu)">Reps</div><div style="font-weight: 700">{{e.reps}}</div></div>
 <div style="background: var(--sf2); border-radius: 10px; padding: 8px 10px"><div style="font-size: 11px; color: var(--mu)">Last time</div><div style="font-weight: 700">{{e.last}}</div></div>
 </div>
 <div style="font-size: 13px; color: var(--mu)"><span style="font-weight: 600; color: var(--ink)">Alternatives:</span> {{e.alts}}</div>
@@ -2068,7 +2089,7 @@ class Component extends DCLogic {
   constructor(...args) {
     super(...args);
     this.state = {
-      screen: 'today', ptDiet: location.hash !== '#workout-only', ownDiet: null, bp: null, db: null, lib: null, libQ: '', gGrp: 'All', gQ: '', mach: 0, fSheet: null, fQ: '', fl: { Breakfast: [{ k: 'egg', a: 2 }, { k: 'baladi', a: 90 }], Lunch: [], Dinner: [], Snacks: [] }, csub: {}, subFor: null, pack: 6, pay: 'Card', chat: [], chatQ: '', chatRead: false, chatFrom: 'more', nRead: {}, entry: false, frz: 0, frzUsed: 0, guests: 2, inbody: false, askCoach: false, clsDay: 0, bk: {}, ptLeft: 8, ptT: {}, ptOpen: null,
+      screen: 'today', ptDiet: location.hash !== '#workout-only' && !(window.__coach && window.__coach.linked() && !window.__coach.omar()), ownDiet: null, bp: null, db: null, lib: null, libQ: '', gGrp: 'All', gQ: '', mach: 0, fSheet: null, fQ: '', fl: { Breakfast: [{ k: 'egg', a: 2 }, { k: 'baladi', a: 90 }], Lunch: [], Dinner: [], Snacks: [] }, csub: {}, subFor: null, pack: 6, pay: 'Card', chat: [], chatQ: '', chatRead: false, chatFrom: 'more', nRead: {}, entry: false, frz: 0, frzUsed: 0, guests: 2, inbody: false, askCoach: false, clsDay: 0, bk: {}, ptLeft: 8, ptT: {}, ptOpen: null,
       menu: DAYS.map((_, d) => ({ m1: ROT.m1[d], m2: ROT.m2[d], pre: ROT.pre[d], m4: ROT.m4[d] })),
       ingSw: {}, logs: initLogs(), open: TODAY + '-m2', prepOpen: null, sheet: null, mealSheet: null, logEdit: null,
       mView: 'day', mDay: TODAY, bought: {},
@@ -2138,7 +2159,7 @@ class Component extends DCLogic {
       hours: HOURS.map((x, i) => ({ d: x[0], t: at(x[1]) + ' – ' + at(x[2]), sep: i ? 'var(--ln)' : 'transparent', w: x === h ? 700 : 500 })),
       gymTel: GYM_TEL, gymCall: () => this.say('Calls reception.'), gymWa: () => this.say('Opens WhatsApp with reception.'), gymMap: () => this.say('Opens directions in Maps.'),
       trName: TRAINER, trIni: TRAINER.split(' ').map((w) => w[0]).join(''), chatBack: go(S.chatFrom),
-      msgs: seed.concat(S.chat).map((m) => ({ t: m.t, al: m.me ? 'flex-end' : 'flex-start', bg: m.me ? 'var(--brand)' : 'var(--sf2)', fg: m.me ? 'var(--dk)' : 'var(--ink)', rad: m.me ? '18px 18px 5px 18px' : '18px 18px 18px 5px' })),
+      msgs: seed.concat(window.__coachMsgs || [], S.chat).map((m) => ({ t: m.t, al: m.me ? 'flex-end' : 'flex-start', bg: m.me ? 'var(--brand)' : 'var(--sf2)', fg: m.me ? 'var(--dk)' : 'var(--ink)', rad: m.me ? '18px 18px 5px 18px' : '18px 18px 18px 5px' })),
       chips: ['I\u2019ll be late', 'Can we change the time?', 'Which weight today?'].map((l) => ({ l, tap: () => send(l) })), hasChips: !S.chat.length,
       chatQ: S.chatQ, chatInput: (e) => this.setState({ chatQ: e.target.value }), chatKey: (e) => { if (e.key === 'Enter') send(this.state.chatQ); }, chatSend: () => send(this.state.chatQ)
     };
@@ -2384,7 +2405,7 @@ class Component extends DCLogic {
       const d = sets[i].filter((s) => s.done).length;
       const open = S.ovOpen === i;
       return {
-        name: x.name, plan: x.sets + ' × ' + RMIN + '–' + RMAX + (x.alt ? ' · swapped' : ''), img: x.img, hasImg: !!x.img, noImg: !x.img,
+        name: x.name, plan: x.sets + ' × ' + (e[7] || RMIN + '–' + RMAX) + (x.alt ? ' · swapped' : e[8] ? ' · ' + e[8] : ''), img: x.img, hasImg: !!x.img, noImg: !x.img,
         play: () => this.say('Plays the form video.'),
         progress: d === x.sets ? 'Done' : d ? d + '/' + x.sets : '',
         open, rot: open ? 90 : 0, sep: i === list.length - 1 ? 'transparent' : 'var(--ln)',
@@ -2771,7 +2792,7 @@ class Component extends DCLogic {
     const showTabs = scr !== 'chat' && scr !== 'session' && scr !== 'summary';
     const bkd = this.booked(); const cd = this.clsOf(S.clsDay); const todayCls = this.clsOf(0).filter((c) => !c.past); const homeC = todayCls.length ? todayCls : this.clsOf(1);
     const vSet = PASTS.map((p) => dDiff(p.d, NOW0)).filter((k) => k < 28); const vN = vSet.length;
-    const asView = (c) => () => { if (c === COACH) return; COACH = c; PW = c ? 15 : 6; PLAN_WEEK = 4; PLAN_END = dAdd(WEEK0, PW * 7 - 22); MYPLAN = template('ppl'); setSessions(MYPLAN); clearInterval(this.timer); this.setState(Object.assign(new Component({}).state, { screen: scr === 'more' ? 'more' : 'today' })); };
+    const asView = (c) => () => { if (c === COACH) return; COACH = c; PW = c ? 15 : 6; PLAN_WEEK = 4; PLAN_END = dAdd(WEEK0, PW * 7 - 22); MYPLAN = template('ppl'); setSessions(MYPLAN); if (window.__coachPlan) window.__coachPlan(c); clearInterval(this.timer); this.setState(Object.assign(new Component({}).state, { screen: scr === 'more' ? 'more' : 'today' })); };
     const flip = () => { const c = !COACH; M_END = dAdd(M_START, 182); asView(c)(); this.say(c ? 'Private training view.' : 'Member view.'); };
     const seg = (on) => ({ on: on ? 'true' : 'false', bg: on ? 'var(--brand)' : 'transparent', fg: on ? 'var(--dk)' : 'var(--mu2)' });
     const frzD = Math.max(1, S.frz || 7);
@@ -2845,7 +2866,7 @@ class Component extends DCLogic {
           ['Private training', '#A89F8C', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M19 15a7 7 0 0 1 3 6', COACH ? 'On' : 'Off', flip, undefined, false],
           ['Appearance', '#A89F8C', 'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z', 'Dark'],
           ['About and contact', '#A89F8C', 'M12 8h.01M11 12h1v5h1M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z', '', go('info')],
-          ['Sign Out', '#F87171', 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10', '', () => this.say('Sign Out asks you to confirm first.'), '#F87171', false]
+          ['Sign Out', '#F87171', 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10', '', () => window.__role('gate'), '#F87171', false]
         ]]
       ].map((g) => ({ name: g[0], items: g[1].map((it, i) => ({ label: it[0], c: it[1], bg: it[1] + '22', icon: it[2], value: it[3], fg: it[5] || 'var(--ink)', chev: it[6] !== false,
         sep: i === g[1].length - 1 ? 'transparent' : 'var(--ln)', tap: it[4] || (() => this.say(it[0] + ' opens here.')) })) })),
@@ -2878,7 +2899,7 @@ class Component extends DCLogic {
       planTabs: ['Push', 'Pull', 'Leg'].map((k) => { const sel = (S.planDay || sessName) === k; const i = sched.indexOf(k); return { name: k, img: PLANIMG[k], day: i > -1 ? DAYS[i][0] + ' ' + DAYS[i][1] + (i === TODAY ? ' · today' : '') : 'not this week', sel: sel ? 'true' : 'false', ring: sel ? 3 : 0, op: sel ? 1 : 0.6, fg: sel ? 'var(--ink)' : 'var(--mu)', pick: () => this.setState({ planDay: k, planOpen: null }) }; }),
       ...(() => { const k = S.planDay || sessName; const L = SESS[k]; const sets = L.reduce((a, e) => a + e[2], 0); const mus = Array.from(new Set(MUSC_ALL[k])).filter((m) => m !== 'Warm-up').join(', ');
         return { planMeta: L.length + ' exercises · ' + sets + ' sets · about ' + Math.round(sets * 2.4) + ' min', planMuscles: 'Works: ' + mus,
-          planRows: L.map((e, i) => { const open = S.planOpen === i; return { n: i + 1, name: e[0], img: exImg(e), plan: (e[1] === 'Warm-up' ? '1 round · about 5 min' : e[2] + ' sets × 10–12 · rest ' + mmss(S.restSec)), sets: e[2], last: e[3] ? e[3] + ' kg' : 'Body weight', alts: e[5].length ? e[5].map((a) => a[0]).join(', ') : (COACH ? 'none, your trainer keeps this one fixed' : 'none'), open: open ? 'true' : '', rot: open ? 90 : 0, sep: i === L.length - 1 ? 'transparent' : 'var(--ln)', toggle: () => this.setState({ planOpen: open ? null : i }), play: () => this.say('Plays the form video.') }; }) }; })(),
+          planRows: L.map((e, i) => { const open = S.planOpen === i; return { n: i + 1, name: e[0], img: exImg(e), plan: (e[1] === 'Warm-up' ? '1 round · about 5 min' : e[2] + ' sets × ' + (e[7] || '10–12') + ' · rest ' + mmss(S.restSec)), sets: e[2], reps: e[7] || '10–12', last: e[3] ? e[3] + ' kg' : 'Body weight', alts: e[5].length ? e[5].map((a) => a[0]).join(', ') : (COACH ? 'none, your trainer keeps this one fixed' : 'none'), open: open ? 'true' : '', rot: open ? 90 : 0, sep: i === L.length - 1 ? 'transparent' : 'var(--ln)', toggle: () => this.setState({ planOpen: open ? null : i }), play: () => this.say('Plays the form video.') }; }) }; })(),
       navH: showTabs ? 92 : 0, showTabs, cToday: scr === 'services' || scr === 'classes' ? 'var(--ink)' : tabC('today'), cMeals: tabC('meals'), cWorkout: tabC('workout'), cProgress: tabC('progress'),
       tabToday: scr === 'today' || scr === 'services' || scr === 'classes' ? 'page' : 'false', tabMeals: scr === 'meals' ? 'page' : 'false', tabWorkout: scr === 'workout' || scr === 'plan' || scr === 'gear' || scr === 'mach' ? 'page' : 'false', tabProgress: scr === 'progress' ? 'page' : 'false',
       goToday: go('today', { editSet: null }), goMeals: go('meals', { mView: 'day', mDay: TODAY }), goWorkout: go('workout', { editSet: null }), goWorkoutTab: go('workout', { editSet: null, woFocus: false }), woFull: !S.woFocus, alwaysOn: true, sessNameV: sessName, ovIsPush: sessName === 'Push', ovIsPull: sessName === 'Pull', ovIsLeg: sessName === 'Leg', woFocusV: !!S.woFocus, woFabCls: S.woFocus ? 'wo-big' : 'wo-fab', woMinH: 'auto', goProgress: go('progress'),
@@ -2917,7 +2938,7 @@ class Component extends DCLogic {
         const setTab = (t) => () => { this.setState({ pvTab: t }); setTimeout(() => { try { document.querySelectorAll('.mainscroll').forEach((e) => { e.scrollTop = 0; }); } catch (e) {} }, 0); };
         const per = S.pvPer || 'week';
         const nf = (v) => Math.round(v).toLocaleString('en-US');
-        const TGT = { k: 2556, p: 167, c: 308, f: 75, fib: 31 };
+        const TGT = window.__coachTgt || { k: 2556, p: 167, c: 308, f: 75, fib: 31 };
         const inWk = (dt) => { const x = dDiff(WEEK0, dt); return x >= 0 && x <= 6 ? x : -1; };
         const same = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
         // period range
@@ -3259,7 +3280,7 @@ class Component extends DCLogic {
       sessName, sessSub: S.finished ? 'Reviewing saved sets' : '\u23F1 ' + mmss(elapsed) + ' · ' + setsDone + ' of ' + setsTotal + ' sets',
       finishLabel: S.finished ? 'Save' : 'Finish',
       setsDone, setsTotal, exSegs, exNum: ex + 1, exCount: list.length,
-      cur: { planShort: cx.sets + ' × ' + RMIN + '–' + RMAX + (cx.alt ? ' · swapped' : ''), name: cx.name, plan: cx.sets + ' sets × ' + RMIN + '–' + RMAX + ' reps' + (cx.alt ? ' · swapped for today' : ''), img: cx.img, hasImg: !!cx.img, noImg: !cx.img },
+      cur: { planShort: cx.sets + ' × ' + (list[ex][7] || RMIN + '–' + RMAX) + (cx.alt ? ' · swapped' : ''), name: cx.name, plan: cx.sets + ' sets × ' + (list[ex][7] || RMIN + '–' + RMAX) + ' reps' + (cx.alt ? ' · swapped for today' : list[ex][8] ? ' · ' + list[ex][8] : ''), img: cx.img, hasImg: !!cx.img, noImg: !cx.img },
       playVideo: () => this.say('Plays the form video.'),
       videoOpen: !!S.video && S.screen === 'session' && !!cx.img, openVideo: () => this.setState({ video: true }), closeVideo: () => this.setState({ video: false }),
       setRows, exComplete,
@@ -3292,8 +3313,17 @@ class Component extends DCLogic {
   }
 }
 
-window.__startProto(Component, document.getElementById('tpl').content, document.getElementById('app'));
+const startMember = () => window.__startProto(Component, document.getElementById('tpl').content, document.getElementById('app'));
+startMember();
+// Which side is open. When the coach has sent the sample member a new plan, the member side opens in private training with that plan.
+window.__role = (r) => {
+  document.documentElement.dataset.role = r; const c = document.getElementById('coach'); c.hidden = r !== 'coach';
+  if (r === 'coach' && window.__coach) window.__coach.show();
+  if (r === 'trainee' && window.__coach && window.__coach.linked()) { COACH = true; PLAN_WEEK = 4; MYPLAN = template('ppl'); setSessions(MYPLAN); window.__coachPlan(true); startMember(); }
+};
 </script>
+<script src="./coach.js?v=20261227204624"></script>
+<script>if (document.documentElement.dataset.role === 'coach') window.__role('coach');</script>
 <script>
 /* Workout tab: the inline Start Workout turns into a small floating pill as soon as half of it scrolls under the top */
 (function () {

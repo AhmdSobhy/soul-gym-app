@@ -70,10 +70,10 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
-<script>(function(){var V='20261227213403';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261227213554';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
 <!-- Start screen: Coach or Trainee. #member, #private and #workout-only open the member side directly, #coach the coach side. -->
-<link rel="stylesheet" href="./coach.css?v=20261227213403">
-<link rel="stylesheet" href="./coach-desk.css?v=20261227213403" media="(min-width:1024px)">
+<link rel="stylesheet" href="./coach.css?v=20261227213554">
+<link rel="stylesheet" href="./coach-desk.css?v=20261227213554" media="(min-width:1024px)">
 <style>
 #gate{position:fixed;inset:0;z-index:20;background:#0A0805;color:#fff;font-family:'DM Sans',-apple-system,sans-serif;display:none;overflow:hidden}
 html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visibility:hidden}
@@ -178,7 +178,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 </sc-if>
 <sc-if value="{{tw.canMoveRow}}">
 <div style="display: flex; justify-content: center; gap: 2px; font-size: 13px; color: var(--mu); margin: -4px 0 -6px">
-<span style="align-self: center">Can't train today?</span>
+<span style="align-self: center">Another day works too</span>
 <sc-if value="{{canTomorrow}}"><button onClick="{{moveTomorrow}}" style="min-height: 36px; border: 0; background: none; color: var(--ac); font-weight: 600; padding: 0 6px">Do It Tomorrow</button></sc-if>
 <button onClick="{{skipToday}}" style="min-height: 36px; border: 0; background: none; color: var(--ac); font-weight: 600; padding: 0 6px">Skip</button>
 </div>
@@ -1148,7 +1148,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <div style="height: {{pv.calW}}px; border-radius: 10px; border: 1.5px {{c.dash}} {{c.bd}}; background: {{c.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; box-sizing: border-box"><span style="font-size: 12px; font-weight: {{c.nw}}; color: {{c.nfg}}">{{c.n}}</span><sc-if value="{{pv.notMonth}}"><span style="font-size: 9px; font-weight: 700; color: {{c.fg}}">{{c.t}}</span></sc-if></div>
 </sc-for>
 </div>
-<div style="display: flex; gap: 14px; font-size: 11px; color: var(--mu); justify-content: center; padding-top: 4px"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; background: rgba(240,57,43,.16); border: 1.5px solid rgba(240,57,43,.45); box-sizing: border-box"></span>Done</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid rgba(240,57,43,.3); box-sizing: border-box"></span>Planned</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; border: 1.5px dashed rgba(255,255,255,.3); box-sizing: border-box"></span>Missed</span></div>
+<div style="display: flex; gap: 14px; font-size: 11px; color: var(--mu); justify-content: center; padding-top: 4px"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; background: rgba(240,57,43,.16); border: 1.5px solid rgba(240,57,43,.45); box-sizing: border-box"></span>Done</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid rgba(240,57,43,.3); box-sizing: border-box"></span>Planned</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; border: 1.5px dashed rgba(255,255,255,.3); box-sizing: border-box"></span>Rested</span></div>
 </div>
 </div>
 
@@ -1214,7 +1214,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 
 <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">Muscle balance</span><span class="h" style="font-size: 17px; font-weight: 700; margin-top: 2px">{{pv.musTop}}</span></div>
-<sc-if value="{{pv.noMus}}"><span style="font-size: 13px; color: var(--mu)">Shows which muscles you trained, from Dominant to Neglected, once you log a workout.</span></sc-if>
+<sc-if value="{{pv.noMus}}"><span style="font-size: 13px; color: var(--mu)">Shows which muscles you trained, from Dominant to Light, once you log a workout.</span></sc-if>
 <sc-if value="{{pv.hasMus}}"><sc-for list="{{pv.musRows}}" as="m" hint-placeholder-count="4">
 <div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="width: 84px; flex: none; color: var(--mu2)">{{m.m}}</span><span style="flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden"><span style="display: block; height: 100%; width: {{m.w}}%; max-width: 100%; border-radius: 4px; background: {{m.c}}"></span></span><span style="width: 104px; flex: none; text-align: right; font-size: 12px; white-space: nowrap"><span style="font-weight: 700">{{m.p}}</span> <span style="color: {{m.c}}">{{m.lbl}}</span></span></div>
 </sc-for></sc-if>
@@ -1256,7 +1256,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; min-width: 0"><span style="font-size: 9px; font-weight: 700; color: #FFC94A; height: 11px">{{k.miss}}</span><span style="display: flex; align-items: flex-end; width: 100%; max-width: {{pv.kBarW}}px; height: 78px; border-radius: 6px; background: {{k.track}}; overflow: hidden"><span style="display: block; width: 100%; height: {{k.h}}px; border-radius: 6px; background: {{k.c}}"></span></span><span style="font-size: 10px; color: var(--mu); height: 12px; white-space: nowrap">{{k.d}}</span></div>
 </sc-for>
 </div>
-<div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--mu)"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; border-top: 1.5px dashed rgba(244,63,94,.8)"></span>Daily target</span><span style="display: flex; align-items: center; gap: 5px"><span style="color: #FFC94A; font-weight: 700">1</span>Meals not logged that day</span></div>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--mu)"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; border-top: 1.5px dashed rgba(244,63,94,.8)"></span>Daily target</span></div>
 <span style="font-size: 12px; color: var(--mu); line-height: 1.4">{{pv.fdLine}}</span>
 </div>
 
@@ -1448,7 +1448,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <div role="dialog" aria-label="Skip today's workout" style="background: var(--sf); border-radius: 22px 22px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
 <div>
-<h2 class="h" style="margin: 0; font-size: 22px">Skip {{skipName}} today?</h2>
+<h2 class="h" style="margin: 0; font-size: 22px">Skip {{skipName}} today</h2>
 <div style="font-size: 14px; color: var(--mu); margin-top: 4px">{{skipSub}}</div>
 </div>
 <button onClick="{{closeSkip}}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--sf2); flex: none; font-size: 18px">×</button>
@@ -1694,11 +1694,11 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <div class="a-focus" style="position: absolute; inset: 0; background: var(--sc); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 5">
 <div role="dialog" aria-label="Finish Workout" style="background: var(--sf); border: 1px solid rgba(240,57,43,.22); border-radius: 22px; padding: 22px 20px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; width: 100%">
 <span style="width: 48px; height: 48px; border-radius: 50%; background: rgba(240,57,43,.08); color: #FF6554; display: flex; align-items: center; justify-content: center; margin-bottom: 6px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span>
-<div class="h" style="font-size: 30px; font-weight: 700; color: #FF6554; line-height: 1.1">{{setsLeftTxt}} not logged</div>
+<div class="h" style="font-size: 30px; font-weight: 700; color: #FF6554; line-height: 1.1">{{setsLeftTxt}} left</div>
 <div style="font-size: 16px; font-weight: 600; color: var(--ink)">{{sessName}} workout</div>
-<div style="font-size: 13px; color: var(--mu); margin-bottom: 12px">They’ll show as skipped</div>
+<div style="font-size: 13px; color: var(--mu); margin-bottom: 12px">What you did is saved</div>
 <button onClick="{{closeConfirm}}" style="width: 100%; min-height: 52px; border-radius: 12px; border: 1px solid rgba(255,101,84,.45); background: transparent; color: #FF6554; font-weight: 700; font-size: 16px">Keep Going</button>
-<button onClick="{{finish}}" style="width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--ln); background: transparent; color: var(--mu); font-weight: 600; margin-top: 4px">Finish Anyway</button>
+<button onClick="{{finish}}" style="width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--ln); background: transparent; color: var(--mu); font-weight: 600; margin-top: 4px">Finish Here</button>
 </div>
 </div>
 </sc-if>
@@ -2153,7 +2153,7 @@ class Component extends DCLogic {
   }
   notes() { // [id, title, line, when, colour, icon, screen, extra state]
     const c = this.clsOf(1).find((x) => !x.full && !PAID[x.n]) || this.clsOf(1)[0]; const hrs = HOURS[1]; const cal = 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18';
-    return (COACH ? [
+    const S0 = this.state; return (S0.plan === 'normal' && !S0.finished ? [['wo', 'Your workout is ready', 'Come by whenever suits you.', 'Today', '#F0392B', 'M6.500 6.500v11M17.500 6.500v11M3 9.500v5M21 9.500v5M6.500 12h11', 'workout', {}]] : []).concat(COACH ? [
       ...(this.pt().wait.length ? [['new', 'Session needs a new time', 'Your trainer’s hours changed', 'Today', '#FF8A80', cal, 'pt', {}]] : []),
       ['msg', 'Message from ' + TRAINER, ((window.__coachMsgs || []).slice(-1)[0] || { t: 'Keep the same weight today.' }).t, 'Today', '#22D3EE', 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z', 'chat', { chatRead: true, chatFrom: 'notif' }],
       ['pt', 'Next trainer session', this.ptNext().replace(/^none/, 'None') + (this.pt().next.length ? ' with ' + TRAINER : ''), 'Today', '#F2B740', cal, 'pt', {}]
@@ -2424,8 +2424,8 @@ class Component extends DCLogic {
     const setsTotal = allSets.length;
     const nextTrainIdx = sched.findIndex((s, i) => i > TODAY && s !== 'Rest' && s !== 'Skipped');
 
-    const woStatus = S.finished ? 'Done' : S.started ? setsDone + ' of ' + setsTotal + ' sets' : S.plan === 'moved' ? 'Moved to tomorrow' : S.plan === 'skipped' ? 'Skipped' : 'Not started';
-    const woLabel = S.finished ? 'View Summary' : S.started ? 'Resume Workout' : S.plan === 'normal' ? 'Start Workout' : 'Start Anyway';
+    const woStatus = S.finished ? 'Done' : S.started ? setsDone + ' of ' + setsTotal + ' sets' : S.plan === 'moved' ? 'Moved to tomorrow' : S.plan === 'skipped' ? 'Day off' : 'Ready';
+    const woLabel = S.finished ? 'View Summary' : S.started ? 'Resume Workout' : S.plan === 'normal' ? 'Start Workout' : 'Start Workout';
     const homeWoLabel = S.finished ? 'View Summary' : S.started ? 'Resume Workout' : 'View Workout';
     const woAction = S.finished ? go('summary') : () => this.setState({ screen: 'session', started: true, plan: 'normal', editSched: false, startAt: S.startAt || Date.now() });
     const minutes = Math.round(setsTotal * 2.4);
@@ -2442,7 +2442,7 @@ class Component extends DCLogic {
       thumbs: list.slice(0, 5).map((e) => ({ src: exImg(e) })), more: list.length > 5 ? '+' + (list.length - 5) : ''
     } : {
       isPush: sessName === 'Push', isPull: sessName === 'Pull', isLeg: sessName === 'Leg',
-      label: 'Rest today', title: S.plan === 'moved' ? sessName + ' moved to tomorrow' : sessName + ' skipped',
+      label: 'Rest today', title: S.plan === 'moved' ? sessName + ' moved to tomorrow' : 'Taking it easy',
       meta: nextTrainIdx > -1 ? 'Next: ' + sched[nextTrainIdx] + ' on ' + DAYS[nextTrainIdx][0] + ' ' + DAYS[nextTrainIdx][1] : '',
       open: go('workout', { editSet: null }), active: false, canMove: false, changed: true, thumbs: [], more: ''
     };
@@ -2451,10 +2451,10 @@ class Component extends DCLogic {
     const order = hasWorkoutToday ? ['m1', 'm2', 'pre', 'wo', 'm4'] : ['m1', 'm2', 'pre', 'm4'];
     const segments = order.map((k) => ({ bg: (k === 'wo' ? workoutDone : S.logs[TODAY + '-' + k]) ? (k === 'wo' ? 'var(--wo)' : 'var(--diet)') : 'var(--sf2)' }));
     const doneCount = loggedCount + (workoutDone ? 1 : 0);
-    const progressNote = next ? 'Next: ' + next.slot + (hasWorkoutToday && !workoutDone ? ' · ' + sessName + ' after the pre-workout meal' : '') : (workoutDone || !hasWorkoutToday ? 'Everything for today is done.' : 'All meals eaten · ' + sessName + ' still to do');
+    const progressNote = next ? 'Next: ' + next.slot + (hasWorkoutToday && !workoutDone ? ' · ' + sessName + ' after the pre-workout meal' : '') : (workoutDone || !hasWorkoutToday ? 'Everything for today is done.' : 'All meals eaten · ' + sessName + ' is ready');
 
     const schedDays = DAYS.map((d, i) => ({
-      d: d[0], n: d[1], s: sched[i],
+      d: d[0], n: d[1], s: sched[i] === 'Skipped' ? 'Rest' : sched[i],
       bg: i === TODAY ? ACC : sched[i] === 'Rest' ? 'transparent' : 'var(--sf)',
       fg: i === TODAY ? 'var(--on)' : sched[i] === 'Rest' ? 'var(--mu)' : 'var(--ink)',
       border: i === TODAY ? ACC : 'var(--ln)'
@@ -2588,7 +2588,7 @@ class Component extends DCLogic {
       if (x.alt) changes.push({ text: e[1] + ' swapped for ' + x.name.toLowerCase() });
       sets[i].forEach((s, j) => { if (s.done && s.r < RMIN) changes.push({ text: x.short + ', set ' + (j + 1) + ': ' + s.r + ' reps (plan ' + RMIN + '–' + RMAX + ')' }); });
       const skipped = sets[i].filter((s) => !s.done).length;
-      if (skipped) changes.push({ text: x.short + ': ' + skipped + ' of ' + x.sets + ' sets skipped' });
+      if (skipped) changes.push({ text: x.short + ': ' + (x.sets - skipped) + ' of ' + x.sets + ' sets done' });
       const top = Math.max(0, ...sets[i].filter((s) => s.done).map((s) => s.w));
       if (!x.alt && top > e[3]) bests.push({ text: x.name + ' · ' + top + ' kg' });
     });
@@ -2620,7 +2620,7 @@ class Component extends DCLogic {
         return {
           img: x.img || exImg(e), name: x.name, op: d.length ? 1 : 0.4, sep: i === list.length - 1 ? 'transparent' : 'var(--ln)',
           setsTxt: d.length + '/' + x.sets + ' sets', top: top ? (top.w ? top.w + ' kg × ' + top.r : top.r + ' reps') : 'skipped', sub: d.length + '/' + x.sets + ' sets' + (top ? ' · best ' + (top.w ? top.w + ' kg × ' + top.r : top.r + ' reps') : ''),
-          delta: !d.length ? 'Skipped' : x.alt ? 'Swapped' : dw > 0 ? '+' + dw + ' kg' : dw < 0 ? dw + ' kg' : 'Same',
+          delta: !d.length ? 'Not today' : x.alt ? 'Swapped' : dw > 0 ? '+' + dw + ' kg' : dw < 0 ? dw + ' kg' : 'Same',
           dColor: d.length && dw > 0 ? '#4AD991' : 'var(--mu)', dBg: d.length && dw > 0 ? 'rgba(46,194,126,.12)' : 'var(--sf2)'
         };
       })
@@ -2678,7 +2678,7 @@ class Component extends DCLogic {
 
     // ---------- meals: day view, week plan, shopping, sheets ----------
     const md = S.mDay;
-    const wlabel = (d) => (sched[d] === 'Rest' ? 'Rest day' : sched[d] === 'Skipped' ? 'Workout skipped' : sched[d] + ' day');
+    const wlabel = (d) => (sched[d] === 'Rest' ? 'Rest day' : sched[d] === 'Skipped' ? 'Day off' : sched[d] + ' day');
     const dayMeals = dayMealsFor(md);
     const dayKcal = dayMeals.reduce((a, m) => a + m.kcal, 0);
     const dayMac = macros(SLOTS.reduce((a, s) => a.concat(ingsFor(md, s[0])), []));
@@ -2996,7 +2996,7 @@ class Component extends DCLogic {
       moveTomorrow: () => { this.setState({ plan: 'moved' }); this.say(sessName + ' moved to ' + DAYS[TODAY + 1][0] + ' ' + DAYS[TODAY + 1][1] + '. The rest of the week stays the same.'); },
       skipToday: () => this.setState({ skipSheet: true }),
       skipOpen: !!S.skipSheet, closeSkip: () => this.setState({ skipSheet: false }), skipName: sessName,
-      skipJustRest: () => { this.setState({ skipSheet: false, plan: 'skipped' }); this.say(sessName + ' skipped. Next up: ' + (TRAIN.length > 1 ? S.order[1] + ' on ' + DAYS[TRAIN[1]][0] + '.' : S.order[1] + ' next week.')); },
+      skipJustRest: () => { this.setState({ skipSheet: false, plan: 'skipped' }); this.say('No problem. Next up: ' + (TRAIN.length > 1 ? S.order[1] + ' on ' + DAYS[TRAIN[1]][0] + '.' : S.order[1] + ' next week.')); },
       skipOpts: S.order.slice(1, TRAIN.length).map((k, j) => { const di = TRAIN[j + 1]; const dl = DAYS[di][0] + ' ' + DAYS[di][1]; return {
         name: k, isPush: k === 'Push', isPull: k === 'Pull', isLeg: k === 'Leg', note: sessName + ' moves to ' + dl,
         pick: () => { const o = S.order.slice(); o[j + 1] = o[0]; o[0] = k; this.setState({ skipSheet: false, order: o, plan: 'normal', swapFrom: S.order.slice() }); this.say('Today is ' + k + ' now. ' + sessName + ' moved to ' + dl + '. Your week is updated.'); } }; }),
@@ -3077,7 +3077,7 @@ class Component extends DCLogic {
         const mus = {}; ['Push', 'Pull', 'Leg'].forEach((n) => MUSC_ALL[n].forEach((m) => { if (m !== 'Warm-up') mus[m] = mus[m] || 0; }));
         sIn.forEach((s) => MUSC_ALL[s.name].forEach((m, j) => { if (m !== 'Warm-up') mus[m] += SESS[s.name][j] ? SESS[s.name][j][2] : 0; }));
         const musTot = Object.values(mus).reduce((a, b) => a + b, 0) || 1;
-        const musLbl = (p) => p >= 25 ? ['Dominant', '#FF6554'] : p >= 15 ? ['Active', '#FFC94A'] : p >= 8 ? ['Moderate', '#4AD991'] : p >= 4 ? ['Low', '#60A5FA'] : ['Neglected', 'var(--mu)'];
+        const musLbl = (p) => p >= 25 ? ['Dominant', '#FF6554'] : p >= 15 ? ['Active', '#FFC94A'] : p >= 8 ? ['Moderate', '#4AD991'] : p >= 4 ? ['Low', '#60A5FA'] : ['Light', 'var(--mu)'];
         const musRows = Object.keys(mus).map((m) => ({ m, p: Math.round(mus[m] / musTot * 100) })).sort((a, b) => b.p - a.p).map((x) => { const L = musLbl(x.p); return { m: x.m, p: x.p + '%', w: Math.max(2, x.p * 2), lbl: L[0], c: L[1] }; });
         const musTop = sIn.length ? musRows[0].m + ' leads with ' + musRows[0].p : 'No sets logged ' + perName;
         // effort mix
@@ -3098,7 +3098,7 @@ class Component extends DCLogic {
           ['Power score', String(power), 'Your best set on the 4 main lifts (weight × reps), added up and divided by 10. Goes up as you get stronger.'],
           ['Power growth', prevVol ? (volIn >= prevVol ? '+' : '') + Math.round((volIn - prevVol) / prevVol * 100) + '%' : '—', 'Training volume ' + perName + ' compared with the period before.'],
           ['Consistency', Math.round(allSess.length / (wksSince * 3) * 100) + '%', 'Planned workouts you did since ' + fDM(PLAN_START) + ' (' + allSess.length + ' sessions).'],
-          ['30-day target', '12 workouts', 'Workouts your plan asks for in the next 30 days (3 a week).'],
+          ['Next 30 days', '12 workouts', 'What your plan has ready for you, 3 a week.'],
           ['Workouts a week', (allSess.length / wksSince).toFixed(1), 'Average since your plan started.'],
           ['Average set', LIFTS_AVG(), 'Typical weight × reps across your logged sets.'],
           ['Current streak', streakD + (streakD === 1 ? ' day' : ' days'), 'Days in a row with a workout. On a 3-day plan, weeks on plan says more: ' + planWeeksOk + (planWeeksOk === 1 ? ' week' : ' weeks') + ' with all 3 workouts.'],
@@ -3126,7 +3126,7 @@ class Component extends DCLogic {
         const avgM = [0, 1, 2].map((j) => fullDays.length ? fullDays.reduce((a, x) => a + x.e.m[j], 0) / fullDays.length : 0);
         const kT = TGT.k * (per === 'day' ? 1 : fd.length);
         const miss = fDue - fN;
-        const fdTitle = per === 'day' ? (miss > 0 ? miss + (miss === 1 ? ' meal' : ' meals') + ' not logged yet' : fN + ' of 4 meals logged') : miss > 0 ? fN + ' of ' + fDue + ' meals logged' : 'Every meal logged ' + perName;
+        const fdTitle = per === 'day' ? fN + ' of 4 meals logged' : miss > 0 ? fN + ' of ' + fDue + ' meals logged' : 'Every meal logged ' + perName;
         const dayK = per === 'day' ? (fd[0] ? fd[0].e.k : 0) : 0;
         const fdStats = per === 'day'
           ? [['Eaten', nf(dayK) + ' kcal'], ['Left', nf(Math.max(0, TGT.k - dayK)) + ' kcal'], ['Meals', fN + ' of 4']]
@@ -3135,7 +3135,7 @@ class Component extends DCLogic {
         const fdLine = per === 'day' ? 'Target ' + nf(TGT.k) + ' kcal from your plan, 2500 Cal Bulking.' : (fullDays0.length ? 'Counted over all ' + fullDays.length + ' finished days, logged or not. ' : 'First day of the week, so the average is today so far. ') + nf(fK) + ' kcal eaten of ' + nf(kT) + ' kcal planned so far.';
         // calorie bars
         const kDays = (per === 'day' ? (() => { const a = []; for (let k = 6; k >= 0; k--) a.push(dAdd(R0, -k)); return a; })() : dates).map((d) => { const e = eatDay(d); const fut = d > NOW0 || d < PLAN_START; const isT = same(d, NOW0);
-          return { h: e ? Math.min(100, Math.round(e.k / TGT.k * 78)) : 0, c: isT ? '#2EC27E' : e && e.n < 4 ? 'rgba(46,194,126,.38)' : 'rgba(46,194,126,.62)', d: per === 'month' ? (d.getDate() % 5 === 1 ? String(d.getDate()) : '') : WD3[d.getDay()].slice(0, 2), miss: !fut && !isT && e && e.n < 4 ? (4 - e.n) : '', track: fut ? 'rgba(255,255,255,.03)' : 'rgba(255,255,255,.07)' }; });
+          return { h: e ? Math.min(100, Math.round(e.k / TGT.k * 78)) : 0, c: isT ? '#2EC27E' : e && e.n < 4 ? 'rgba(46,194,126,.38)' : 'rgba(46,194,126,.62)', d: per === 'month' ? (d.getDate() % 5 === 1 ? String(d.getDate()) : '') : WD3[d.getDay()].slice(0, 2), miss: '', track: fut ? 'rgba(255,255,255,.03)' : 'rgba(255,255,255,.07)' }; });
         const kBarW = per === 'month' ? 6 : 22;
         // macros
         const mac = [['Protein', '#4AD991', 0, TGT.p], ['Carbs', '#60A5FA', 1, TGT.c], ['Fat', '#FFC94A', 2, TGT.f]].map((m) => { const v = per === 'day' ? (fd[0] ? fd[0].e.m[m[2]] : 0) : avgM[m[2]]; return { l: m[0], c: m[1], v: Math.round(v) + ' / ' + m[3] + ' g', pct: Math.min(100, Math.round(v / m[3] * 100)) }; });
@@ -3148,7 +3148,7 @@ class Component extends DCLogic {
         const sc = kBase / MICRO_KCAL;
         const micro = MICRO.map((g, gi) => { const k = 'mic' + gi; return { g: g[0], c: g[1], n: g[2].length + ' nutrients', open: isO(k) ? 'true' : 'false', openV: isO(k), rot: isO(k) ? 180 : 0, tog: tg(k), items: g[2].map((x) => ({ n: x[0], v: (x[1] * sc >= 100 ? Math.round(x[1] * sc) : +(x[1] * sc).toFixed(1)) + ' ' + x[2] })) }; });
         // meal timeline (days, newest first)
-        const tl = fd.slice().reverse().map((x) => ({ d: same(x.d, NOW0) ? 'Today' : fWDM(x.d), meta: x.e.n + ' of 4 meals · P ' + Math.round(x.e.m[0]) + ' · C ' + Math.round(x.e.m[1]) + ' · F ' + Math.round(x.e.m[2]), k: nf(x.e.k) + ' kcal', cal: Math.round(x.e.k / TGT.k * 100) + '%', pro: Math.round(x.e.m[0] / TGT.p * 100) + '%', miss: x.e.n < 4 && !same(x.d, NOW0) ? (4 - x.e.n) + ' not logged' : '' }));
+        const tl = fd.slice().reverse().map((x) => ({ d: same(x.d, NOW0) ? 'Today' : fWDM(x.d), meta: x.e.n + ' of 4 meals · P ' + Math.round(x.e.m[0]) + ' · C ' + Math.round(x.e.m[1]) + ' · F ' + Math.round(x.e.m[2]), k: nf(x.e.k) + ' kcal', cal: Math.round(x.e.k / TGT.k * 100) + '%', pro: Math.round(x.e.m[0] / TGT.p * 100) + '%', miss: '' }));
         const tlShown = isO('tlAll') ? tl : tl.slice(0, 3);
         // how meals felt + energy
         const FB = ['Great', 'Good', 'Okay', 'Hungry', 'Starving'];
@@ -3192,7 +3192,7 @@ class Component extends DCLogic {
         // ---------- plan ----------
         const daysLeft = Math.max(0, dDiff(NOW0, PLAN_END));
         const wkWoList = DAYS.map((dd, i) => [dd, i]).filter((x) => sched[x[1]] !== 'Rest').map((x) => { const i = x[1]; const n = sched[i]; const done = i < TODAY ? n !== 'Skipped' : i === TODAY ? S.finished : false; const st = n === 'Skipped' ? 'skip' : done ? 'done' : i === TODAY ? 'today' : i < TODAY ? 'miss' : 'up';
-          return { n: n === 'Skipped' ? 'Skipped' : n, day: i === TODAY ? 'Today' : WDFULL[(WEEK0.getDay() + i) % 7], isDone: st === 'done', notDone: st !== 'done', st: st === 'done' ? 'Done' : st === 'today' ? (S.started ? 'In progress' : 'Not started') : st === 'up' ? 'Coming up' : st === 'skip' ? 'Skipped' : 'Missed', bd: st === 'done' ? 'rgba(46,194,126,.35)' : st === 'today' ? 'rgba(240,57,43,.4)' : 'var(--ln)', bg: st === 'done' ? 'rgba(46,194,126,.07)' : st === 'today' ? 'rgba(240,57,43,.06)' : 'transparent', fg: st === 'done' ? '#4AD991' : st === 'today' ? '#FF6554' : 'var(--mu)', ring: st === 'today' ? '#FF6554' : 'rgba(255,255,255,.25)' }; });
+          return { n: n === 'Skipped' ? 'Day off' : n, day: i === TODAY ? 'Today' : WDFULL[(WEEK0.getDay() + i) % 7], isDone: st === 'done', notDone: st !== 'done', st: st === 'done' ? 'Done' : st === 'today' ? (S.started ? 'In progress' : 'Ready') : st === 'up' ? 'Coming up' : st === 'skip' ? 'No problem' : 'Rested', bd: st === 'done' ? 'rgba(46,194,126,.35)' : st === 'today' ? 'rgba(240,57,43,.4)' : 'var(--ln)', bg: st === 'done' ? 'rgba(46,194,126,.07)' : st === 'today' ? 'rgba(240,57,43,.06)' : 'transparent', fg: st === 'done' ? '#4AD991' : st === 'today' ? '#FF6554' : 'var(--mu)', ring: st === 'today' ? '#FF6554' : 'rgba(255,255,255,.25)' }; });
         const wkMissList = []; for (let i = 0; i <= TODAY; i++) { const dt = dAdd(WEEK0, i); const due = dueOn(dt); SLOTS.slice(0, due).forEach((sl) => { if (!S.logs[i + '-' + sl[0]]) wkMissList.push((i === TODAY ? 'Today' : WD3[dt.getDay()]) + ' · ' + sl[1]); }); }
         const segs = Array.from({ length: PW }, (_, i) => ({ c: i < PLAN_WEEK - 1 ? 'rgba(242,183,64,.55)' : i === PLAN_WEEK - 1 ? 'var(--brand)' : 'rgba(255,255,255,.14)' }));
         const ciDots = Array.from({ length: 9 }, (_, i) => ({ c: i < 1 ? 'var(--brand)' : 'rgba(255,255,255,.16)' }));
@@ -3207,32 +3207,35 @@ class Component extends DCLogic {
         const tiles = [
           { k: 'train', l: 'Training', c: '#FF6554', bg: 'rgba(240,57,43,.12)', ic: 'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12', v: upN + (upN === 1 ? ' lift up' : ' lifts up'), s: 'since last time · ' + allSess.length + ' sessions' },
           { k: 'food', l: 'Nutrition', c: '#2EC27E', bg: 'rgba(46,194,126,.14)', ic: 'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M18 21V3c-2 0-4 3-4 7s2 5 4 5', v: wkAvgK ? nf(wkAvgK) + ' kcal' : nf(dayK0()) + ' kcal', s: wkAvgK ? 'a day this week · target ' + nf(TGT.k) : 'today · target ' + nf(TGT.k) },
-          { k: 'body', l: 'Body', c: '#F472B6', bg: 'rgba(244,114,182,.14)', ic: 'M4 20h16V8a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4zM12 8l2 3', v: HW ? wNow.toFixed(1) + ' kg' : 'No weigh-in', s: !HW ? 'Log your first weight' : WH.length === 1 ? 'first weigh-in · today' : (wd >= 0 ? '+' : '') + wd + ' kg since start' },
+          { k: 'body', l: 'Body', c: '#F472B6', bg: 'rgba(244,114,182,.14)', ic: 'M4 20h16V8a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4zM12 8l2 3', v: HW ? wNow.toFixed(1) + ' kg' : 'No weigh-in', s: !HW ? 'Add one any time' : WH.length === 1 ? 'first weigh-in · today' : (wd >= 0 ? '+' : '') + wd + ' kg since start' },
           { k: 'habits', l: 'Habits', c: '#22D3EE', bg: 'rgba(34,211,238,.13)', ic: 'M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z', v: nf(water) + ' ml', s: 'water today · slept ' + hm(lastN.s[0]) }
         ].map((t) => Object.assign(t, { go: setTab(t.k) })).map((t) => DP || t.k !== 'food' ? t : Object.assign(t, { l: 'Food log', v: nf(flT[0]) + ' kcal', s: 'logged today', go: go('meals') }));
         function dayK0() { const e = eatDay(NOW0); return e ? e.k : 0; }
         const tabs = [['sum', 'Summary'], ['train', 'Training'], ['food', 'Nutrition'], ['body', 'Body'], ['habits', 'Habits'], ['plan', 'Plan']].filter((t) => DP || t[0] !== 'food').map((t) => { const on = tab === t[0]; return { l: t[1], on: on ? 'true' : 'false', bg: on ? 'var(--brand)' : 'var(--sf)', fg: on ? 'var(--dk)' : 'var(--mu2)', bd: on ? 'var(--brand)' : 'var(--ln)', pick: setTab(t[0]) }; });
         const wkMiss = sumWk.ml[1] - sumWk.ml[0];
-        const ans = { sum: !DP ? (wkWorkouts >= plannedWorkouts ? 'Every workout done' : (plannedWorkouts - wkWorkouts) + (plannedWorkouts - wkWorkouts === 1 ? ' workout to go' : ' workouts to go')) : wkMiss > 0 ? wkMiss + (wkMiss === 1 ? ' meal' : ' meals') + ' not logged yet' : 'On track this week' };
+        const ans = { sum: !DP ? (wkWorkouts >= plannedWorkouts ? 'Every workout done' : (plannedWorkouts - wkWorkouts) + (plannedWorkouts - wkWorkouts === 1 ? ' workout ready for you' : ' workouts ready for you')) : sumWk.ml[0] + (sumWk.ml[0] === 1 ? ' meal' : ' meals') + ' logged so far' };
         const toast = (m) => () => this.say(m);
         // ---------- Home encouragement (changes with what the user did) ----------
         const eve = new Date().getHours() >= 17 || new Date().getHours() < 5;
+        const face = COACH && S.plan === 'normal' ? (() => { const P = this.pt(), x = P.next[0]; return P.wait.length ? null : { o: x && x.o === 0 ? P.hr(x.h) : '', off: !P.day(0).h }; })() : null; // who is around today
         const cheer = (() => { const pT = sched[TODAY]; const planT = pT !== 'Rest' && pT !== 'Skipped';
           const lgT = !DP ? 0 : SLOTS.filter((sl) => S.logs[TODAY + '-' + sl[0]]).length; const dueT = DP ? dueOn(NOW0) : 0;
           const nextMiss = SLOTS.slice(0, dueT).find((sl) => !S.logs[TODAY + '-' + sl[0]]);
           const best = lifts.filter((l) => /^\+/.test(l.delta)).sort((a, b) => parseFloat(b.delta) - parseFloat(a.delta))[0];
           let h, s, e, m;
           if (DP && S.finished && lgT >= dueT) { m = 'great'; e = '\u{1F929}'; h = 'Great day!'; s = 'Workout done, every meal logged.'; }
-          else if (S.finished) { m = 'strong'; e = '\u{1F4AA}'; h = 'Beast mode: done'; s = sessName + ' done. ' + wkWorkouts + ' of 3 this week.'; }
-          else if (S.started) { m = 'fire'; e = '\u{1F525}'; h = 'You\u2019re on fire'; s = sessName + ' in progress. Finish strong.'; }
-          else if (pT === 'Skipped') { m = 'meh'; e = '\u{1F615}'; h = 'We missed you today'; s = 'Your next workout is waiting.'; }
-          else if (lgT === 0 && dueT >= 2) { m = 'meh'; e = '\u{1F615}'; h = 'No meals logged yet'; s = 'Log your next meal, it still counts.'; }
-          else if ((!DP || wkMiss <= 1) && wkWorkouts >= Math.min(2, plannedWorkouts)) { m = 'track'; e = '\u{1F44F}'; h = 'You\u2019re on track'; s = wkWorkouts + ' of 3 workouts' + (DP ? ', ' + sumWk.ml[0] + '/' + sumWk.ml[1] + ' meals.' : ' this week.'); }
-          else if (nextMiss) { m = 'almost'; e = '\u{1F642}'; h = 'Almost there today'; s = 'Log ' + nextMiss[1] + ' to stay on track.'; }
-          else if (planT) { m = 'sun'; e = eve ? '\u{1F319}' : '\u{2600}\u{FE0F}'; h = !eve ? 'New day, new reps' : 'Time to train'; s = sessName + ' is on today. Let\u2019s go.'; }
-          else { m = 'rest'; e = '\u{1F634}'; h = 'Rest day, well earned'; s = 'Muscles grow while you rest.'; }
+          else if (S.finished) { m = 'strong'; e = '\u{1F4AA}'; h = 'Beast mode: done'; s = sessName + ' done. That\u2019s ' + wkWorkouts + ' this week.'; }
+          else if (S.started) { m = 'fire'; e = '\u{1F525}'; h = 'You\u2019re on fire'; s = sessName + ' in progress. Enjoy it.'; }
+          else if (pT === 'Skipped') { m = 'rest'; e = '\u{1F60C}'; h = 'Taking it easy today'; s = 'The next one is ready when you are.'; }
+          else if (face && face.o) { m = 'sun'; e = '\u{1F91D}'; h = 'See you at ' + face.o; s = sessName + ' with your trainer.'; }
+          else if (face && face.off && planT) { m = 'almost'; e = '\u{1F60E}'; h = 'Your trainer is off today'; s = sessName + ' is ready if you\u2019re coming.'; }
+          else if (lgT === 0 && dueT >= 2) { m = 'almost'; e = '\u{1F642}'; h = 'Your meals are ready'; s = 'Log one whenever you like.'; }
+          else if ((!DP || wkMiss <= 1) && wkWorkouts >= Math.min(2, plannedWorkouts)) { m = 'track'; e = '\u{1F44F}'; h = 'Nice week so far'; s = wkWorkouts + (wkWorkouts === 1 ? ' workout' : ' workouts') + (DP ? ' and ' + sumWk.ml[0] + (sumWk.ml[0] === 1 ? ' meal' : ' meals') + ' in.' : ' in.'); }
+          else if (nextMiss) { m = 'almost'; e = '\u{1F642}'; h = 'Good day so far'; s = nextMiss[1] + ' is ready when you are.'; }
+          else if (planT) { m = 'sun'; e = eve ? '\u{1F319}' : '\u{2600}\u{FE0F}'; h = !eve ? 'New day, new reps' : 'Good time to train'; s = sessName + ' is ready when you are.'; }
+          else { m = 'rest'; e = '\u{1F634}'; h = 'Rest day, enjoy it'; s = 'Muscles grow while you rest.'; }
           const MOOD = {
-            great: ['#F2B740', '#FFC94A', 'Perfect day', 'cg-bounce', true],
+            great: ['#F2B740', '#FFC94A', 'Good day', 'cg-bounce', true],
             strong: ['#F0392B', '#FF7A45', 'Workout done', 'cg-flex', true],
             fire: ['#FF4D00', '#FFC94A', 'In progress', 'cg-flicker', true],
             track: ['#2EC27E', '#4AD991', 'This week', 'cg-clap', true],
@@ -3247,7 +3250,7 @@ class Component extends DCLogic {
         return {
           cheer, tabs, isSum: tab === 'sum', isTrain: tab === 'train', isFood: tab === 'food', isBody: tab === 'body', isHabits: tab === 'habits', isPlan: tab === 'plan', hasPer: tab === 'train' || tab === 'food', pers, perLbl, perSub, canPrev, canNext, prevOp: canPrev ? 1 : 0.3, nextOp: canNext ? 1 : 0.3, goPrev: () => { if (canPrev) this.setState({ pvOff: off - 1 }); }, goNext: () => { if (canNext) this.setState({ pvOff: off + 1 }); },
           // summary
-          sumTitle: ans.sum, wkWoList, wkWoHdr: wkWorkouts + ' of ' + plannedWorkouts + ' done', wkMlHdr: sumWk.ml[0] + ' of ' + sumWk.ml[1] + ' logged so far', wkMlPct: sumWk.ml[1] ? Math.round(sumWk.ml[0] / sumWk.ml[1] * 100) : 0, wkMiss: wkMissList.length ? 'Not logged: ' + wkMissList.slice(0, 2).join(', ') + (wkMissList.length > 2 ? ' and ' + (wkMissList.length - 2) + ' more' : '') : 'Every meal so far is logged.', wkMissFg: wkMissList.length ? '#FFC94A' : '#4AD991', wkRange: fDM(WEEK0) + ' – ' + fDM(dAdd(WEEK0, 6)), sumWo: sumWk.wo, sumMl: sumWk.ml[0] + ' of ' + sumWk.ml[1], tiles, goTrain: setTab('train'), goFood: setTab('food'), goPlan: setTab('plan'),
+          sumTitle: ans.sum, wkWoList, wkWoHdr: wkWorkouts + ' of ' + plannedWorkouts + ' done', wkMlHdr: sumWk.ml[0] + ' of ' + sumWk.ml[1] + ' logged so far', wkMlPct: sumWk.ml[1] ? Math.round(sumWk.ml[0] / sumWk.ml[1] * 100) : 0, wkMiss: wkMissList.length ? 'Add any time: ' + wkMissList.slice(0, 2).join(', ') + (wkMissList.length > 2 ? ' and ' + (wkMissList.length - 2) + ' more' : '') : 'Every meal so far is logged.', wkMissFg: wkMissList.length ? 'var(--mu)' : '#4AD991', wkRange: fDM(WEEK0) + ' – ' + fDM(dAdd(WEEK0, 6)), sumWo: sumWk.wo, sumMl: sumWk.ml[0] + ' of ' + sumWk.ml[1], tiles, goTrain: setTab('train'), goFood: setTab('food'), goPlan: setTab('plan'),
           planLeft: 'Week ' + PLAN_WEEK + ' of ' + PW, planDone: (PLAN_WEEK - 1) + (PLAN_WEEK - 1 === 1 ? ' week' : ' weeks') + ' completed', planDays: dDiff(dAdd(PLAN_END, 1 - PW * 7), NOW0) + ' days in', planWeek: PLAN_WEEK, segs, ciDone: '1 of 9 reviews done', ciNext: 'Diet · ' + fWDM(CI.d), ciDate: fWDM(CI.d), ciDays: CI.days + (CI.days === 1 ? ' day' : ' days'),
           // training
           trTitle, woStats, lifts: lifts.map((l) => Object.assign({}, l, { fg: /^\+/.test(l.delta) ? '#4AD991' : 'var(--mu)' })), cal, calHdr, isMonth: per === 'month', notMonth: per !== 'month', calW: per === 'month' ? 34 : 40,
@@ -3307,8 +3310,8 @@ class Component extends DCLogic {
           woDone: wkWorkouts, woOf: plannedWorkouts, mlDone, mlDue: Math.max(mlDue, mlDone), days, rows,
           spark, lastX: X(vals.length - 1), lastY: Y(vals[vals.length - 1]), goalY: Y(goal), wStart: start.toFixed(1), wGoal: goal.toFixed(1),
           wDelta: (dW >= 0 ? '+' : '') + dW + ' kg since ' + fDM(PLAN_START) + ' · ' + left + ' kg to goal',
-          a1: (() => { const miss = Math.max(mlDue, mlDone) - mlDone; return miss > 0 ? miss + (miss === 1 ? ' meal' : ' meals') + ' not logged yet' : 'On track this week'; })(),
-          a2: S.weight == null ? 'No weigh-in yet' : dW > 0 ? 'Heading to your goal' : dW === 0 ? 'Weight steady so far' : 'Weight down, goal is up',
+          a1: (() => { const miss = Math.max(mlDue, mlDone) - mlDone; return mlDone + (mlDone === 1 ? ' meal' : ' meals') + ' logged so far'; })(),
+          a2: S.weight == null ? 'No weigh-in yet' : dW > 0 ? 'Heading to your goal' : dW === 0 ? 'Weight steady so far' : 'Weight down a little',
           a3: (PW - PLAN_WEEK) + (PW - PLAN_WEEK === 1 ? ' week' : ' weeks') + ' to go',
           wNow: S.weight == null ? '–' : (+S.weight).toFixed(1), wU: S.weight == null ? '' : ' kg', wD: S.weight == null ? 'not logged yet' : vals.length < 2 ? 'first weigh-in' : (dW >= 0 ? '+' : '') + dW + ' since start',
           bestName: best ? best.name : '', bestDelta: best ? (best.delta === 'Same' ? 'Same' : best.delta) : '',
@@ -3408,8 +3411,8 @@ window.__role = (r) => {
   if (to) { COACH = to === 'pt'; PW = COACH ? 15 : 6; PLAN_WEEK = 4; PLAN_END = dAdd(WEEK0, PW * 7 - 22); MYPLAN = template('ppl'); setSessions(MYPLAN); window.__coachPlan(COACH); startMember(); }
 };
 </script>
-<script src="./coach-desk.js?v=20261227213403"></script>
-<script src="./coach.js?v=20261227213403"></script>
+<script src="./coach-desk.js?v=20261227213554"></script>
+<script src="./coach.js?v=20261227213554"></script>
 <script>if (document.documentElement.dataset.role === 'coach') window.__role('coach'); else if (COACH) startMember(); // the trainer's schedule is ready now
 (function () { var t = 0; function off() { clearTimeout(t); } // hold the logo on Home for a moment
   document.addEventListener('pointerdown', function (e) { off(); if (e.target.closest && e.target.closest('[data-hold=days]')) t = setTimeout(function () { window.__openDays && window.__openDays(); }, 550); });

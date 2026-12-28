@@ -131,7 +131,7 @@ const offT = [0, 1, 2, 3, 4, 5, 6].filter((o) => PT_CAL.TRAIN_ALL.indexOf((PT_CA
 const OFFWD = 5, SAT7 = [6, 0, 1, 2, 3, 4, 5]; // the coach's day off is Friday (the gym and other coaches work); the week starts on Saturday
 const noFri = (l) => { const f = (OFFWD - WDAY + 7) % 7; return l.map((o) => (o !== f ? o : [1, 2, 6, 3, 4, 5].map((k) => (o + k) % 7).find((q) => l.indexOf(q) < 0))).sort((a, b) => a - b); }; // sample sessions that would fall on the day off move to a free day
 const M0 = [
-  seedM('m1', 'Ahmed Sobhy', 'Build muscle', 27, 178, [70, 70.6, 75.5], 'w1', offT.map((o) => [o]), 4, 15, 1, BASE_K, null, [20, 30, 67], offT, 19, 2, 45, CI.days, '', { nx: 0, open: true, // trains with the coach every time; they book every time themselves
+  seedM('m1', 'Ahmed Sobhy', 'Build muscle', 27, 178, [70, 70.6, 75], 'w1', offT.map((o) => [o]), 4, 15, 1, BASE_K, null, [20, 30, 67], offT, 19, 2, 45, CI.days, '', { nx: 0, open: true, // trains with the coach every time; they book every time themselves
    
     notes: [['Form on the incline press is much better now.', -10]], msgs: [{ me: 1, t: 'Great work this week. Your lifts are moving up.' }, { me: 0, t: 'Thank you! The last set was tough.' }, { me: 1, t: 'That’s how it should feel. Keep the same weight today.' }], revs: [[-12, 70.2, 'Strong start. Calories stay the same.']] }),
   seedM('m2', 'Nour Samir', 'Lose fat', 31, 165, [74, 69.8, 64], 'w3', [[0], [2], [5]], 7, 12, 0.5, 1650, null, [6, 12, 17], [0, 2], 18, 2, 81, 5, 'Left knee pain. No deep squats or lunges.', { nx: 1,

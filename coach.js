@@ -196,7 +196,7 @@ const doc = () => { const c = cur(); return c.v === 'tpl' ? (c.k === 'wk' ? S.tw
 
 // ===== Members: sessions, needs, changes =====
 const wds = (m) => m.wk.days.reduce((a, d) => a.concat(d.wd), []);
-const dayOn = (m, o) => m.wk.days.findIndex((d) => d.wd.indexOf(((WDAY + o) % 7 + 7) % 7) > -1);
+const dayOn = (m, o) => (o < 0 && m.wd0 ? m.wd0 : m.wk.days.map((d) => d.wd)).findIndex((d) => d.indexOf(((WDAY + o) % 7 + 7) % 7) > -1);
 const iso = (o) => { const d = dAdd(NOW0, o); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 // The trainer's hours: the usual week in S.avail, and S.dh for one date that is different (null = off)
 const hoursOn = (o) => { const k = iso(o); return k in S.dh ? S.dh[k] : S.avail[((WDAY + o) % 7 + 7) % 7]; };
@@ -211,7 +211,7 @@ const justT = (m) => { // the one workout that was changed and could be sent for
 function sessOn(o) { // sessions on the day o days from today
   let l = [];
   S.m.forEach((m) => {
-    if (m.off.indexOf(((o % 7) + 7) % 7) < 0 || (m.fresh && o < 0) || (m.open && !o)) return;
+    if ((o < 0 && m.off0 || m.off).indexOf(((o % 7) + 7) % 7) < 0 || (m.fresh && o < 0) || (m.open && !o)) return;
     let n = 0; for (let k = 0; k < o; k++) if (m.off.indexOf(k % 7) > -1 && !(k === 0 && m.open) && !(k === 0 && stOf(m.id + '@' + iso(0), 0, m.h) !== 'next')) n++;
     if (o > m.ends) return;
     if (o >= 0 && n >= m.left && !S.ov[m.id + '@' + iso(o)]) return;
@@ -684,6 +684,15 @@ window.__coach = { show: () => { // a member who subscribed to the Online Plan o
   hrsT, hr: (h) => hr(h).replace(':00', ''), nowh: NOWH, week: () => S.avail,
   day: (o, skip) => ({ h: hoursOn(o), chg: iso(o) in S.dh, slots: slotsOn(o, 'm1', skip), free: freeOn(o, 'm1', skip) }),
   mine: () => { const m = M('m1'), l = []; for (let o = 0; o < 21; o++) l.push(...sessOn(o).filter((x) => x.m === 'm1' && (x.st === 'next' || x.st === 'wait'))); return { left: m.left, total: m.total, ends: m.ends, here: sessOn(0).some((x) => x.m === 'm1' && x.st === 'done'), next: l.filter((x) => x.st === 'next'), wait: l.filter((x) => x.st === 'wait') }; },
+  // The sample private member picks their own gym days. The usual hour is kept on every day the trainer is in with room; the other days wait for the member to book.
+  gymDays: (wd) => { const m = M('m1'), off = wd.map((d) => (d - WDAY + 7) % 7).sort((a, b) => a - b), old = m.off; if (!m.off0) { m.off0 = old; m.wd0 = m.wk.days.map((d) => d.wd.slice()); }
+    S.extra = S.extra.filter((x) => { const o = Math.round((new Date(x.iso.split('-')[0], x.iso.split('-')[1] - 1, x.iso.split('-')[2]) - NOW0) / 864e5); return x.m !== 'm1' || o < 1 || off.indexOf(o % 7) > -1; });
+    for (let o = 1; o < 21; o++) if (off.indexOf(o % 7) > -1 && old.indexOf(o % 7) < 0) { const id = 'm1@' + iso(o); if (freeOn(o, 'm1').indexOf(m.h) > -1) delete S.ov[id]; else S.ov[id] = 'gone'; }
+    m.off = off; const put = (w) => w.days.forEach((d, i) => { d.wd = off.filter((_, j) => (m.nx + j) % w.days.length === i).map((o) => (WDAY + o) % 7).sort(); }); put(m.wk); if (m.sent) { const a = JSON.parse(m.sent); put(a.wk); m.sent = JSON.stringify(a); }
+    return off.filter((o) => o && !sessOn(o).some((x) => x.m === 'm1')); },
+  gymMove: (a, b) => { const x = sessOn(a).find((q) => q.m === 'm1' && (q.st === 'next' || q.st === 'wait')); if (!x) return undefined; if (x.id[0] === 'x') S.extra = S.extra.filter((q) => q.id !== x.id); else S.ov[x.id] = 'gone';
+    if (freeOn(b, 'm1').indexOf(x.h) < 0) return null; S.extra.push({ id: 'x' + UID++, m: 'm1', iso: iso(b), h: x.h }); return x.h; },
+  gymAdd: (o) => { const h = M('m1').h; if (freeOn(o, 'm1').indexOf(h) < 0) return null; S.extra.push({ id: 'x' + UID++, m: 'm1', iso: iso(o), h }); return h; },
   book: (o, h, old) => { if (old) S.ov[old] = 'gone'; S.extra.push({ id: 'x' + UID++, m: 'm1', iso: iso(o), h }); },
   set: (k) => { const t = iso(0); S.extra = S.extra.filter((x) => !(x.m === 'm1' && x.iso === t)); delete S.dh[t]; if (k === 'booked' || k === 'moved') S.extra.push({ id: 'x' + UID++, m: 'm1', iso: t, h: 19 }); if (k === 'off') S.dh[t] = null; if (k === 'moved') S.dh[t] = [17, 19]; }, // one kind of day, for showing Home
  omar: () => { const m = JSON.parse(M('m1').sent); return m.diet.on; } };

@@ -71,10 +71,10 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
-<script>(function(){var V='20261228141331';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261228142824';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
 <!-- Start screen: Coach or Trainee. #member, #private and #workout-only open the member side directly, #coach the coach side. -->
-<link rel="stylesheet" href="./coach.css?v=20261228141331">
-<link rel="stylesheet" href="./coach-desk.css?v=20261228141331" media="(min-width:1024px)">
+<link rel="stylesheet" href="./coach.css?v=20261228142824">
+<link rel="stylesheet" href="./coach-desk.css?v=20261228142824" media="(min-width:1024px)">
 <style>
 #gate{position:fixed;inset:0;z-index:20;background:#0A0805;color:#fff;font-family:'DM Sans',-apple-system,sans-serif;display:none;overflow:hidden}
 html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visibility:hidden}
@@ -2044,6 +2044,7 @@ const PACKS = [[1, 900], [3, 2400], [6, 4200], [12, 7200]];
 const ONLINE = { price: 1500, kinds: [['wk', 'Workout plan'], ['diet', 'Diet plan'], ['both', 'Workout and diet plan']] }; // placeholder price for 3 months: 2 plans of 45 days
 const PAYS = ['Card', 'InstaPay', 'Reception'];
 const HOURS = [['Saturday to Thursday', 7, 24, [0, 1, 2, 3, 4, 6]], ['Friday', 13, 22, [5]]];
+const SOCIAL = { Facebook: 'https://www.facebook.com/SoulGymEgypt/', Instagram: 'https://www.instagram.com/soulgymegypt/' }; // the gym's own pages; one without a link only shows a message
 const GYM_TEL = '0100 000 0000';
 const OFFER = { packs: [6, 12], months: 1, days: 14 }; // placeholder renewal offer: free months on these packages; Home shows it in the last days of a membership
 const TRAINER = 'Ahmed Morghany', MEMBER = 'Ahmed Sobhy', TR1 = 'Coach ' + TRAINER.split(' ')[0]; // how members call the trainer
@@ -3121,7 +3122,7 @@ class Component extends DCLogic {
         ]]
       ].map((g) => ({ name: g[0], items: g[1].map((it, i) => ({ label: it[0], c: it[1], bg: it[1] + '22', icon: it[2], value: it[3], fg: it[5] || 'var(--ink)', chev: it[6] !== false,
         sep: i === g[1].length - 1 ? 'transparent' : 'var(--ln)', tap: it[4] || (() => this.say(it[0] + ' opens here.')) })) })),
-      moreSocial: [['Facebook', '#60A5FA', 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'], ['Instagram', '#F472B6', 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.400A4 4 0 1 1 12.600 8 4 4 0 0 1 16 11.400zM17.500 6.500h.01'], ['TikTok', 'var(--ink)', 'M9 12a4 4 0 1 0 4 4V3c.5 3 2.500 5 6 5'], ['YouTube', '#F87171', 'M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM10 9l5 3-5 3z']].map(([l, c, ic]) => ({ label: l, c, ic, tap: () => this.say('Opens Soul Gym on ' + l + '.') })),
+      moreSocial: [['Facebook', '#60A5FA', 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'], ['Instagram', '#F472B6', 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.400A4 4 0 1 1 12.600 8 4 4 0 0 1 16 11.400zM17.500 6.500h.01'], ['TikTok', 'var(--ink)', 'M9 12a4 4 0 1 0 4 4V3c.5 3 2.500 5 6 5'], ['YouTube', '#F87171', 'M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM10 9l5 3-5 3z']].map(([l, c, ic]) => ({ label: l, c, ic, tap: () => (SOCIAL[l] ? window.open(SOCIAL[l], '_blank', 'noopener') : this.say('Opens Soul Gym on ' + l + '.')) })),
       mealRows, loggedCount,
       isDayView: S.mView === 'day', isPlanView: S.mView === 'plan', isShopView: S.mView === 'shop',
       mTabs, dv, dvMac, dayMeals, weekDays, planDays, shop, kcalTarget: kcalPlan.toLocaleString('en-US'),
@@ -3581,8 +3582,8 @@ window.__role = (r) => {
   if (r === 'trainee') { OWN = newOwn(); setMode(true); window.__keepLog = 1; startMember(); window.__keepLog = 0; } else ptCal(); // Trainee always opens in private training; the switch on Home turns it off
 };
 </script>
-<script src="./coach-desk.js?v=20261228141331"></script>
-<script src="./coach.js?v=20261228141331"></script>
+<script src="./coach-desk.js?v=20261228142824"></script>
+<script src="./coach.js?v=20261228142824"></script>
 <script>if (document.documentElement.dataset.role === 'coach') window.__role('coach'); else if (COACH) startMember(); // the trainer's schedule is ready now
 (function () { var t = 0; function off() { clearTimeout(t); } // hold the logo on Home for a moment
   document.addEventListener('pointerdown', function (e) { off(); if (e.target.closest && e.target.closest('[data-hold=days]')) t = setTimeout(function () { window.__openDays && window.__openDays(); }, 550); });

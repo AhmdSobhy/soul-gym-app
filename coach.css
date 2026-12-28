@@ -232,3 +232,26 @@ html.sa #coach,html.sa #gate{bottom:auto;height:var(--fullh,100vh)}
 #coach .onc{border-color:rgba(34,211,238,.35)}
 #coach .b.cyb{background:#22D3EE;color:#04181C;border:0}
 #coach .seg button{white-space:nowrap}
+/* Home: the coach's day */
+#coach .dst{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-radius:18px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(135deg,#4A3510,#1F1708);overflow:hidden;flex:none}
+#coach .dst>button{display:flex;flex-direction:column;justify-content:center;gap:7px;padding:13px 15px;text-align:left;font-size:13px;font-weight:600;color:var(--mu2);min-height:82px}
+#coach .dst .cap{color:var(--mu2)}#coach .dst b{font-size:22px;line-height:1;color:var(--ink)}#coach .dst b.t{font-size:16px;line-height:1.2}
+#coach .dst .hrsb{border-left:1px solid rgba(255,255,255,.09);gap:4px}#coach .dst .lnk{margin:0;min-height:0;font-size:13px}
+#coach .nh{display:flex;align-items:center;gap:9px;padding:14px 14px 6px;flex-wrap:wrap}#coach .nh .mu{margin-left:auto}
+#coach .nh .tag{font-size:12.5px;font-weight:700;color:var(--brand);background:rgba(242,183,64,.14);padding:4px 10px;border-radius:99px;display:flex;align-items:center;gap:6px}
+#coach .live{border-color:rgba(74,217,145,.42);background:linear-gradient(180deg,rgba(46,194,126,.1),transparent 90px),var(--sf)}
+#coach .live .tag{color:#4AD991;background:rgba(46,194,126,.15)}#coach .live .tag i{width:7px;height:7px;border-radius:50%;background:#4AD991;animation:livep 1.8s ease-in-out infinite}
+@keyframes livep{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){#coach .live .tag i{animation:none}}
+#coach .nowc .row,#coach .slt .in .row{flex-wrap:wrap}#coach .nowc .row>.hdrow,#coach .slt .in .row>.hdrow{width:auto;flex:1 1 0;min-width:0}#coach .row>.al{flex:0 0 100%;padding-left:54px;margin-top:-6px;color:#FFB4AC;line-height:1.35}
+#coach .slt{position:relative}#coach .slt+.slt::before,#coach .slt+.row::before,#coach .row+.slt::before,#coach .nh+.slt::before{content:'';position:absolute;top:0;left:14px;right:14px;height:1px;background:var(--ln)}
+#coach .slt>.row{min-height:60px}#coach .slt>.row>.ic{transition:transform .16s;flex:none}#coach .slt.op>.row>.ic{transform:rotate(180deg)}
+#coach .tm1{width:54px;font-size:14.5px;font-weight:700;flex:none;white-space:nowrap}
+#coach .avs{display:flex;flex:none}#coach .avs .av+.av{margin-left:-13px}#coach .avs .av{background:color-mix(in srgb,var(--c) 22%,#14110B)}
+#coach .slt>.row .gr b{font-size:14.5px;display:block}
+#coach .slt .in{background:rgba(0,0,0,.25);border-top:1px solid var(--ln)}#coach .slt .in .row{min-height:56px}
+#coach .row.more{justify-content:center;gap:6px;color:var(--brand);font-weight:600;font-size:14px;min-height:48px}
+#coach .lateb{border-color:rgba(255,201,74,.35)}#coach .lateb .slt>.row small{color:#FFC94A}
+#coach .needc .nn{min-width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--brand);background:rgba(242,183,64,.14)}#coach .needc .gr b{font-size:16px}
+#coach .two .card b.gn{color:#4AD991}
+#coach button.nh{width:100%;padding:15px 14px;text-align:left}#coach .tomc.op button.nh .ic{transform:rotate(180deg)}#coach .tomc.op .nh{padding-bottom:12px}
+#coach .ct{font-size:19px;color:var(--ink)}#coach .cut{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}

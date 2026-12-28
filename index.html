@@ -72,16 +72,17 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
 <script>// A new version loads when the person leaves the app and comes back (also from the Home Screen), never while it is in use, and opens on the same side.
-(function(){var V='20261228220111';window.__siteVersion=V;var busy=0,away=1,used=0,st=sessionStorage;
-function chk(){if(busy||!away)return;away=0;used=0;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(!j||!j.v||j.v===V||used||document.visibilityState==='hidden')return;
-var k='tried-'+j.v,n=+st.getItem(k)||0;if(n>2)return;st.setItem(k,n+1);var s=document.documentElement.dataset.role;if(s==='coach'||s==='trainee')st.setItem('side',s);location.replace(location.pathname+'?v='+j.v+(n?'.'+n:'')+location.hash);}).catch(function(){busy=0;});}
+(function(){var V='20261228221701';window.__siteVersion=V;var busy=0,away=1,used=0,st=sessionStorage;
+var D0=new Date().toDateString();function side(){var s=document.documentElement.dataset.role;if(s==='coach'||s==='trainee')st.setItem('side',s);}
+function chk(){if(busy||!away)return;if(new Date().toDateString()!==D0&&document.visibilityState!=='hidden'){side();location.reload();return;}away=0;used=0; /* a new day starts fresh */busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(!j||!j.v||j.v===V||used||document.visibilityState==='hidden')return;
+var k='tried-'+j.v,n=+st.getItem(k)||0;if(n>2)return;st.setItem(k,n+1);side();location.replace(location.pathname+'?v='+j.v+(n?'.'+n:'')+location.hash);}).catch(function(){busy=0;});}
 function left(){away=1;}
 chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();else left();});
 window.addEventListener('pagehide',left);window.addEventListener('pageshow',chk);window.addEventListener('blur',left);window.addEventListener('focus',chk);
 ['pointerdown','keydown'].forEach(function(e){document.addEventListener(e,function(){used=1;},true);});})();</script>
 <!-- Start screen: Coach or Trainee. #member, #private and #workout-only open the member side directly, #coach the coach side. -->
-<link rel="stylesheet" href="./coach.css?v=20261228220111">
-<link rel="stylesheet" href="./coach-desk.css?v=20261228220111" media="(min-width:1024px)">
+<link rel="stylesheet" href="./coach.css?v=20261228221701">
+<link rel="stylesheet" href="./coach-desk.css?v=20261228221701" media="(min-width:1024px)">
 <style>
 #gate{position:fixed;inset:0;z-index:20;background:#0A0805;color:#fff;font-family:'DM Sans',-apple-system,sans-serif;display:none;overflow:hidden}
 html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visibility:hidden}
@@ -2006,7 +2007,7 @@ function initLogs() {
   const lg = (id) => ({ kcal: dishKcal(id), changed: false, mac: macros(dishIngs(id).map((g) => ({ key: g[0], amt: g[1] }))) });
   for (let d = 0; d < TODAY; d++) SLOTS.filter((s) => !COACH || TODAY - d > 2 || s[0] === 'm1').forEach((s) => { // the private member logs less lately, which the trainer sees
     logs[d + '-' + s[0]] = lg(ROT[s[0]][d]); });
-  logs[TODAY + '-m1'] = lg(ROT.m1[TODAY]);
+  SLOTS.filter((s) => s[0] === 'm1' || clockNow().getHours() >= +s[2].slice(0, 2) + 5).forEach((s) => { logs[TODAY + '-' + s[0]] = lg(ROT[s[0]][TODAY]); }); // today: breakfast, and what the day has long passed
   return logs;
 }
 // Push Pull Legs plan: [name, short, sets, kg, step, alternatives [name, kg], video thumbnail]
@@ -2103,7 +2104,7 @@ const GYM_ADDR = '55 El Moltaqa El Araby St., Sheraton, Heliopolis', GYM_MAP = '
 const GYM_TEL = '0127 909 0098'; // from a business directory, not confirmed as the gym's
 const OFFER = { packs: [6, 12], months: 1, days: 14 }; // placeholder renewal offer: free months on these packages; Home shows it in the last days of a membership
 const OFFER_T = OFFER.months + ' month free on ' + OFFER.packs.join(' or ') + ' months';
-const TRAINER = 'Ahmed Morghany', MEMBER = 'Ahmed Sobhy', TR1 = 'Coach ' + TRAINER.split(' ')[0]; // how members call the trainer
+const TRAINER = 'Ahmed Marghany', MEMBER = 'Ahmed Sobhy', TR1 = 'Coach ' + TRAINER.split(' ')[0]; // how members call the trainer
 const TRAINER_PIC = './img/trainer.jpg'; // the trainer's photo, square. Empty: their initials show everywhere instead
 const TR_INI = TRAINER_PIC ? '' : TRAINER.split(' ').map((w) => w[0]).join(''), TR_BG = TRAINER_PIC ? 'url(' + TRAINER_PIC + ') center / cover' : 'linear-gradient(135deg, #4A3510 0%, #14110B 100%)';
 // The gym's coaches, suggested to a member without one (owner, 28 December). The first is the real coach; the rest are placeholder names, hours and words, with a placeholder picture (coPic) until the gym sends photos.
@@ -2111,10 +2112,10 @@ const TR_INI = TRAINER_PIC ? '' : TRAINER.split(' ').map((w) => w[0]).join(''), 
 const coPic = (c) => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + c + '" stop-opacity=".42"/><stop offset="1" stop-color="#14110B"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="' + c + '"/><stop offset="1" stop-color="' + c + '" stop-opacity=".35"/></linearGradient></defs><rect width="24" height="24" fill="url(#b)"/><g fill="url(#f)"><circle cx="12" cy="9.6" r="4.3"/><path d="M3.6 24a8.4 8.4 0 0 1 16.8 0z"/></g></svg>').replace(/'/g, '%27') + '")'; // bust in the style of Lucide's user-round
 const COACHES = [
   { n: TRAINER.split(' ')[0], pic: TRAINER_PIC, c: '#F2B740', r: 'Fitness Manager', sp: ['Build muscle', 'Strength', 'Diet plans'], t: 'Leads the coaching team. Plans your workout and your food, and trains with you.' },
-  { n: 'Ramy', c: '#60A5FA', r: 'Strength coach', sp: ['Strength', 'Powerlifting', 'Technique'], t: 'For lifting heavier with clean form, one step at a time.', h: [7, 13], off: 5 },
-  { n: 'Ziad', c: '#4AD991', r: 'Personal coach', sp: ['Lose fat', 'Tone up', 'Beginners'], t: 'A calm start for anyone new to the gym.', h: [9, 15], off: 5 },
-  { n: 'Dalia', c: '#F472B6', r: 'Fitness coach', sp: ['Get fitter', 'Conditioning', 'Boxing'], t: 'Fast sessions that build stamina.', h: [16, 23], off: 0 },
-  { n: 'Malak', c: '#A78BFA', r: 'Mobility coach', sp: ['Mobility', 'Posture', 'Back care'], t: 'Move better and feel lighter after a day at a desk.', h: [10, 17], off: 6 },
+  { n: 'Ramy', c: '#60A5FA', r: 'Strength coach', sp: ['Strength', 'Powerlifting', 'Technique'], t: 'For lifting heavier with clean form, one step at a time.', h: [7, 13], off: 1, fri: [13, 18] },
+  { n: 'Ziad', c: '#4AD991', r: 'Personal coach', sp: ['Lose fat', 'Tone up', 'Beginners'], t: 'A calm start for anyone new to the gym.', h: [9, 15], off: 3, fri: [13, 18] },
+  { n: 'Dalia', c: '#F472B6', r: 'Fitness coach', sp: ['Get fitter', 'Conditioning', 'Boxing'], t: 'Fast sessions that build stamina.', h: [16, 23], off: 0, fri: [16, 22] },
+  { n: 'Malak', c: '#A78BFA', r: 'Mobility coach', sp: ['Mobility', 'Posture', 'Back care'], t: 'Move better and feel lighter after a day at a desk.', h: [10, 17], off: 6, fri: [13, 19] },
   { n: 'Karim', c: '#FF8A3D', r: 'Personal coach', sp: ['Build muscle', 'Lose fat', 'Machines'], t: 'Knows every machine here and what it does for you.', h: [14, 21], off: 2 }
 ];
 function fEnd(d) { return fDM(d) + (dDiff(NOW0, d) > 300 ? ' ' + d.getFullYear() : ''); } // year only when far away
@@ -2134,18 +2135,18 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const WD3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const WDFULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 // The demo clock: the real time, but it stops at 6:24 PM, in the middle of the trainer's 5 to 10 PM, so an evening visit always has sessions behind and ahead
-const clockNow = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes() > 1104 ? new Date(n.getFullYear(), n.getMonth(), n.getDate(), 18, 24) : n; };
+const clockNow = () => new Date(); // the real time, on both sides
 const NOW0 = (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
 function dAdd(d, k) { const x = new Date(d); x.setDate(x.getDate() + k); return x; }
 function dDiff(a, b) { return Math.round((b - a) / 864e5); }
 function fDM(d) { return d.getDate() + ' ' + MON3[d.getMonth()]; }
 function fWDM(d) { return WD3[d.getDay()] + ' ' + fDM(d); }
-const WDAY = NOW0.getDay(); let TODAY = 2; // TODAY is the place of today in the plan week: the week starts on the weekday the plan started, so the sample member is always on day 3. WDAY is the weekday, 0 is Sunday
+const WDAY = NOW0.getDay(); let TODAY = (WDAY + 1) % 7; // TODAY is the place of today in the week, which starts on Saturday (0) and ends on Friday (6). WDAY is the weekday, 0 is Sunday
 let WEEK0 = dAdd(NOW0, -TODAY);
 const weekOf = (w) => [0, 1, 2, 3, 4, 5, 6].map((i) => { const d = dAdd(w, i); return [WD3[d.getDay()], String(d.getDate()), MON3[d.getMonth()]]; });
 let DAYS = weekOf(WEEK0);
-// 3 training days a week, placed so today is always a training day
-let TRAIN_ALL = [0, 2, 4];
+// 3 training days a week, placed so today is a training day; never Friday, the coach's day off
+let TRAIN_ALL = TODAY % 2 ? [1, 3, 5] : [0, 2, 4];
 const planDay = (d) => ((dDiff(WEEK0, d) % 7) + 7) % 7; // place of any date in its plan week
 let PASTT = TRAIN_ALL.filter((d) => d < TODAY);
 let TRAIN = TRAIN_ALL.filter((d) => d >= TODAY);
@@ -2263,13 +2264,13 @@ function readyOwn(p) {
   const w = p === 'full' ? [{ n: 'Full Body', ex: ['Push0', 'Pull0', 'Push4', 'Leg2', 'Leg3', 'Pull5'].map((id) => ({ id, sets: 3 })) }] : (() => { const t = template(p); return Object.keys(t).map((n) => ({ n, ex: t[n] })); })();
   const d = ownDays(w.length); return { w: w.map((x, i) => Object.assign(x, { days: d[i] })), weeks: 6 };
 }
-const ownOn = (o) => OWN.w.find((w) => w.days.includes((WDAY + o) % 7)); // the workout on a day, counted from today
-const ownOrder = () => TRAIN.map((o) => ownOn(o).n);
+const ownOn = (o) => OWN.w.find((w) => w.days.includes((WDAY + o + 7) % 7)); // the workout on a day, counted from today
+const ownOrder = () => TRAIN.concat(TRAIN_ALL.filter((i) => i < TODAY)).map((i) => ownOn(i - TODAY).n); // this week first, then the days that come again next week
 function clearSess() { [SESS, MUSC_ALL].forEach((o) => Object.keys(o).forEach((k) => { delete o[k]; })); }
 function applyOwn() { // the plan starts today, with nothing behind it
-  TODAY = 0; WEEK0 = PLAN_START = NOW0; DAYS = weekOf(NOW0); PASTT = []; PAST_SESS = []; PASTS = []; clearSess();
+  ({ TODAY, WEEK0, DAYS } = PT_CAL); PLAN_START = NOW0; PASTT = []; PAST_SESS = []; PASTS = []; clearSess();
   OWN.w.forEach((w) => { SESS[w.n] = w.ex.map((x) => { const e = LIB[x.id].e.slice(); e[2] = x.sets; e[9] = true; return e; }); MUSC_ALL[w.n] = w.ex.map((x) => LIB[x.id].m); });
-  TRAIN_ALL = TRAIN = [0, 1, 2, 3, 4, 5, 6].filter(ownOn); PW = OWN.weeks; PLAN_WEEK = 1; PLAN_END = OWN.end || dAdd(NOW0, PW * 7 - 1);
+  TRAIN_ALL = [0, 1, 2, 3, 4, 5, 6].filter((i) => ownOn(i - TODAY)); TRAIN = TRAIN_ALL.filter((i) => i >= TODAY); PW = OWN.weeks; PLAN_WEEK = 1; PLAN_END = OWN.end || dAdd(NOW0, PW * 7 - 1);
 }
 // Private training: the member picks the gym days (owner, 28 December); the coach decides what is in each workout.
 // GYM_DAYS: the weekdays picked, null until changed. PT_WEEK: the workouts still to come this week { t places in the week, o workout names in order }, after a change.
@@ -2362,7 +2363,7 @@ class Component extends DCLogic {
     return t.slice(0, 3).map((c) => ({ t: c.t.replace(':00', ''), n: c.n + (c.k ? ' tomorrow' : ''), c: c.c, s: c.s.split(' · ').pop(), fg: c.on ? '#B9A3FB' : 'var(--mu)' }));
   }
   coachVals(go, scr) { // Member: Train Private, one card on Home, then what private training gives, the coaches, and a page for each
-    const S = this.state, C = window.__coach, P = (h) => (C ? C.hrsT(h) : ''), week = (c, i) => (i ? [0, 1, 2, 3, 4, 5, 6].map((d) => (d === c.off ? null : c.h)) : C ? C.week() : [0, 1, 2, 3, 4, 5, 6].map(() => null));
+    const S = this.state, C = window.__coach, P = (h) => (C ? C.hrsT(h) : ''), week = (c, i) => (i ? [0, 1, 2, 3, 4, 5, 6].map((d) => (d === c.off ? null : d === 5 && c.fri ? c.fri : c.h)) : C ? C.week() : [0, 1, 2, 3, 4, 5, 6].map(() => null));
     const L = COACHES.map((c, i) => { const w = week(c, i), a = w[NOW0.getDay()];
       return { n: 'Coach ' + c.n, f: c.n, r: c.r, sp: c.sp.slice(0, 2).join(' · '), bg: (c.pic ? 'url(' + c.pic + ')' : coPic(c.c)) + ' center / cover', now: a ? 'In today, ' + P(a) : 'Off today', nowC: a ? '#4AD991' : 'var(--mu)', tap: go('coach1', { coI: i, coFrom: scr === 'coaches' ? 'coaches' : 'today' }) }; });
     const i = S.coI, c = COACHES[i], w = week(c, i), asked = S.askCoach === i + 1, first = 'Coach ' + c.n;
@@ -2401,8 +2402,8 @@ class Component extends DCLogic {
     const nx = P.next.find((x) => x.o > 0 || !S.finished), rev = CI.days <= 2 ? chip('Review ' + (CI.days ? 'in ' + CI.days + (CI.days === 1 ? ' day' : ' days') : 'today'), 'n') : null, train = S.plan === 'normal' && !S.finished && (TRAIN[0] === TODAY || !!S.alt);
     if (P.here && !S.finished) return F({ l: 'With ' + TR1, v: 'You’re checked in', bd: 'rgba(242,183,64,.45)', chips: [chip(P.left + (P.left === 1 ? ' session left' : ' sessions left'), 'g')], tap: go('pt') });
     if (nx && nx.o === 0) return F({ l: 'Your session today', v: P.hr(nx.h), bd: 'rgba(242,183,64,.45)', chips: [chip('With ' + TR1, 'g')], tap: go('pt') });
-    if (train && T.h && T.h[1] > P.now) return F({ l: T.chg ? TR1 + '’s new hours' : TR1 + ' is in today', icon: CLK, v: P.hrsT(T.h), chips: [!P.left ? chip('No sessions left', 'n') : T.free.length ? chip('Book a Time', 'b') : chip('Fully booked', 'n'), rev], tap: !P.left ? go('chat', { chatRead: true, chatFrom: 'today' }) : T.free.length ? open(0) : go('pt') });
-    if (train) { let k = 1; while (k < 7 && !P.day(k).h) k++; const B = P.day(k); return F({ l: TR1, icon: CLK, c: 'var(--ink)', v: T.h ? 'Done for today' : 'Off today', chips: B.h ? [chip('Back ' + (k === 1 ? 'tomorrow' : WD3[(WDAY + k) % 7]) + ', ' + P.hr(B.h[0]), 'g')] : [], tap: go('pt') }); }
+    if (train && T.h && T.h[1] - 1 >= P.now) return F({ l: T.chg ? TR1 + '’s new hours' : TR1 + ' is in today', icon: CLK, v: P.hrsT(T.h), chips: [!P.left ? chip('No sessions left', 'n') : T.free.length ? chip('Book a Time', 'b') : chip('Fully booked', 'n'), rev], tap: !P.left ? go('chat', { chatRead: true, chatFrom: 'today' }) : T.free.length ? open(0) : go('pt') });
+    if (train && !(T.h && P.left)) { let k = 1; while (k < 7 && !P.day(k).h) k++; const B = P.day(k); return F({ l: TR1, icon: CLK, c: 'var(--ink)', v: T.h ? 'Done for today' : 'Off today', chips: B.h ? [chip('Back ' + (k === 1 ? 'tomorrow' : WD3[(WDAY + k) % 7]) + ', ' + P.hr(B.h[0]), 'g')] : [], tap: go('pt') }); }
     if (!nx && P.left) { const g = TRAIN.find((d) => d > TODAY), o = g != null && P.day(g - TODAY).free.length ? g - TODAY : first(1); return F({ l: 'Next with ' + TR1, v: 'Pick your time', chips: [chip('Book a Time', 'b'), rev], tap: open(o) }); }
     return F({ l: 'Next with ' + TR1, v: nx ? this.ptWhen(nx) : 'Not booked', s: nx ? P.hr(nx.h) : '', chips: [chip(P.left + ' sessions left', 'g'), rev], tap: go('pt') });
   }
@@ -2482,10 +2483,10 @@ class Component extends DCLogic {
       progH: names ? 'My workouts' : 'My plan', progName: names || 'Add Workout', progSub: names ? 'Week ' + PLAN_WEEK + ' of ' + PW + ' · ends ' + fDM(PLAN_END) : 'Pick the machines, the sets and the days', progB: names ? 'Edit' : 'Add',
       readyRows: READY.map((t, i) => ({ l: t[1], s: t[2], sep: i ? 'var(--ln)' : 'transparent', tap: () => { OWN = readyOwn(t[0]); this.commitOwn({ screen: 'mine' }, t[1] + ' is yours. Change anything you like.'); } })),
       // the list
-      mnWeek: [0, 1, 2, 3, 4, 5, 6].map((o) => { const w = ownOn(o), d = (WDAY + o) % 7; return { d: o ? WD3[d] : 'Today', n: dAdd(NOW0, o).getDate(), w: w ? w.n : 'Rest', aria: WDFULL[d] + ', ' + (w ? w.n : 'rest'), bg: w ? 'rgba(240,57,43,.12)' : 'transparent', bd: w ? 'rgba(240,57,43,.45)' : 'var(--ln)', fg: w ? '#FF6554' : 'var(--mu)', tap: () => { if (!busy()) this.setState({ dayS: o }); } }; }),
+      mnWeek: [0, 1, 2, 3, 4, 5, 6].map((i) => { const o = (i - TODAY + 7) % 7, w = ownOn(o), d = (WDAY + o) % 7; return { d: o ? WD3[d] : 'Today', n: dAdd(WEEK0, i).getDate(), w: w ? w.n : 'Rest', aria: WDFULL[d] + ', ' + (w ? w.n : 'rest'), bg: w ? 'rgba(240,57,43,.12)' : 'transparent', bd: w ? 'rgba(240,57,43,.45)' : 'var(--ln)', fg: w ? '#FF6554' : 'var(--mu)', tap: () => { if (!busy()) this.setState({ dayS: o }); } }; }),
       mnRows: OWN.w.map((w, i) => ({ ...dayIcon(w.n), n: w.n, s: days(w) + ' · ' + nEx(w.ex.length), sep: i ? 'var(--ln)' : 'transparent', tap: () => { if (!busy()) this.editOwn(i); } })),
-      mnAdd: () => { if (!busy()) this.editOwn(-1); }, mnSub: OWN.w.length === 1 ? 'One workout, ' + TRAIN.length + (TRAIN.length === 1 ? ' day a week' : ' days a week') : OWN.w.length + ' workouts, ' + TRAIN.length + (TRAIN.length === 1 ? ' day a week' : ' days a week'),
-      mnGo: TRAIN[0] === 0 && !S.finished ? 'Go to Today\u2019s Workout' : 'Done', mnDone: go('workout', { woFocus: false }),
+      mnAdd: () => { if (!busy()) this.editOwn(-1); }, mnSub: OWN.w.length === 1 ? 'One workout, ' + TRAIN_ALL.length + (TRAIN_ALL.length === 1 ? ' day a week' : ' days a week') : OWN.w.length + ' workouts, ' + TRAIN_ALL.length + (TRAIN_ALL.length === 1 ? ' day a week' : ' days a week'),
+      mnGo: TRAIN[0] === TODAY && !S.finished ? 'Go to Today\u2019s Workout' : 'Done', mnDone: go('workout', { woFocus: false }),
       bWeeks: this.weekChips(OWN.weeks, 'var(--wo)', (n) => { OWN.weeks = n; delete OWN.end; PW = n; PLAN_END = dAdd(NOW0, n * 7 - 1); this.setState({}); }), bWeeksEnd: 'Ends ' + fWDM(PLAN_END),
       dsOpen: D != null, dsClose: () => this.setState({ dayS: null }), dsT: D == null ? '' : D ? WDFULL[(WDAY + D) % 7] : 'Today',
       dsRows: D == null ? [] : OWN.w.concat([null]).map((w) => { const d = (WDAY + D) % 7, on = (ownOn(D) || null) === w; return { l: w ? w.n : 'Rest', on: on ? 'true' : 'false', bd: on ? 'var(--ac)' : 'var(--ln)', bg: on ? 'var(--acs)' : 'var(--bg)', tap: () => { OWN.w.forEach((x) => { x.days = x.days.filter((y) => y !== d); }); if (w) w.days = w.days.concat([d]); this.commitOwn({}); } }; }),
@@ -2494,7 +2495,7 @@ class Component extends DCLogic {
       bPick: B.today && OWN.w.length > 1, bPicks: OWN.w.map((w) => Object.assign({ l: w.n, tap: () => up({ n: w.n, ex: w.ex, base: w.ex }) }, pill(B.n === w.n))),
       bHas: L.length > 0, bCount: nEx(L.length) + ' · about ' + Math.round(L.reduce((a, x) => a + x.sets, 0) * 2.4) + ' min',
       bRows: L.map((x, i) => { const sets = (n) => () => setL(L.map((y, j) => j === i ? { id: y.id, sets: Math.max(1, Math.min(8, y.sets + n)) } : y)); return { n: LIB[x.id].e[0], img: exImg(LIB[x.id].e), sets: x.sets, u: x.sets === 1 ? 'set' : 'sets', dn: sets(-1), up: sets(1), x: () => setL(L.filter((_, j) => j !== i)) }; }),
-      bDays: [0, 1, 2, 3, 4, 5, 6].map((o) => { const d = (WDAY + o) % 7, on = B.days.includes(d), t = ownOn(o), other = !on && t && OWN.w.indexOf(t) !== B.i ? t.n : ''; return Object.assign({ l: WD3[d], s: other || (o ? '' : 'Today'), aria: WDFULL[d] + (other ? ', now ' + other : ''), tap: () => up({ days: on ? B.days.filter((x) => x !== d) : B.days.concat([d]) }) }, pill(on)); }),
+      bDays: [0, 1, 2, 3, 4, 5, 6].map((i) => { const o = (i - TODAY + 7) % 7, d = (WDAY + o) % 7, on = B.days.includes(d), t = ownOn(o), other = !on && t && OWN.w.indexOf(t) !== B.i ? t.n : ''; return Object.assign({ l: WD3[d], s: other || (o ? '' : 'Today'), aria: WDFULL[d] + (other ? ', now ' + other : ''), tap: () => up({ days: on ? B.days.filter((x) => x !== d) : B.days.concat([d]) }) }, pill(on)); }),
       bDaysS: B.days.length === 7 ? 'Every day' : B.days.length + (B.days.length === 1 ? ' day a week' : ' days a week'), bAll: B.days.length < 7 ? 'Every Day' : 'Clear', bAllGo: () => up({ days: B.days.length < 7 ? [0, 1, 2, 3, 4, 5, 6] : [] }),
       bOld: !B.today && B.i >= 0, bDel: () => { const n = OWN.w[B.i].n; OWN.w = OWN.w.filter((_, i) => i !== B.i); this.commitOwn({ screen: OWN.w.length ? 'mine' : 'workout' }, n + ' removed.'); },
       bDay: B.n.trim() || 'your workout', libOpen: !!S.lib, libShow: () => this.setState({ lib: L.map((x) => x.id), libQ: '', libG: 'All' }), libClose: () => this.setState({ lib: null }), libQ: S.libQ, libInput: (e) => this.setState({ libQ: e.target.value }),
@@ -2517,7 +2518,7 @@ class Component extends DCLogic {
     const hits = MACHINES.map((x, i) => ({ x, i })).filter(({ x }) => (S.gGrp === 'All' || x[2].split(' ').includes(S.gGrp)) && (!q || [x[0], x[1], x[2], x[4], x[5]].join(' ').toLowerCase().includes(q)));
     return {
       isGear: scr === 'gear' || scr === 'pick', gTitle: scr === 'pick' ? (S.started ? 'Next Machine' : 'Pick a Machine') : 'Gym machines', gBackL: scr === 'pick' && S.started ? 'Session' : 'Workout', isMach: scr === 'mach',
-      canFree: !COACH && !S.started && !S.finished && !S.woFocus, altOn: !!S.alt && TRAIN.length > 0, altOff: !S.alt, dropAlt: () => { this.setState({ alt: null, ovOpen: null }); this.say('Back to your plan.'); },
+      canFree: !COACH && !S.started && !S.finished && !S.woFocus, altOn: !!S.alt && TRAIN_ALL.length > 0, altOff: !S.alt, dropAlt: () => { this.setState({ alt: null, ovOpen: null }); this.say('Back to your plan.'); },
       goFree: () => { this.woY = top(); this.setState({ screen: 'pick', gGrp: 'All', gQ: '' }); },
       fpOpen: !!S.fp, fpClose: () => this.setState({ fp: null }), fp: !S.fp ? {} : (() => { const F = S.fp, M1 = MACHINES[F.i], n = (v) => () => this.setState({ fp: { i: F.i, sets: Math.max(1, Math.min(8, F.sets + v)) } });
         return { n: M1[0], ar: M1[1], m: M1[4], img: imgSrc(M1[3]), sets: F.sets, u: F.sets === 1 ? 'set' : 'sets', dn: n(-1), up: n(1), go: () => { const x = machEx(F.i, F.sets), on = S.started && S.alt; // starts Free Mode, or adds the next machine to it
@@ -2605,7 +2606,7 @@ class Component extends DCLogic {
     this.say(DAYS[TRAIN[a]][0] + ' is now ' + order[a] + ', ' + DAYS[TRAIN[b]][0] + ' is now ' + order[b] + '.');
   }
   renderVals() {
-    const S = this.state;
+    const S = this.state; window.__live = this;
     if (S.screen === 'session' && !S.finished) { if (!this.clock) this.clock = setInterval(() => this.setState({ tick: Date.now() }), 1000); } else if (this.clock) { clearInterval(this.clock); this.clock = null; }
     const elapsed = S.startAt ? Math.max(0, Math.floor((Date.now() - S.startAt) / 1000)) : 0;
     const DP = COACH ? S.ptDiet : !!S.ownDiet; // is there a diet plan, or only a food log
@@ -2687,7 +2688,7 @@ class Component extends DCLogic {
 
     // ---------- schedule ----------
     const sched = schedule(S.order, S.plan);
-    const ALT = S.alt, sessName = ALT ? 'Free' : S.order[0] || 'None', sessT = ((n) => (/[^\x00-\x7F]/.test(n) ? '\u2068' + n + '\u2069' : n))(ALT ? ALT.n : sessName), dayK = ALT ? ALT.day : sessName, FREE = !!ALT && ALT.k === 'free', planOn = COACH || TRAIN.length > 0, OFF = !ALT && TRAIN[0] !== TODAY, NOPLAN = OFF && !planOn; // sessName is the key, sessT the name on screen
+    const ALT = S.alt, sessName = ALT ? 'Free' : S.order[0] || 'None', sessT = ((n) => (/[^\x00-\x7F]/.test(n) ? '\u2068' + n + '\u2069' : n))(ALT ? ALT.n : sessName), dayK = ALT ? ALT.day : sessName, FREE = !!ALT && ALT.k === 'free', planOn = COACH || TRAIN_ALL.length > 0, OFF = !ALT && TRAIN[0] !== TODAY, NOPLAN = OFF && !planOn; // sessName is the key, sessT the name on screen
     const todayK = dayK;
     const list = SESS[sessName];
     const swaps = S.exSwap[sessName] || {};
@@ -2944,7 +2945,7 @@ class Component extends DCLogic {
     const liftBars = selLift.pts.map((p) => ({ w: p.w, date: p.date, h: Math.round(16 + (hi === lo ? 1 : (p.w - lo) / (hi - lo)) * 70), bg: p.today ? ACC : 'var(--acs)', labelColor: p.today ? ACC : 'var(--ink)' }));
     const liftLine = selLift.name + ': ' + selLift.pts[0].w + ' kg on ' + selLift.pts[0].date + ', ' + selLift.now + ' kg ' + (selLift.pts[selLift.pts.length - 1].today ? 'today' : 'last time') + '. Tap a lift to see its history.';
     const wkWorkouts = PASTT.length + (S.finished ? 1 : 0);
-    const plannedWorkouts = COACH ? PASTT.length + TRAIN.length : Math.max(TRAIN.length, wkWorkouts);
+    const plannedWorkouts = COACH ? PASTT.length + TRAIN.length : Math.max(TRAIN_ALL.length, wkWorkouts);
     const mealsLogged = Object.keys(S.logs).length;
     const pw = [
       { cls: 'a-wo', label: 'Workouts done', done: wkWorkouts, of: plannedWorkouts, pct: Math.round(wkWorkouts / plannedWorkouts * 100) },
@@ -3706,6 +3707,7 @@ class Component extends DCLogic {
 
 const startMember = () => { window.__startProto(Component, document.getElementById('tpl').content, document.getElementById('app')); const m = document.querySelector('#app .mainscroll'); if (m) m.scrollTop = 0; };
 startMember();
+let minNow = new Date().getMinutes(); setInterval(() => { const m = new Date().getMinutes(); if (m === minNow) return; minNow = m; if (document.documentElement.dataset.role !== 'coach' && window.__live) window.__live.setState({}); }, 3000); // times and greetings follow the clock
 // Which side is open. When the coach has sent a new plan to the sample private member or online member, the member side opens in that mode with that plan.
 window.__role = (r) => {
   document.documentElement.dataset.role = r; const c = document.getElementById('coach'); c.hidden = r !== 'coach';
@@ -3713,8 +3715,8 @@ window.__role = (r) => {
   if (r === 'trainee') { OWN = newOwn(); setMode(true); window.__keepLog = 1; window.__gdFirst = !GD_SEEN; startMember(); window.__keepLog = 0; window.__gdFirst = false; } else ptCal(); // Trainee always opens in private training; the switch on Home turns it off
 };
 </script>
-<script src="./coach-desk.js?v=20261228220111"></script>
-<script src="./coach.js?v=20261228220111"></script>
+<script src="./coach-desk.js?v=20261228221701"></script>
+<script src="./coach.js?v=20261228221701"></script>
 <script>if (GYM_DAYS) window.__coach.gymDays(GYM_DAYS);
 if (document.documentElement.dataset.role === 'coach') window.__role('coach'); else if (COACH) { if (GYM_DAYS) ptCal(); startMember(); } // the coach's schedule is ready now
 (function () { var t = 0; function off() { clearTimeout(t); } // hold the logo on Home for a moment

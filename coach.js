@@ -681,7 +681,7 @@ window.__coach = { show: () => { // a member who subscribed to the Online Plan o
   const o = window.__online; if (o && !o.until && !M('m40')) { const m = seedM('m40', 'Adam Samy', 'Build muscle', 26, 177, [74, 74, 78], '', [], 1, 7, 1, 0, null, [0, 0], [], 18, null, 0, 99, '', { fresh: true, joined: 0 }); m.sent = ''; setOn(m, o.k); S.m.push(m); }
   root.hidden = false; render(); },
   // the same schedule, as the sample private member sees it
-  hrsT, hr: (h) => hr(h).replace(':00', ''), nowh: NOWH,
+  hrsT, hr: (h) => hr(h).replace(':00', ''), nowh: NOWH, week: () => S.avail,
   day: (o, skip) => ({ h: hoursOn(o), chg: iso(o) in S.dh, slots: slotsOn(o, 'm1', skip), free: freeOn(o, 'm1', skip) }),
   mine: () => { const m = M('m1'), l = []; for (let o = 0; o < 21; o++) l.push(...sessOn(o).filter((x) => x.m === 'm1' && (x.st === 'next' || x.st === 'wait'))); return { left: m.left, total: m.total, ends: m.ends, here: sessOn(0).some((x) => x.m === 'm1' && x.st === 'done'), next: l.filter((x) => x.st === 'next'), wait: l.filter((x) => x.st === 'wait') }; },
   book: (o, h, old) => { if (old) S.ov[old] = 'gone'; S.extra.push({ id: 'x' + UID++, m: 'm1', iso: iso(o), h }); },

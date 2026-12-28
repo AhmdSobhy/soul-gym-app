@@ -71,10 +71,10 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
-<script>(function(){var V='20261228140503';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261228141025';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
 <!-- Start screen: Coach or Trainee. #member, #private and #workout-only open the member side directly, #coach the coach side. -->
-<link rel="stylesheet" href="./coach.css?v=20261228140503">
-<link rel="stylesheet" href="./coach-desk.css?v=20261228140503" media="(min-width:1024px)">
+<link rel="stylesheet" href="./coach.css?v=20261228141025">
+<link rel="stylesheet" href="./coach-desk.css?v=20261228141025" media="(min-width:1024px)">
 <style>
 #gate{position:fixed;inset:0;z-index:20;background:#0A0805;color:#fff;font-family:'DM Sans',-apple-system,sans-serif;display:none;overflow:hidden}
 html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visibility:hidden}
@@ -149,7 +149,7 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 </sc-if>
 <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 2px 2px 0">
 <h1 class="h" style="margin: 0; font-size: 22px; line-height: 1.15; font-weight: 700">Today's plan</h1>
-<span class="hdate" style="font-size: 13px; color: var(--mu); font-weight: 500">{{todayHdr}}</span>
+<span style="display: flex; align-items: center; gap: 10px"><button onClick="{{goVisits}}" aria-label="{{visT}} in this membership" style="height: 28px; margin: -5px 0; padding: 0 10px 0 8px; border-radius: 14px; border: 1px solid var(--ln); background: var(--sf); color: var(--mu2); font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 5px; white-space: nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4AD991" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{visT}}</button><span class="hdate" style="font-size: 13px; color: var(--mu); font-weight: 500">{{todayHdr}}</span></span>
 </div>
 
 <sc-if value="{{noPlan}}"><div class="a-wo hcard" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 14px">
@@ -530,6 +530,17 @@ html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visi
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 17px; line-height: 1.2">{{woLabel}}</span><span class="wo-meta" style="display: block; font-size: 12px; font-weight: 500; opacity: .8; margin-top: 1px">{{woMeta}}</span></span>
 <span style="width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></span>
 </button>
+</div>
+</sc-if>
+
+<sc-if value="{{isVisits}}">
+<div style="padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center"><button onClick="{{visBack}}" style="min-height: 40px; display: flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: var(--mu); font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>{{visBackL}}</button></div>
+<h1 class="h" style="margin: 0; font-size: 28px; font-weight: 700">Gym visits</h1>
+<div style="border-radius: 18px; padding: 16px; border: 1px solid rgba(242,183,64,.28); background: linear-gradient(135deg, #4A3510 0%, var(--navy) 100%); display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand)">This membership</span><span style="display: flex; align-items: baseline; gap: 6px"><span class="h" style="font-size: 40px; font-weight: 700; line-height: 1.05">{{visN}}</span><span style="font-size: 14px; color: var(--mu2); font-weight: 600">visits</span><span style="flex: 1; text-align: right; font-size: 13px; color: var(--mu2); font-weight: 600">{{visWk}}</span></span><span style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--mu2)"><span>{{visMem}}</span><span style="white-space: nowrap">{{visLast}}</span></span></div>
+<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 0 16px"><sc-for list="{{visMonths}}" as="g" hint-placeholder-count="3"><div style="padding: 14px 0; border-top: 1px solid {{g.sep}}; display: flex; flex-direction: column; gap: 10px"><span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700"><span>{{g.m}}</span><span style="font-size: 13px; font-weight: 600; color: var(--mu)">{{g.v}}</span></span><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{g.days}}" as="d" hint-placeholder-count="8"><span aria-label="{{d.aria}}" style="width: 32px; height: 32px; border-radius: 10px; background: rgba(46,194,126,.13); color: #4AD991; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{d.n}}</span></sc-for></span></div></sc-for></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">Past memberships</span><span style="font-size: 13px; color: var(--mu)">{{visAll}}</span></div>
+<div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 18px; padding: 0 16px"><sc-for list="{{visPast}}" as="p" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px; min-height: 64px; border-top: 1px solid {{p.sep}}"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">{{p.l}}</span><span style="font-size: 13px; color: var(--mu)">{{p.s}}</span></span><span style="font-size: 15px; font-weight: 700; white-space: nowrap">{{p.v}}</span></div></sc-for></div>
 </div>
 </sc-if>
 
@@ -2051,6 +2062,7 @@ const MICRO = [
 const MICRO_KCAL = 597;
 // ---- Calendar: sample member, always in week 4 of 15 on whatever date the demo is opened ----
 const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WD3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const WDFULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 // The demo clock: the real time, but it stops at 6:24 PM, in the middle of the trainer's 5 to 10 PM, so an evening visit always has sessions behind and ahead
@@ -2083,7 +2095,7 @@ const W_VALS = [70.0, 70.2, 70.3, 70.6, 70.8, 71.0, 71.1, 71.3, 71.4, 71.6, 71.7
 const WEIGH = [];
 const W_LAST = null;
 const M_START = dAdd(WEEK0, -70); // sample six-month membership
-let M_END = dAdd(M_START, 182);
+let M_END = dAdd(M_START, 182), M_FROM = M_START; // the membership running now: M_FROM to M_END
 function mLeft() { return dDiff(NOW0, M_END); }
 let PLAN_END = dAdd(WEEK0, PW * 7 - 22); // week 4 is this week
 const PLAN_LEFT = dDiff(NOW0, PLAN_END);
@@ -2170,6 +2182,10 @@ const groupOf = (m) => (/hest/.test(m) ? 'Chest' : /ack/.test(m) ? 'Back' : /hou
 const fitsName = (n, id) => { const m = LIB[id].m, g = groupOf(m); return /push/i.test(n) ? g === 'Chest' || m === 'Shoulders' || m === 'Triceps' : /pull|back/i.test(n) ? g === 'Back' || m === 'Rear delts' || m === 'Biceps' : /leg|lower/i.test(n) ? g === 'Legs' : /upper/i.test(n) ? g !== 'Legs' : g === n; };
 const dayIcon = (k) => { const n = String(k || ''), P = /^push/i.test(n), U = /^pull/i.test(n), L = /^legs?\b/i.test(n); return { isPush: P, isPull: U, isLeg: L, isFree: !P && !U && !L }; };
 const PT_CAL = { TODAY, WEEK0, DAYS, TRAIN_ALL, PASTT, TRAIN, PAST_SESS, PLAN_START, PASTS };
+// Gym visits: the card tapped at reception. Sample visits, the same on every opening; the workouts already done are all in them.
+const PAST_MEM = [[3, 34], [1, 11]]; // memberships before this one, newest first: [months, visits]
+const visitOn = (d) => { if (PT_CAL.PASTS.some((p) => +p.d === +d)) return true; const w = ((dDiff(PT_CAL.WEEK0, d) % 7) + 7) % 7, k = Math.abs(dDiff(NOW0, d)), t = PT_CAL.TRAIN_ALL.includes(w); return d < PT_CAL.PLAN_START && t ? k % 13 !== 5 : !t && k % 17 === 6; };
+const visitsFrom = (from) => { const l = []; for (let d = dAdd(NOW0, -1); d >= from; d = dAdd(d, -1)) if (visitOn(d)) l.push(d); return l; };
 const newOwn = () => ({ w: [], weeks: 6 });
 let OWN = newOwn();
 const SPREAD = [[], [0, 2, 4], [0, 3], [0, 2, 4], [0, 1, 3, 5], [0, 1, 2, 4, 5], [0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5, 6]]; // days from today, by the number of workouts
@@ -2248,6 +2264,17 @@ class Component extends DCLogic {
       ['guest', 'Guest passes', this.state.guests + ' left to share with a friend', 'Yesterday', '#2EC27E', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M19 8v6M16 11h6', 'account', { acTab: 'plan' }]
     ]).concat((COACH ? S0.ptDiet : S0.ownDiet) ? [] : [['food', 'Log a meal or two', 'An easy way to follow your progress.', WD3[(WDAY + 4) % 7], '#2EC27E', 'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M18 21V3c-2 0-4 3-4 7s2 5 4 5', 'meals', {}]]).concat([['hrs', 'Friday opening hours', hhmm(hrs[1] % 24, 0) + ' – ' + hhmm(hrs[2] % 24, 0), 'Yesterday', '#60A5FA', 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 'info', { infoFrom: 'more' }]]);
   }
+  visitVals(go, scr) { // visits in this membership, by month, and the memberships before it
+    const S = this.state, l = visitsFrom(M_FROM), many = (n) => n + (n === 1 ? ' visit' : ' visits'), yr = (d) => fDM(d) + (d.getFullYear() !== NOW0.getFullYear() ? ' ' + d.getFullYear() : '');
+    if (S.started || S.finished || (COACH && this.pt().here)) l.unshift(NOW0); // here today
+    const n = l.length, months = []; l.forEach((d) => { const m = MONTHS[d.getMonth()]; let g = months.find((x) => x.m === m); if (!g) months.push(g = { m, days: [] }); g.days.unshift({ n: d.getDate(), aria: fWDM(d) }); });
+    let end = dAdd(M_FROM, -1); const past = PAST_MEM.map((p) => { const from = dAdd(addMonths(end, -p[0]), 1), o = { l: p[0] === 1 ? '1 month' : p[0] + ' months', s: yr(from) + ' – ' + yr(end), v: many(p[1]), sep: 'var(--ln)' }; end = dAdd(from, -9); return o; });
+    past[0].sep = 'transparent';
+    const last = l[0] ? (+l[0] === +NOW0 ? 'Here today' : 'Last visit ' + fWDM(l[0])) : '', back = S.visFrom || 'more';
+    return { isVisits: scr === 'visits', visN: n, visT: many(n), visLast: last, visMem: Math.round(dDiff(M_FROM, M_END) / 30.4) + ' months · ' + yr(M_FROM) + ' – ' + fDM(M_END), visWk: 'About ' + Math.max(1, Math.round(n / Math.max(1, (dDiff(M_FROM, NOW0) + 1) / 7))) + ' a week',
+      visMonths: months.map((g, i) => ({ m: g.m, v: many(g.days.length), days: g.days, sep: i ? 'var(--ln)' : 'transparent' })), visPast: past, visAll: many(n + PAST_MEM.reduce((a, p) => a + p[1], 0)) + ' in all',
+      goVisits: go('visits', { visFrom: 'today' }), visBack: go(back), visBackL: back === 'today' ? 'Home' : back === 'account' ? 'My account' : 'Profile' };
+  }
   gymPage(go) { // offers and services on the gym's page
     const cal = 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18', ppl = 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M19 15a7 7 0 0 1 3 6';
     return {
@@ -2282,7 +2309,7 @@ class Component extends DCLogic {
     return F({ l: 'Next with ' + TR1, v: nx ? this.ptWhen(nx) : 'Not booked', s: nx ? P.hr(nx.h) : '', chips: [chip(P.left + ' sessions left', 'g'), rev], tap: go('pt') });
   }
   dayVals(asView) { // hold the logo on Home: opens Home as it looks on each kind of day
-    const S = this.state, to = (c, k, st) => () => { if (window.__coach) window.__coach.set(c ? k : ''); window.__coachNote = null; if (!c) OWN = k === 'new' ? newOwn() : readyOwn('ppl'); M_END = k === 'end' ? dAdd(NOW0, 9) : dAdd(M_START, 182); asView(c, true)(); this.setState(Object.assign({ screen: 'today' }, st ? st() : {})); };
+    const S = this.state, to = (c, k, st) => () => { if (window.__coach) window.__coach.set(c ? k : ''); window.__coachNote = null; if (!c) OWN = k === 'new' ? newOwn() : readyOwn('ppl'); M_FROM = k === 'end' ? dAdd(NOW0, 9 - 182) : M_START; M_END = dAdd(M_FROM, 182); asView(c, true)(); this.setState(Object.assign({ screen: 'today' }, st ? st() : {})); };
     const cls = () => { const c = [0, 1].reduce((a, k) => a.concat(this.clsOf(k)), []).find((x) => !x.past && !x.full); return { bk: { [c.id]: 1 } }; };
     window.__openDays = () => this.setState({ days: true });
     return { dyOpen: S.days, dyClose: () => this.setState({ days: false }), dyG: [
@@ -3005,9 +3032,9 @@ class Component extends DCLogic {
     const showTabs = scr !== 'chat' && scr !== 'session' && scr !== 'summary';
     const bkd = this.booked(); const cd = this.clsOf(S.clsDay); const todayCls = this.clsOf(0).filter((c) => !c.past); const homeC = todayCls.length ? todayCls : this.clsOf(1);
     const vSet = PASTS.map((p) => dDiff(p.d, NOW0)).filter((k) => k < 28); const vN = vSet.length;
-    const PTV = this.pt();
+    const PTV = this.pt(), VIS = this.visitVals(go, scr);
     const asView = (c, again) => () => { if (c === COACH && !again) return; setMode(c); clearInterval(this.timer); this.setState(Object.assign(new Component({}).state, { screen: scr === 'more' ? 'more' : 'today' })); };
-    const flip = () => { const c = !COACH; M_END = dAdd(M_START, 182); asView(c)(); this.say(c ? 'Private training view.' : 'Member view.'); };
+    const flip = () => { const c = !COACH; M_FROM = M_START; M_END = dAdd(M_START, 182); asView(c)(); this.say(c ? 'Private training view.' : 'Member view.'); };
     const seg = (on) => ({ on: on ? 'true' : 'false', bg: on ? 'var(--brand)' : 'transparent', fg: on ? 'var(--dk)' : 'var(--mu2)' });
     const frzD = Math.max(1, S.frz || 7);
     return {
@@ -3016,10 +3043,11 @@ class Component extends DCLogic {
       planLen: PW,
       ...this.planVals(go, scr), ...this.gearVals(go, scr), ...this.foodVals(go, scr, flT),
       openEntry: () => this.setState({ entry: true }), closeEntry: () => this.setState({ entry: false }), entryOpen: S.entry,
-      goMember: go('account', { acTab: 'plan' }), mLeft: mLeft(), mPct: Math.round(mLeft() / (dDiff(M_START, M_END) || 1) * 100), mUntil: 'Active until ' + fEnd(M_END), mType: COACH ? 'Private training' : 'Member', acctSub: (COACH ? 'Private training' : 'Member') + ' · ' + mLeft() + ' days left',
-      renew: go('renew', { pack: 6 }), ...this.gymVals(go, scr),
+      goMember: go('account', { acTab: 'plan' }), mLeft: mLeft(), mPct: Math.round(mLeft() / (dDiff(M_FROM, M_END) || 1) * 100), mUntil: 'Active until ' + fEnd(M_END), mType: COACH ? 'Private training' : 'Member', acctSub: (COACH ? 'Private training' : 'Member') + ' · ' + mLeft() + ' days left',
+      renew: go('renew', { pack: 6 }), ...this.gymVals(go, scr), ...VIS,
       mRows: [
         ...(COACH ? [['Trainer sessions', PTV.left + ' of ' + PTV.total + ' left', 'View', '#F2B740', 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18', go('pt')]] : []),
+        ['Gym visits', VIS.visN + ' in this membership', 'View', '#4AD991', 'M20 6L9 17l-5-5', go('visits', { visFrom: 'account' })],
         ['Freeze days', (14 - S.frzUsed) + ' of 14 left' + (S.frzUsed ? ' · frozen from today' : ''), S.frzUsed ? 'Undo' : 'Freeze', '#60A5FA', 'M12 2v20M4 7l16 10M20 7L4 17M9 4l3 3 3-3M9 20l3-3 3 3', () => { if (S.frzUsed) { M_END = dAdd(M_END, -S.frzUsed); this.setState({ frzUsed: 0 }); this.say('Freeze cancelled. Your membership is active.'); } else this.setState({ frz: 7 }); }],
         ['Guest passes', S.guests + ' of 2 left', S.guests ? 'Invite' : 'Used', '#2EC27E', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M19 8v6M16 11h6', () => { if (!S.guests) { this.say('You have used your guest passes.'); return; } this.setState({ guests: S.guests - 1 }); this.say('Guest pass ready. Share it on WhatsApp or anywhere.'); }],
       ].map((r, i) => ({ l: r[0], v: r[1], b: r[2], c: r[3], bg: r[3] + '22', ic: r[4], tap: r[5], sep: i ? 'var(--ln)' : 'transparent' })),
@@ -3055,7 +3083,7 @@ class Component extends DCLogic {
       hasNext: DP && !!next, allEaten: DP && !next, next: next || { time: '', slot: '', dish: '', kcal: 0, summary: '', mainItems: '' },
       mealNowLabel: next ? next.slot : '',
       progressAria: 'Today: ' + doneCount + ' of ' + order.length + ' done. Open progress',
-      isMore: S.screen === 'more', goMore: go('more'), tabMore: S.screen === 'more' || S.screen === 'pt' || S.screen === 'weight' || S.screen === 'renew' || (S.screen === 'info' && S.infoFrom === 'more') || S.screen === 'notif' || S.screen === 'account' ? 'page' : 'false', cMore: S.screen === 'more' || S.screen === 'pt' || S.screen === 'weight' || S.screen === 'renew' || (S.screen === 'info' && S.infoFrom === 'more') || S.screen === 'notif' || S.screen === 'account' ? 'var(--ink)' : 'var(--mu)',
+      isMore: S.screen === 'more', goMore: go('more'), tabMore: S.screen === 'more' || S.screen === 'pt' || S.screen === 'weight' || S.screen === 'renew' || (S.screen === 'info' && S.infoFrom === 'more') || S.screen === 'notif' || S.screen === 'visits' || S.screen === 'account' ? 'page' : 'false', cMore: S.screen === 'more' || S.screen === 'pt' || S.screen === 'weight' || S.screen === 'renew' || (S.screen === 'info' && S.infoFrom === 'more') || S.screen === 'notif' || S.screen === 'visits' || S.screen === 'account' ? 'var(--ink)' : 'var(--mu)',
       moreProfile: () => this.setState({ screen: 'account', acTab: 'plan' }),
       moreTiles: [
 ['Gym services', '#A78BFA', 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6', '', COACH ? 'Classes, private training, InBody' : 'Classes, training plans, InBody', go('services')],
@@ -3076,6 +3104,7 @@ class Component extends DCLogic {
         ]],
 ['Gym', [
           ['Membership', '#F2B740', 'M4 7h16v12H4zM4 11h16', mLeft() + ' days left', go('account', { acTab: 'plan' })],
+          ['Gym visits', '#4AD991', 'M20 6L9 17l-5-5', String(VIS.visN), go('visits', { visFrom: 'more' })],
           ['Entry code', '#F2B740', 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v2M14 20h2M18 18h2v2', '', () => this.setState({ entry: true })],
           ['About Soul Gym', '#60A5FA', 'M12 8h.01M11 12h1v5h1M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z', 'Hours, offers, contact', go('info', { infoFrom: 'more' })]
         ]],
@@ -3552,8 +3581,8 @@ window.__role = (r) => {
   if (r === 'trainee') { OWN = newOwn(); setMode(true); window.__keepLog = 1; startMember(); window.__keepLog = 0; } else ptCal(); // Trainee always opens in private training; the switch on Home turns it off
 };
 </script>
-<script src="./coach-desk.js?v=20261228140503"></script>
-<script src="./coach.js?v=20261228140503"></script>
+<script src="./coach-desk.js?v=20261228141025"></script>
+<script src="./coach.js?v=20261228141025"></script>
 <script>if (document.documentElement.dataset.role === 'coach') window.__role('coach'); else if (COACH) startMember(); // the trainer's schedule is ready now
 (function () { var t = 0; function off() { clearTimeout(t); } // hold the logo on Home for a moment
   document.addEventListener('pointerdown', function (e) { off(); if (e.target.closest && e.target.closest('[data-hold=days]')) t = setTimeout(function () { window.__openDays && window.__openDays(); }, 550); });

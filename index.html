@@ -72,7 +72,7 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
 <script>// A new version loads when the person leaves the app and comes back (also from the Home Screen), never while it is in use, and opens on the same side.
-(function(){var V='20261228144620';window.__siteVersion=V;var busy=0,away=1,used=0,st=sessionStorage;
+(function(){var V='20261228144800';window.__siteVersion=V;var busy=0,away=1,used=0,st=sessionStorage;
 function chk(){if(busy||!away)return;away=0;used=0;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(!j||!j.v||j.v===V||used||document.visibilityState==='hidden')return;
 var k='tried-'+j.v,n=+st.getItem(k)||0;if(n>2)return;st.setItem(k,n+1);var s=document.documentElement.dataset.role;if(s==='coach'||s==='trainee')st.setItem('side',s);location.replace(location.pathname+'?v='+j.v+(n?'.'+n:'')+location.hash);}).catch(function(){busy=0;});}
 function left(){away=1;}
@@ -80,8 +80,8 @@ chk();document.addEventListener('visibilitychange',function(){if(document.visibi
 window.addEventListener('pagehide',left);window.addEventListener('pageshow',chk);window.addEventListener('blur',left);window.addEventListener('focus',chk);
 ['pointerdown','keydown'].forEach(function(e){document.addEventListener(e,function(){used=1;},true);});})();</script>
 <!-- Start screen: Coach or Trainee. #member, #private and #workout-only open the member side directly, #coach the coach side. -->
-<link rel="stylesheet" href="./coach.css?v=20261228144620">
-<link rel="stylesheet" href="./coach-desk.css?v=20261228144620" media="(min-width:1024px)">
+<link rel="stylesheet" href="./coach.css?v=20261228144800">
+<link rel="stylesheet" href="./coach-desk.css?v=20261228144800" media="(min-width:1024px)">
 <style>
 #gate{position:fixed;inset:0;z-index:20;background:#0A0805;color:#fff;font-family:'DM Sans',-apple-system,sans-serif;display:none;overflow:hidden}
 html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visibility:hidden}
@@ -3612,8 +3612,8 @@ window.__role = (r) => {
   if (r === 'trainee') { OWN = newOwn(); setMode(true); window.__keepLog = 1; startMember(); window.__keepLog = 0; } else ptCal(); // Trainee always opens in private training; the switch on Home turns it off
 };
 </script>
-<script src="./coach-desk.js?v=20261228144620"></script>
-<script src="./coach.js?v=20261228144620"></script>
+<script src="./coach-desk.js?v=20261228144800"></script>
+<script src="./coach.js?v=20261228144800"></script>
 <script>if (document.documentElement.dataset.role === 'coach') window.__role('coach'); else if (COACH) startMember(); // the coach's schedule is ready now
 (function () { var t = 0; function off() { clearTimeout(t); } // hold the logo on Home for a moment
   document.addEventListener('pointerdown', function (e) { off(); if (e.target.closest && e.target.closest('[data-hold=days]')) t = setTimeout(function () { window.__openDays && window.__openDays(); }, 550); });

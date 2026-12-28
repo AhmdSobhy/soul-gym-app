@@ -129,7 +129,8 @@ const seedM = (id, n, goal, age, cm, w, tid, wds, week, weeks, f, kcal, no, ss, 
 }, x);
 const offT = [0, 1, 2, 3, 4, 5, 6].filter((o) => [0, 2, 4].indexOf((2 + o) % 7) > -1);
 const M0 = [
-  seedM('m1', 'Ahmed Sobhy', 'Build muscle', 27, 178, [70, 70.6, 75.5], 'w1', offT.map((o) => [o]), 4, 15, 1, BASE_K, null, [20, 30, 67], offT.filter((o) => o), 19, 2, 45, CI.days, '', { nx: 0,
+  seedM('m1', 'Ahmed Sobhy', 'Build muscle', 27, 178, [70, 70.6, 75.5], 'w1', offT.map((o) => [o]), 4, 15, 1, BASE_K, null, [20, 30, 67], offT, 19, 2, 45, CI.days, '', { nx: 0, open: true, // trains with the coach every time; only today's session is not booked yet
+   
     notes: [['Form on the incline press is much better now.', -10]], msgs: [{ me: 1, t: 'Great work this week. Your lifts are moving up.' }, { me: 0, t: 'Thank you! The last set was tough.' }, { me: 1, t: 'That’s how it should feel. Keep the same weight today.' }], revs: [[-12, 70.2, 'Strong start. Calories stay the same.']] }),
   seedM('m2', 'Nour Samir', 'Lose fat', 31, 165, [74, 69.8, 64], 'w3', [[0], [2], [5]], 7, 12, 0.5, 1650, null, [6, 12, 17], [0, 2], 18, 2, 81, 5, 'Left knee pain. No deep squats or lunges.', { nx: 1,
     notes: [['Prefers machines over free weights.', -30], ['Knee felt better after the warm-up.', -7]], msgs: [{ me: 0, t: 'كابتن الركبة أحسن كتير النهارده' }, { me: 1, t: 'ممتاز. هنبدأ بتسخين أطول ونشوف.' }], revs: [[-9, 70.4, 'Good drop. Keep walking 8,000 steps.'], [-24, 72, 'First two weeks done well.']] }),
@@ -154,7 +155,7 @@ const M0 = [
 M0.forEach((m) => { if (m.on) { if (m.on.k === 'diet') m.wk = { weeks: 7, week: 1, days: [] }; m.wk.weeks = m.diet.weeks = 7; } m.sent = m.fresh ? '' : JSON.stringify({ wk: m.wk, diet: m.diet }); });
 const HRS0 = [17, 22]; // the trainer's usual hours, 5 to 10 PM
 // who already trained today depends on the time the demo is opened
-M0.forEach((m) => { if (m.last == null || m.on) return; const td = m.off.indexOf(0) > -1, h = clockNow().getHours(); if (td) m.last = m.h + 1 <= h + clockNow().getMinutes() / 60 ? 0 : m.last || 2; else if (!m.last && h < 14) m.last = 1; });
+M0.forEach((m) => { if (m.last == null || m.on) return; const td = m.off.indexOf(0) > -1 && !m.open, h = clockNow().getHours(); if (td) m.last = m.h + 1 <= h + clockNow().getMinutes() / 60 ? 0 : m.last || 2; else if (!m.last && h < 14) m.last = 1; });
 const S0 = () => ({ tab: 'home', st: [], m: J(M0), tw: J(TW), td: J(TD), ov: {}, extra: [], day: 0, q: '', flt: 'All', pt: 'wk', sheet: null, res: {}, dh: {}, avail: [0, 1, 2, 3, 4, 5, 6].map((d) => ((d - WDAY + 7) % 7 === 6 ? null : HRS0.slice())), lim: 3, svc: { onl: 1, pt: 1, diet: 1, wo: 1, inb: 0 }, noti: { msg: 1, rev: 1, miss: 1 } });
 
 // ===== Helpers =====
@@ -210,8 +211,8 @@ const justT = (m) => { // the one workout that was changed and could be sent for
 function sessOn(o) { // sessions on the day o days from today
   let l = [];
   S.m.forEach((m) => {
-    if (m.off.indexOf(((o % 7) + 7) % 7) < 0 || (m.fresh && o < 0)) return;
-    let n = 0; for (let k = 0; k < o; k++) if (m.off.indexOf(k % 7) > -1 && !(k === 0 && stOf(m.id + '@' + iso(0), 0, m.h) !== 'next')) n++;
+    if (m.off.indexOf(((o % 7) + 7) % 7) < 0 || (m.fresh && o < 0) || (m.open && !o)) return;
+    let n = 0; for (let k = 0; k < o; k++) if (m.off.indexOf(k % 7) > -1 && !(k === 0 && m.open) && !(k === 0 && stOf(m.id + '@' + iso(0), 0, m.h) !== 'next')) n++;
     if (o > m.ends) return;
     if (o >= 0 && n >= m.left && !S.ov[m.id + '@' + iso(o)]) return;
     l.push({ id: m.id + '@' + iso(o), m: m.id, h: m.h, o });

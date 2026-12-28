@@ -19,7 +19,7 @@ html.sa #coach,html.sa #gate{bottom:auto;height:var(--fullh,100vh)}
 #coach .ctr{text-align:center;align-items:center}
 #coach .pg{scroll-padding:10px 0 112px;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:22px 16px calc(112px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 #coach .pg>*{flex:none}
-#coach .pg,#coach .scr,#coach .sheet,#coach .msgs,#coach .sesb{scrollbar-width:none}
+#coach .pg,#coach .scr,#coach .sheet,#coach .msgs{scrollbar-width:none}
 #coach ::-webkit-scrollbar{display:none}
 #coach .hd{display:flex;align-items:center;gap:10px;min-height:44px}
 #coach .hd h1,#coach .who h1{font-size:28px;line-height:1.1;font-weight:700}
@@ -69,7 +69,7 @@ html.sa #coach,html.sa #gate{bottom:auto;height:var(--fullh,100vh)}
 #coach .bts{display:flex;gap:8px}
 #coach .bts>*{flex:1;padding:0 8px}
 #coach .bts.pad{padding:6px}
-#coach .pad0>.bts,#coach .sets>.bts{border-top:1px solid var(--ln)}
+#coach .pad0>.bts{border-top:1px solid var(--ln)}
 #coach .lnk{color:var(--ac);font-weight:600;font-size:14px;min-height:44px;padding:0 2px;margin:-12px 0}
 #coach .lnk.mid{align-self:center;color:var(--mu);margin:0}
 #coach .eye{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 0;min-height:32px}
@@ -190,31 +190,9 @@ html.sa #coach,html.sa #gate{bottom:auto;height:var(--fullh,100vh)}
 #coach .msgs p:first-child{margin-top:auto}
 #coach .full{height:100%;display:flex;flex-direction:column}
 #coach .full .chat{flex:1}
-#coach .sesb{flex:1;overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px;--ac:#2EC27E;--on:#04170C}
-#coach .sesb>*{flex:none}
-#coach .sesb .num{font-variant-numeric:tabular-nums}
-#coach .exh{display:flex;flex-direction:column;gap:10px}
-#coach .exh img{width:100%;max-height:34vh;object-fit:contain;border-radius:18px;display:block;background:#290e0a}
-#coach .exh h1{font-size:23px;line-height:1.15}#coach .exh div{display:flex;flex-direction:column;gap:3px}
-#coach .exh.sml{flex-direction:row;align-items:center}#coach .exh.sml img{width:76px;height:76px}#coach .exh.sml h1{font-size:19px}
-#coach .set{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 10px 8px 14px}
-#coach .set+.set{border-top:1px solid var(--ln)}
-#coach .set>b{width:14px;color:var(--mu)}
-#coach .set .q b{width:62px;text-align:center;font-size:15px}
-#coach .set .q button{width:34px;background:none;color:var(--mu)}
-#coach .set.now{background:rgba(46,194,126,.09)}
-#coach .set.ok .q b{color:#4AD991}
-#coach .ck{width:44px;height:44px;border-radius:50%!important;border:2px solid rgba(255,255,255,.2)!important;display:flex;align-items:center;justify-content:center;color:transparent;flex:none}
-#coach .set.now .ck{border-color:#2EC27E!important}
-#coach .set.ok .ck{background:#2EC27E;border-color:#2EC27E!important;color:#04170C}
-#coach .exs{gap:8px;padding-block:3px}
-#coach .exs button{position:relative;border-radius:13px;flex:none;opacity:.55}#coach .exs .on{opacity:1;box-shadow:0 0 0 2px #2EC27E}
-#coach .exs i{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#2EC27E;color:#04170C;display:flex;align-items:center;justify-content:center}
-#coach .foot{padding:8px 16px calc(16px + env(safe-area-inset-bottom));--ac:#2EC27E;--on:#04170C;min-height:74px;display:flex;justify-content:center}
-#coach .foot:empty{display:none}
-#coach .rest{display:flex;align-items:center;gap:12px;position:relative;font-weight:600}
-#coach .rest b{position:absolute;left:0;width:64px;text-align:center;font-variant-numeric:tabular-nums}
-#coach .done{display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 0 14px}
+#coach .nowc>.ln{padding:13px 14px 7px}#coach .nowc .row{gap:10px}#coach .nowc .hdrow{flex-direction:row;align-items:center;gap:12px;min-height:46px;text-align:left}#coach .nowc .hdrow .gr b{font-size:16px}
+#coach .al{color:#FFB4AC}
+#coach .hr1{display:flex;align-items:center;gap:5px;font-weight:600;font-size:14px;color:#4AD991}
 #coach .sw{width:52px;height:44px;display:flex;align-items:center;justify-content:center;flex:none}
 #coach .sw::before{content:'';position:absolute;width:46px;height:27px;border-radius:14px;background:var(--sf2);border:1px solid var(--ln)}
 #coach .sw i{width:21px;height:21px;border-radius:50%;background:var(--mu);transform:translateX(-10px);transition:transform .16s;position:relative}

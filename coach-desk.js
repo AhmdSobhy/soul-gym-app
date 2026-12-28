@@ -10,7 +10,7 @@ const bar = (p, col) => `<span class="bar" style="--c:${col}"><i style="width:${
 // ===== Frame: side menu, page, and the send bar in the member header =====
 const NAV = [['home', 'Home', 'house'], ['mem', 'Members', 'users'], ['cal', 'Schedule', 'calendar-days'], ['lib', 'Plans', 'clipboard-list'], ['msg', 'Messages', 'message-circle'], ['prof', 'Profile', 'user']];
 function side(v) {
-  const on = v === 'inbox' || v === 'chat' ? 'msg' : v === 'member' || v === 'review' ? 'mem' : v === 'tpl' ? 'lib' : S().tab; const un = S().m.reduce((a, m) => a + m.unread, 0);
+  const on = v === 'inbox' || v === 'chat' ? 'msg' : v === 'member' || v === 'review' || (v === 'res' && S().tab !== 'home' && S().tab !== 'cal') ? 'mem' : v === 'tpl' ? 'lib' : S().tab; const un = S().m.reduce((a, m) => a + m.unread, 0);
   return `<aside class="side"><span class="logo">${c.LOGO}</span><nav>${NAV.map((n) => `<button${n[0] === on ? ' aria-current="page"' : ''} title="${n[1]}"${n[0] === 'msg' ? act('dmsg') : act('tab', n[0])}>${ic(n[2], 20)}<span>${n[1]}</span>${n[0] === 'msg' && un ? `<i class="dotn">${un}</i>` : ''}</button>`).join('')}</nav><button class="me"${act('tab', 'prof')}><span class="av" style="--c:#F2B740;--s:40px${TRAINER_PIC ? ';background:' + TR_BG : ''}">${TR_INI}</span><span class="gr"><b>${TRAINER}</b><small>Fitness Manager</small></span></button></aside>`;
 }
 const head = (t, s, r) => `<header class="dh"><span class="gr"><h1>${t}</h1>${s ? `<small>${s}</small>` : ''}</span>${r || ''}</header>`;
@@ -23,7 +23,7 @@ D.home = () => {
   `<div class="tiles"><button class="gold"${act('tab', 'cal')}><span class="cap">Sessions today</span><span><b>${dn}</b> of ${l.length} done</span>${bar(l.length ? dn / l.length * 100 : 0, 'var(--brand)')}</button>
   <button class="card tight"${act('tab', 'mem')}><span class="cap">Members</span><span><b class="g">${all.length - onl}</b> private · <b class="cy">${onl}</b> online</span><small>${all.filter((m) => m.last === 0).length} trained today</small></button>
   <button class="card tight"${act('needsF', 'Diet plan')}><span class="cap">Meals logged</span><span><b class="gn">${Math.round(dp.reduce((a, m) => a + m.meals, 0) / (dp.length || 1))}%</b></span><small>${plural(dp.length, 'member')} on a diet plan</small></button></div>
-  <div class="cols"><div class="col">${c.nextCard()}${eye('Today')}<div class="list">${items.map((x) => x.t).join('') || '<p class="none">No sessions today.</p>'}</div></div>
+  <div class="cols"><div class="col">${c.nowCard()}${eye('Today')}<div class="list">${items.map((x) => x.t).join('') || '<p class="none">No sessions today.</p>'}</div></div>
   <div class="col">${eye('Needs you', need.length > 9 ? `<button class="lnk"${act('needs')}>See All ${need.length}</button>` : '')}${need.length ? `<div class="list">${need.slice(0, 9).map((x) => row({ a: x.n.a, pre: av(x.m, 40), t: esc(x.m.n), s: x.n.t, sc: x.n.c })).join('')}</div>` : '<p class="none">Nothing waiting.</p>'}</div></div>`;
 };
 
@@ -93,7 +93,7 @@ D.cal = () => {
   return head('Schedule', fDM(dAdd(NOW0, ds[0])) + ' – ' + fDM(dAdd(NOW0, ds[6])) + ' · ' + plural(n, 'session'), `<div class="wkn"><button class="rnd" aria-label="This week"${w0 ? act('wkO', 0) : ' disabled'}>${ic('chevron-left', 20)}</button><button class="rnd" aria-label="Next week"${w0 ? ' disabled' : act('wkO', 7)}>${ic('chevron-right', 20)}</button></div>` + btn('pri', ic('calendar-plus', 18) + 'Book Session', 'bookM', '')) +
   `<div class="list wkg" style="--h:${H}px;--n:${hi - lo}"><div class="hrsx"><span></span>${Array.from({ length: hi - lo }, (_, i) => `<small>${hr(lo + i).replace(':00', '')}</small>`).join('')}</div>${ds.map((o, i) => { const d = dAdd(NOW0, o), fr = freeOn(o), off = !hoursOn(o);
     return `<div class="wkd${o === 0 ? ' td' : ''}"><button class="wkh" aria-label="Hours on ${day(o)}"${act('hdO', o)}><small>${o === 0 ? 'Today' : WD3[d.getDay()]}</small><b>${d.getDate()}</b><em>${off ? 'Off' : hrsT(hoursOn(o))}</em></button><div class="wkb">${Array.from({ length: (hi - lo) * 2 }, (_, j) => { const h = lo + j / 2, ok = fr.indexOf(h) > -1; return ok ? `<button class="slot" aria-label="Book ${day(o)}, ${hr(h)}"${act('bookH', o, h)} data-drop='{"o":${o},"h":${h}}'>${ic('plus', 16)}</button>` : '<span class="slot no"></span>'; }).join('')}${off && !L[i].length ? '<span class="offd">Day off</span>' : ''}
-    ${lanes(L[i]).map(({ x, k, n }) => { const m = M(x.m), open = fr.some((h) => Math.abs(h - x.h) < 1) ? 24 : 4; return `<button class="ev ${m.on ? 'on' : ''} ${x.st}${n > 1 ? ' nar' : ''}" title="${esc(m.n)}, ${hr(x.h)}" style="top:${(x.h - lo) * H + 2}px;height:${H - 4}px;left:calc(4px + (100% - ${open + 4}px) * ${k} / ${n});right:auto;width:calc((100% - ${open + 4}px) / ${n} - ${n > 1 ? 2 : 0}px)"${act('ses', x)}${x.st === 'next' ? ` draggable="true" data-drag="${esc(JSON.stringify({ t: 'ses', x }))}"` : ''}><b>${esc(n > 1 ? first(m) : m.n)}</b><small>${n > 1 && x.st !== 'noshow' && x.st !== 'wait' ? hr(x.h).replace(/:00| [AP]M/g, '') : x.st === 'noshow' ? 'No-show' : x.st === 'wait' ? 'New time needed' : x.st === 'done' ? 'Done' : m.on ? 'Plan meeting' : plans(m) ? hr(x.h) : 'First session'}</small></button>`; }).join('')}
+    ${lanes(L[i]).map(({ x, k, n }) => { const m = M(x.m), open = fr.some((h) => Math.abs(h - x.h) < 1) ? 24 : 4; return `<button class="ev ${m.on ? 'on' : ''} ${x.st}${n > 1 ? ' nar' : ''}" title="${esc(m.n)}, ${hr(x.h)}" style="top:${(x.h - lo) * H + 2}px;height:${H - 4}px;left:calc(4px + (100% - ${open + 4}px) * ${k} / ${n});right:auto;width:calc((100% - ${open + 4}px) / ${n} - ${n > 1 ? 2 : 0}px)"${c.openS(x)}${x.st === 'next' ? ` draggable="true" data-drag="${esc(JSON.stringify({ t: 'ses', x }))}"` : ''}><b>${esc(n > 1 ? first(m) : m.n)}</b><small>${n > 1 && x.st !== 'noshow' && x.st !== 'wait' ? hr(x.h).replace(/:00| [AP]M/g, '') : x.st === 'noshow' ? 'Didn’t come' : x.st === 'wait' ? 'New time needed' : x.st === 'done' ? (m.on ? 'Done' : c.resT(x)) : m.on ? 'Plan meeting' : plans(m) ? hr(x.h) : 'First session'}</small></button>`; }).join('')}
     ${teach(o).map((k) => `<button class="ev cl" style="top:${(k.h - lo) * H + 2}px;height:${Math.max(38, k.min / 60 * H - 4)}px"${act('cls', k, o)}><b>${k.n} class</b><small>${k.in} of ${k.all} booked</small></button>`).join('')}
     ${o === 0 && NOWH >= lo ? `<i class="nowl" style="top:${(NOWH - lo) * H}px"></i>` : ''}</div></div>`; }).join('')}</div>`;
 };
@@ -109,6 +109,7 @@ D.inbox = D.chat = (t) => {
   ${m ? `<div class="col inf">${eye(esc(first(m)))}${c.alertsOf(m)}<div class="list">${row({ a: act('open', m.id, 'ov'), pre: icb('user', '#60A5FA'), t: 'Open member', s: sub(m) })}${m.on && m.on.k === 'diet' ? '' : row({ a: act('open', m.id, 'wk'), pre: icb('dumbbell', '#F0392B'), t: 'Workout plan', s: plans(m) ? plural(m.wk.days.length, 'workout') : 'No plan yet' })}${m.on && m.on.k === 'wk' ? '' : row({ a: act('open', m.id, 'di'), pre: icb('utensils', '#2EC27E'), t: 'Diet plan', s: m.diet.on ? num(m.diet.target) + ' kcal' : 'Not on a diet plan' })}${m.on ? '' : row({ a: act('bookM', m.id), pre: icb('calendar-plus', '#F2B740'), t: 'Book Session', s: nx ? 'Next ' + day(nx.o) + ', ' + hr(nx.h) : 'None booked' })}</div></div>` : ''}</div>`;
 };
 D.review = (t) => `<div class="mid w">${V.review(t)}</div>`;
+D.res = (t) => `<div class="mid w">${V.res(t)}</div>`;
 D.prof = () => `<div class="prf">${V.prof()}</div>`;
 
 // ===== Actions only the laptop has =====
@@ -138,5 +139,5 @@ root.addEventListener('keydown', (ev) => { const e = ev.target; if (e.getAttribu
 
 const FIG = ['30 50 660 1330', '754 50 660 1330'];
 const mq = window.matchMedia('(min-width:1024px)'); mq.addEventListener('change', () => c.render());
-return { wide: () => mq.matches, html: (v, t, k, tail) => `<div class="dk co wide">${side(v)}<main data-k="${k}" class="${v === 'ses' ? 'full' : 'pg mainscroll2' + (v === 'chat' || v === 'inbox' ? ' fix' : ' mainscroll')}">${(D[v] || V[v])(t)}</main>${tail}</div>` };
+return { wide: () => mq.matches, html: (v, t, k, tail) => `<div class="dk co wide">${side(v)}<main data-k="${k}" class="pg mainscroll2${(v === 'chat' || v === 'inbox' ? ' fix' : ' mainscroll')}">${(D[v] || V[v])(t)}</main>${tail}</div>` };
 };

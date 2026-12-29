@@ -72,7 +72,7 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#0A0805;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
 <script>// A new version loads when the person leaves the app and comes back (also from the Home Screen), never while it is in use, and opens on the same side.
-(function(){var V='20261228222451';window.__siteVersion=V;var busy=0,away=1,used=0,st=sessionStorage;
+(function(){var V='20261229114323';window.__siteVersion=V;var busy=0,away=1,used=0,st=sessionStorage;
 var D0=new Date().toDateString();function side(){var s=document.documentElement.dataset.role;if(s==='coach'||s==='trainee')st.setItem('side',s);}
 function chk(){if(busy||!away)return;if(new Date().toDateString()!==D0&&document.visibilityState!=='hidden'){side();location.reload();return;}away=0;used=0; /* a new day starts fresh */busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(!j||!j.v||j.v===V||used||document.visibilityState==='hidden')return;
 var k='tried-'+j.v,n=+st.getItem(k)||0;if(n>2)return;st.setItem(k,n+1);side();location.replace(location.pathname+'?v='+j.v+(n?'.'+n:'')+location.hash);}).catch(function(){busy=0;});}
@@ -81,8 +81,8 @@ chk();document.addEventListener('visibilitychange',function(){if(document.visibi
 window.addEventListener('pagehide',left);window.addEventListener('pageshow',chk);window.addEventListener('blur',left);window.addEventListener('focus',chk);
 ['pointerdown','keydown'].forEach(function(e){document.addEventListener(e,function(){used=1;},true);});})();</script>
 <!-- Start screen: Coach or Trainee. #member, #private and #workout-only open the member side directly, #coach the coach side. -->
-<link rel="stylesheet" href="./coach.css?v=20261228222451">
-<link rel="stylesheet" href="./coach-desk.css?v=20261228222451" media="(min-width:1024px)">
+<link rel="stylesheet" href="./coach.css?v=20261229114323">
+<link rel="stylesheet" href="./coach-desk.css?v=20261229114323" media="(min-width:1024px)">
 <style>
 #gate{position:fixed;inset:0;z-index:20;background:#0A0805;color:#fff;font-family:'DM Sans',-apple-system,sans-serif;display:none;overflow:hidden}
 html[data-role=gate] #gate{display:block}html:not([data-role=trainee]) #app{visibility:hidden}
@@ -2154,7 +2154,7 @@ class Component extends DCLogic {
     const nx = P.next.find((x) => x.o > 0 || !S.finished), rev = CI.days <= 2 ? chip('Review ' + (CI.days ? 'in ' + CI.days + (CI.days === 1 ? ' day' : ' days') : 'today'), 'n') : null, train = S.plan === 'normal' && !S.finished && (TRAIN[0] === TODAY || !!S.alt);
     if (P.here && !S.finished) return F({ l: 'With ' + TR1, v: 'You’re checked in', bd: 'rgba(242,183,64,.45)', chips: [chip(P.left + (P.left === 1 ? ' session left' : ' sessions left'), 'g')], tap: go('pt') });
     if (nx && nx.o === 0) return F({ l: 'Your session today', v: P.hr(nx.h), bd: 'rgba(242,183,64,.45)', chips: [chip('With ' + TR1, 'g')], tap: go('pt') });
-    if (train && T.h && T.h[1] - 1 >= P.now) return F({ l: T.chg ? TR1 + '’s new hours' : TR1 + ' is in today', icon: CLK, v: P.hrsT(T.h), chips: [!P.left ? chip('No sessions left', 'n') : T.free.length ? chip('Book a Time', 'b') : chip('Fully booked', 'n'), rev], tap: !P.left ? go('chat', { chatRead: true, chatFrom: 'today' }) : T.free.length ? open(0) : go('pt') });
+    if (train && T.h && T.h[1] - 0.5 >= P.now) return F({ l: T.chg ? TR1 + '’s new hours' : TR1 + ' is in today', icon: CLK, v: P.hrsT(T.h), chips: [!P.left ? chip('No sessions left', 'n') : T.free.length ? chip('Book a Time', 'b') : chip('Fully booked', 'n'), rev], tap: !P.left ? go('chat', { chatRead: true, chatFrom: 'today' }) : T.free.length ? open(0) : go('pt') });
     if (train && !(T.h && P.left)) { let k = 1; while (k < 7 && !P.day(k).h) k++; const B = P.day(k); return F({ l: TR1, icon: CLK, c: 'var(--ink)', v: T.h ? 'Done for today' : 'Off today', chips: B.h ? [chip('Back ' + (k === 1 ? 'tomorrow' : WD3[(WDAY + k) % 7]) + ', ' + P.hr(B.h[0]), 'g')] : [], tap: go('pt') }); }
     if (!nx && P.left) { const g = TRAIN.find((d) => d > TODAY), o = g != null && P.day(g - TODAY).free.length ? g - TODAY : first(1); return F({ l: 'Next with ' + TR1, v: 'Pick your time', chips: [chip('Book a Time', 'b'), rev], tap: open(o) }); }
     return F({ l: 'Next with ' + TR1, v: nx ? this.ptWhen(nx) : 'Not booked', s: nx ? P.hr(nx.h) : '', chips: [chip(P.left + ' sessions left', 'g'), rev], tap: go('pt') });
@@ -3464,8 +3464,8 @@ window.__role = (r) => {
   if (r === 'trainee') { OWN = newOwn(); setMode(true); window.__keepLog = 1; window.__gdFirst = !GD_SEEN; startMember(); window.__keepLog = 0; window.__gdFirst = false; } else ptCal(); // Trainee always opens in private training; the switch on Home turns it off
 };
 </script>
-<script src="./coach-desk.js?v=20261228222451"></script>
-<script src="./coach.js?v=20261228222451"></script>
+<script src="./coach-desk.js?v=20261229114323"></script>
+<script src="./coach.js?v=20261229114323"></script>
 <script>if (GYM_DAYS) window.__coach.gymDays(GYM_DAYS);
 if (document.documentElement.dataset.role === 'coach') window.__role('coach'); else if (COACH) { if (GYM_DAYS) ptCal(); startMember(); } // the coach's schedule is ready now
 (function () { var t = 0; function off() { clearTimeout(t); } // hold the logo on Home for a moment

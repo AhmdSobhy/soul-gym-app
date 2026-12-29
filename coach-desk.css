@@ -105,3 +105,5 @@ html #gate header{align-items:flex-start;gap:14px}html #gate header svg{height:6
 
 #coach .wkh em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--mu);white-space:nowrap}#coach .wkh:hover em{color:var(--ink)}#coach .ev.wait{border:1px solid rgba(255,138,128,.55);background:rgba(240,57,43,.1);color:#FFB4AC}
 #coach .wkd.pst{opacity:.55}
+/* a session is a start time, so it is one short line on the week */
+#coach .wkb .ev:not(.cl){flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;border-radius:7px;padding:0 7px}#coach .wkb .ev:not(.cl) b{flex:0 1 auto}#coach .wkb .ev:not(.cl) small{flex:1 1 0;min-width:0}

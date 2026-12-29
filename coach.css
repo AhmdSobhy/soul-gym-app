@@ -288,3 +288,9 @@ html.sa #coach,html.sa #gate{bottom:auto;height:var(--fullh,100vh)}
 #coach .clsc .gr b{font-size:16px;color:var(--ink)}#coach .clsc small{color:#CFC2F7}#coach .clsc .n2{display:flex;align-items:baseline;gap:4px}#coach .clsc .n2 b{font-size:22px;color:var(--ink)}
 #coach .gcl .cb{width:3px;height:34px;border-radius:2px;flex:none}#coach .gcl .tm1{white-space:nowrap}#coach .gcl small.me{color:var(--brand);font-weight:700}#coach .gcl.pst{opacity:.5}#coach .gcl .r{font-size:13px;color:var(--mu2);white-space:nowrap}#coach .gcl .on{color:#4AD991}
 #coach .clsw{display:flex;flex-direction:column;gap:18px}@media (min-width:1024px){#coach .clsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+
+/* What is next: dark, with orange for the status. Gold fill belongs to the top card only (owner, 29 December) */
+#coach .nxt,#coach .soonc{border-color:rgba(255,122,61,.5);background:linear-gradient(160deg,#2B211C 0%,#1D1714 100%)}
+#coach .nxt .mu,#coach .soonc .mu,#coach .soonc small,#coach .nxt small,#coach .soonc.tomc .nh>.mu+*{color:#CFC4BA}
+#coach .soonc .nh,#coach .soonc .tm1,#coach .soonc .row.more{color:#FF8A4C}#coach .soonc .nh .big{color:var(--ink)}
+#coach .dayc.tm{background:linear-gradient(160deg,#C2501C 0%,#6B2A0E 100%)}#coach .dayc.tm .av{border-color:#8A3A14;background:color-mix(in srgb,var(--c,#fff) 30%,#2A130A)}

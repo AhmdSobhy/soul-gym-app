@@ -2,7 +2,7 @@
 // Same data and actions as the phone: only the pages below are drawn differently. Phones never use this file.
 window.__coachDesk = (c) => {
 'use strict';
-const { V, MT, A, N, M, ic, icb, act, typ, btn, esc, av, pic, foodPic, row, eye, back, warn, plural, num, hr, day, first, needs, sub, sessOn, nextOf, teach, freeOn, hoursOn, hrsT, diff, changed, plans, ready, CX, doc, cur, SLOT_K, SLOT_N, ingK, mac, MC, allergy, sesRow, clsRow, REPS, FLT, F } = c;
+const { V, MT, A, N, M, ic, icb, act, typ, btn, esc, av, pic, foodPic, row, eye, back, warn, plural, num, hr, day, first, needs, sub, sessOn, nextOf, teach, freeOn, hoursOn, hrsT, diff, changed, plans, ready, CX, doc, cur, SLOT_K, SLOT_N, ingK, mac, MC, allergy, REPS, FLT, F } = c;
 const S = () => c.S;
 const D = {};
 const bar = (p, col) => `<span class="bar" style="--c:${col}"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></span>`;
@@ -15,14 +15,14 @@ function side(v) {
 }
 const head = (t, s, r) => `<header class="dh"><span class="gr"><h1>${t}</h1>${s ? `<small>${s}</small>` : ''}</span>${r || ''}</header>`;
 
-D.home = () => { const q = c.home, d = q.day();
+D.home = () => { const q = c.home, d = q.now();
   return head(NOW0.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), '', btn('', ic('user-plus', 18) + 'Add Member', 'sheet', 'addM') + btn('pri', ic('calendar-plus', 18) + 'Book Session', 'bookM', '')) +
-  `<div class="cols home"><div class="col">${q.now(d)}${q.soon(d)}${q.tom(d)}</div><div class="col">${q.strip()}${q.need()}${q.tiles()}</div></div>`; };
+  `<div class="cols home"><div class="col">${q.day(d)}${q.on(d)}${q.next(d)}</div><div class="col">${q.need()}${q.also(d)}</div></div>`; };
 D.needs = (t) => `<div class="mid w">${V.needs(t)}</div>`;
 
 // Members as a table: every column sorts
 const nx = (m) => { const x = nextOf(m); return x ? x.o * 24 + x.h : 1e6; };
-const COL = [['n', 'Member', (m) => m.n], ['p', 'Plan', (m) => (m.on ? (45 - m.on.d) / 45 : plans(m) ? m.wk.week / m.wk.weeks : -1)], ['w', 'Weight', (m) => m.w - m.w0], ['f', 'Meals logged', (m) => (m.diet.on ? m.meals : -1)], ['l', 'Sessions left', (m) => (m.on ? 1e3 : m.left)], ['x', 'Next session', nx], ['a', 'Needs you', (m) => -needs(m).length]];
+const COL = [['n', 'Member', (m) => m.n], ['p', 'Plan', (m) => (m.on ? (45 - m.on.d) / 45 : plans(m) ? m.wk.week / m.wk.weeks : -1)], ['w', 'Weight', (m) => m.w - m.w0], ['f', 'Meals logged', (m) => (m.diet.on ? m.meals : -1)], ['l', 'Sessions left', (m) => (m.on ? 1e3 : m.left)], ['x', 'Next session', nx], ['a', 'To follow up', (m) => -needs(m).length]];
 const table = () => {
   const s = S(), q = s.q.trim().toLowerCase(), so = s.sort || ['a', 1], f = COL.find((x) => x[0] === so[0])[2];
   const l = s.m.filter((m) => F[s.flt](m) && (!q || (m.n + ' ' + m.goal + ' ' + m.tel).toLowerCase().indexOf(q) > -1)).sort((a, b) => { const x = f(a), y = f(b); return (x < y ? -1 : x > y ? 1 : 0) * so[1] || a.n.localeCompare(b.n); });
@@ -86,7 +86,7 @@ const lanes = (l) => { const out = []; let g = [], end = -1; const put = () => {
 D.cal = () => {
   const w0 = S().wo || 0, ds = [0, 1, 2, 3, 4, 5, 6].map((i) => i + w0 - PT_CAL.TODAY), av7 = ds.map(hoursOn).filter(Boolean); const L = ds.map((o) => sessOn(o)); const hs = L.reduce((a, l) => a.concat(l.map((x) => x.h)), []); const lo = Math.floor(Math.min(...av7.map((a) => a[0]), ...hs, 21)), hi = Math.ceil(Math.max(...av7.map((a) => a[1]), ...hs.map((h) => h + 0.5), 10)), H = 62;
   const n = L.reduce((a, l) => a + l.length, 0);
-  return head('Schedule', fDM(dAdd(NOW0, ds[0])) + ' – ' + fDM(dAdd(NOW0, ds[6])) + ' · ' + plural(n, 'session'), `<div class="wkn"><button class="rnd" aria-label="This week"${w0 ? act('wkO', 0) : ' disabled'}>${ic('chevron-left', 20)}</button><button class="rnd" aria-label="Next week"${w0 ? ' disabled' : act('wkO', 7)}>${ic('chevron-right', 20)}</button></div>` + btn('', ic('users-round', 18) + 'Gym Classes', 'clss') + btn('pri', ic('calendar-plus', 18) + 'Book Session', 'bookM', '')) +
+  return head('Schedule', fDM(dAdd(NOW0, ds[0])) + ' – ' + fDM(dAdd(NOW0, ds[6])) + ' · ' + plural(n, 'session'), `<div class="wkn"><button class="rnd" aria-label="This week"${w0 ? act('wkO', 0) : ' disabled'}>${ic('chevron-left', 20)}</button><button class="rnd" aria-label="Next week"${w0 ? ' disabled' : act('wkO', 7)}>${ic('chevron-right', 20)}</button></div>` + btn('', ic('users-round', 18) + 'Gym Classes', 'clss') + btn('pri', ic('calendar-plus', 18) + 'Book Session', 'bookM', '')) + (w0 ? '' : c.nowCard()) +
   `<div class="list wkg" style="--h:${H}px;--n:${hi - lo}"><div class="hrsx"><span></span>${Array.from({ length: hi - lo }, (_, i) => `<small>${hr(lo + i).replace(':00', '')}</small>`).join('')}</div>${ds.map((o, i) => { const d = dAdd(NOW0, o), fr = freeOn(o), off = !hoursOn(o);
     return `<div class="wkd${o === 0 ? ' td' : o < 0 ? ' pst' : ''}"><button class="wkh" aria-label="Hours on ${day(o)}"${o < 0 ? ' disabled' : act('hdO', o)}><small>${o === 0 ? 'Today' : WD3[d.getDay()]}</small><b>${d.getDate()}</b><em>${off ? 'Off' : hrsT(hoursOn(o))}</em></button><div class="wkb">${Array.from({ length: (hi - lo) * 2 }, (_, j) => { const h = lo + j / 2, ok = fr.indexOf(h) > -1; return ok ? `<button class="slot" aria-label="Book ${day(o)}, ${hr(h)}"${act('bookH', o, h)} data-drop='{"o":${o},"h":${h}}'>${ic('plus', 16)}</button>` : '<span class="slot no"></span>'; }).join('')}${off && !L[i].length ? '<span class="offd">Day off</span>' : ''}
     ${lanes(L[i]).map(({ x, k, n }) => { const m = M(x.m), open = fr.some((h) => h === x.h) ? 24 : 4; return `<button class="ev ${m.on ? 'on' : ''} ${x.st}${n > 1 ? ' nar' : ''}" title="${esc(m.n)}, ${hr(x.h)}" style="top:${(x.h - lo) * H + 2}px;height:${H / 2 - 3}px;left:calc(4px + (100% - ${open + 4}px) * ${k} / ${n});right:auto;width:calc((100% - ${open + 4}px) / ${n} - ${n > 1 ? 2 : 0}px)"${c.openS(x)}${x.st === 'next' ? ` draggable="true" data-drag="${esc(JSON.stringify({ t: 'ses', x }))}"` : ''}><b>${esc(n > 1 ? first(m) : m.n)}</b>${n > 1 && x.st !== 'wait' ? '' : `<small>${c.OUT[x.st] ? c.OUT[x.st][0] : x.st === 'wait' ? 'New time needed' : x.st === 'done' ? (m.on ? 'Done' : c.resT(x)) : m.on ? 'Plan meeting' : plans(m) ? hr(x.h) : 'First session'}</small>`}</button>`; }).join('')}

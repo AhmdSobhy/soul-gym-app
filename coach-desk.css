@@ -111,3 +111,6 @@ html #gate header{align-items:flex-start;gap:14px}html #gate header svg{height:6
 #coach .cnv{position:relative;overflow:visible}#coach .cnv .hdrow{flex:0 1 auto!important;display:flex;flex-direction:row;align-items:center;gap:12px;padding:6px 12px 6px 6px;border-radius:14px;text-align:left}#coach .cnv .hdrow:hover,#coach .cnv .hdrow[aria-expanded=true]{background:var(--sf2)}#coach .cnv .hdrow .ic{color:var(--mu)}
 #coach .cmx{position:fixed;inset:0;z-index:5;background:none;border:0}#coach .cmn{position:absolute;z-index:6;top:74px;left:16px;width:330px;background:#1C1812;border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.6);padding:4px}#coach .cmn .list{border:0;background:none}#coach .cmn>:not(.list){margin:8px 8px 0}
 #coach .cnv .hdrow .gr{flex:0 1 auto}
+/* Schedule: check-ins above the week */
+#coach .wide .srs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:0 28px}#coach .wide .sr+.sr{border-top:0}
+#coach .wide .ppc:hover,#coach .wide .nx1:hover,#coach .wide .dayl:hover,#coach .wide .fol>div+div>button:hover{filter:brightness(1.12)}#coach .wide .also>button:hover,#coach .wide .lr:hover{background:rgba(255,226,160,.045)}

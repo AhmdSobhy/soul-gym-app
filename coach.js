@@ -757,7 +757,11 @@ window.__coachPlan = (pt) => { // called by the member app each time it (re)star
 DK = window.__coachDesk && window.__coachDesk({ get S() { return S; }, root, render, LOGO, V, MT, A, N, F, FLT, M, ic, icb, act, typ, btn, esc, av, pic, foodPic, row, eye, back, warn, find, plural, num, hr, day, first, needs, sub, sessOn, nextOf, teach, freeOn, hoursOn, hrsT, justT, nowDay, tdw, diff, changed, plans, ready, CX, doc, cur, exBy, SLOT_K, SLOT_N, ingK, menuK, mac, MC, allergy, alertsOf, OUT, openS, used, resT, tplCards, cycP, dayN, KIND, SAT7, get NOWH() { return NOWH; }, REPS, home: H, nowCard, ppl: { cards: pplCards, list: pplList, all: allRow } });
 // A class the coach gives never falls on one of their private sessions: another sample coach gives that one, on both sides
 for (let o = -6; o < 14; o++) { const t = teach(o), D = CLS[dAdd(NOW0, o).getDay()]; clsOn(o).forEach((c, i) => { if (c.me && !t.some((q) => q.h === c.h)) D[i][7] = ['Ziad', 'Ramy', 'Malak'].find((n) => !D.some((q) => q[7] === n)) || 'Ramy'; }); }
-window.__coach = { show: () => { // a member who subscribed to the Online Plan on the member side shows up here as a new one
+window.__coach = {
+  // the private member's InBody: they enter it, the coach reads it before writing the diet plan
+  inb: () => { const m = M('m1'); if (m.ib) return { w: m.w, mus: m.ib.mus, fat: m.ib.fat, when: 'Today' }; if (m.newb || m.fresh) return null; const fat = +(30 - (m.cm - 150) / 4 + (+m.id.slice(1) % 3)).toFixed(1); return { w: m.w, mus: +(m.w * (1 - fat / 100) * 0.56).toFixed(1), fat, when: fDM(dAdd(NOW0, -14)) }; },
+  setInb: (r) => { const m = M('m1'); m.w = r.w; m.ib = { mus: r.mus, fat: r.fat }; },
+  show: () => { // a member who subscribed to the Online Plan on the member side shows up here as a new one
   const o = window.__online; if (o && !o.until && !M('m40')) { const m = seedM('m40', 'Adam Samy', 'Build muscle', 26, 177, [74, 74, 78], '', [], 1, 7, 1, 0, null, [0, 0], [], 18, null, 0, 99, '', { fresh: true, joined: 0 }); m.sent = ''; setOn(m, o.k); S.m.push(m); }
   const e = window.__ptMeals; if (e) M('m1').meals = e[1] ? Math.round(e[0] / e[1] * 100) : 100;
   root.hidden = false; seat(); render(); },

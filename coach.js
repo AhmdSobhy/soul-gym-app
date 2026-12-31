@@ -5,6 +5,7 @@
 'use strict';
 // Lucide icons (ISC)
 const IC = {
+ "classes": "<path d=\"M6.500 21l3.500-5M5 11l7-2M16 21l-4-7V9l7-4M9 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0\" />", // Tabler stretching-2 (MIT), the same icon as on the member side
  "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />",
  "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />",
  "calendar-days": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M16 14h.01\" /> <path d=\"M8 18h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M16 18h.01\" />",
@@ -505,7 +506,7 @@ V.cal = () => {
 const clsRowG = (x, o) => { const past = !o && x.h + x.min / 60 <= NOWH, on = !o && !past && x.h <= NOWH; return `<button class="row gcl${past ? ' pst' : ''}"${act('cls', x, o)}><span class="tm1">${hs(x.h)}</span><i class="cb" style="background:${x.c}"></i><span class="gr"><b>${x.n}</b><small${x.me ? ' class="me"' : ''}>${x.me ? 'You give it' : 'Coach ' + x.by}${x.lad ? ' · ' + x.lad : ''}</small></span><span class="r">${past ? 'Finished' : on ? '<b class="on">On now</b>' : x.in >= x.all ? 'Full' : x.in + ' of ' + x.all}</span></button>`; };
 const clsDay = (o) => { const l = clsOn(o), me = l.filter((x) => x.me).length; return `<div>${eye(day(o), `<span class="mu">${plural(l.length, 'class').replace('classs', 'classes')}${me ? ' · ' + me + ' yours' : ''}</span>`)}<div class="list">${l.map((x) => clsRowG(x, o)).join('')}</div></div>`; };
 const myCls = () => [...new Set(CLS.reduce((a, d) => a.concat(d), []).filter((c) => c[7] === ME).map((c) => c[2]))].join(' and ') || 'Times and who gives each';
-const clsCard = () => { const l = clsOn(0), nx = l.find((x) => x.h > NOWH), t = nx || clsOn(1)[0]; return `<button class="card clsc"${act('clss')}>${ic('users-round', 22)}<span class="gr"><b>Gym classes</b><small>${nx ? 'Next' : 'Tomorrow'}: ${t.n}, ${hs(t.h)}, ${t.me ? 'with you' : 'Coach ' + t.by}</small></span><span class="n2"><b>${l.length}</b><small>today</small></span>${ic('chevron-right', 18)}</button>`; };
+const clsCard = () => { const l = clsOn(0), nx = l.find((x) => x.h > NOWH), t = nx || clsOn(1)[0]; return `<button class="card clsc"${act('clss')}>${ic('classes', 22)}<span class="gr"><b>Gym classes</b><small>${nx ? 'Next' : 'Tomorrow'}: ${t.n}, ${hs(t.h)}, ${t.me ? 'with you' : 'Coach ' + t.by}</small></span><span class="n2"><b>${l.length}</b><small>today</small></span>${ic('chevron-right', 18)}</button>`; };
 V.clss = () => `${back('Schedule')}<header class="hd"><h1>Gym classes</h1></header><div class="clsw">${[0, 1, 2, 3, 4, 5, 6].map(clsDay).join('')}</div>`;
 
 // Plan library
